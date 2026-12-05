@@ -155,7 +155,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .tas small{position:absolute;right:4px;bottom:2px;font-size:9px;font-weight:700;opacity:.55}
 .tas.sec{transform:translateY(-7px);box-shadow:0 4px 0 #b98a4c,0 0 0 3px var(--sen),0 10px 14px rgb(0 0 0/.22)}
 .tas.bos{background:rgb(0 0 0/.08);box-shadow:inset 0 2px 3px rgb(0 0 0/.15);color:transparent}
-.tas.kalk{opacity:.25}
+.tas.kalk{background:rgb(0 0 0/.08)!important;box-shadow:inset 0 2px 3px rgb(0 0 0/.15)!important;color:transparent!important;transform:none!important}.c.h.kalk .bk{display:none}
 .tas:disabled{opacity:.6}
 .hay{position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none;width:60px;height:60px;border-radius:10px;background:linear-gradient(#fbe9c6,#eecb8c);box-shadow:0 5px 0 #b98a4c,0 18px 30px rgb(0 0 0/.3);place-items:center;font:800 32px/1 Rubik,sans-serif;color:#2a1d0c;rotate:-6deg;opacity:.93}
 .hay.ac{display:grid}
@@ -666,7 +666,7 @@ function izgDurum(hedef){
   const vurgu=new Set();if(secH!=null)kelimeleri(secH).forEach(w=>hucreler(w).forEach(i=>vurgu.add(i)));
   for(const el of $('izg').querySelectorAll('.c.h')){const ix=+el.dataset.ix,x=O.G[ix],b=O.bek[ix];
     el.innerHTML=x.f?x.h:(b?'<span class="bk">'+b.h+'</span>':'');
-    el.className='c h'+(x.f?(x.f==='s'?' fs':' fr'):'')+(vurgu.has(ix)?' k':'')+(ix===secH?' sc':'')+(ix===hedef?' hd':'')}
+    el.className='c h'+(x.f?(x.f==='s'?' fs':' fr'):'')+(vurgu.has(ix)?' k':'')+(ix===secH?' sc':'')+(ix===hedef?' hd':'')+(sur&&sur.tur==='izg'&&sur.ix===ix?' kalk':'')}
   for(const el of $('izg').querySelectorAll('.c.i')){const x=O.G[+el.dataset.ix];el.classList.toggle('bit',['s','d'].every(y=>x[y]==null||hucreler(O.W[x[y]]).every(dolu)))}
   const ws=secH!=null?kelimeleri(secH):[];
   $('tanim').innerHTML=ws.length?ws.map(w=>'<div><b>'+(w.d?'↓':'→')+'</b> '+esc(w.i)+' <i>'+w.k.length+' harf</i></div>').join(''):'<i>Taşı sürükleyip kareye bırak.</i>';
@@ -757,9 +757,9 @@ const hay=$('hay');let sur=null;
 let RECT=[];
 function rectler(){RECT=[...$('izg').querySelectorAll('.c.h')].map(el=>{const b=el.getBoundingClientRect();return {ix:+el.dataset.ix,x:b.left+b.width/2,y:b.top+b.height/2,s:b.width}})}
 function altindaki(x,y){for(const r of RECT){const y2=r.s/2;if(Math.abs(r.x-x)<=y2&&Math.abs(r.y-y)<=y2)return O.G[r.ix].f?null:r.ix}return null}
-function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId};hay.textContent=kaynak.h;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-30)+'px) scale(.9)'}
+function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId};hay.textContent=kaynak.h;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-30)+'px)';hay.classList.add('ac');if(kaynak.el)kaynak.el.classList.add('kalk');tit()}
 function surHareket(e){if(!sur||e.pointerId!==sur.id)return;
-  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>10){sur.akti=true;hay.textContent=sur.h;hay.classList.add('ac');if(sur.el)sur.el.classList.add('kalk')}
+  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>10){sur.akti=true}
   if(!sur.akti)return;sur.px=e.clientX;sur.py=e.clientY;if(sur.raf)return;
   sur.raf=requestAnimationFrame(()=>{if(!sur)return;sur.raf=0;hay.style.transform='translate('+(sur.px-30)+'px,'+(sur.py-30)+'px)';
     const ix=altindaki(sur.px,sur.py);if(ix!==sur.son){sur.son=ix;if(ix!=null)secH=ix;izgDurum(ix)}})}
@@ -777,7 +777,7 @@ function surBit(e){if(!sur||e.pointerId!==sur.id)return;const s=sur;sur=null;hay
 $('raf').addEventListener('pointerdown',e=>{const b=e.target.closest('.tas');if(!b||b.disabled)return;const i=+b.dataset.i;if(!O.raf[i])return;e.preventDefault();surBasla(e,{tur:'raf',i,h:O.raf[i],el:b})});
 $('izg').addEventListener('pointerdown',e=>{const el=e.target.closest('.c');if(!el||el.dataset.ix==null)return;const ix=+el.dataset.ix,x=O.G[ix];e.preventDefault();
   if(x.t==='i'){const w=O.W[x.s!=null?x.s:x.d];secH=hucreler(w).find(i=>!dolu(i))??hucreler(w)[0];ciz();return}
-  if(O.bek[ix]&&O.sira==='s'&&!kilit){surBasla(e,{tur:'izg',ix,h:O.bek[ix].h,el:null});return}
+  if(O.bek[ix]&&O.sira==='s'&&!kilit){surBasla(e,{tur:'izg',ix,h:O.bek[ix].h,el:el});return}
   secH=ix;if(secT!=null&&!x.f){koy(ix,secT);return}ciz()});
 addEventListener('pointermove',surHareket,{passive:true});addEventListener('pointerup',surBit);
 addEventListener('pointercancel',()=>{if(sur){if(sur.el)sur.el.classList.remove('kalk');hay.classList.remove('ac');sur=null;ciz()}});
