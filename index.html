@@ -64,17 +64,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .oyun .tx span{font-size:14px;color:var(--mut);line-height:1.35}
 .oyun .ok{font-size:26px;color:var(--mut)}
 .oyun.yakinda{opacity:.6;pointer-events:none}
+.oyun .tx b .seri{font:700 13px Rubik,sans-serif;font-style:normal;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:3px;display:none}.seri.var{display:inline-block;background:linear-gradient(#ffb03a,#f2661a);color:#fff}.seri.risk{display:inline-block;background:rgb(127 127 127/.16);color:var(--mut)}
 .oyun .rozet{position:absolute;top:10px;right:12px;font-size:11.5px;font-weight:700;background:#ffc83d;color:#3a2a00;padding:2px 8px;border-radius:999px}
 .not{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
 </style>
 <main class="ic">
   <h2 id="tOyun">Oyunlar</h2>
   <a class="oyun" href="bulmaca/"><span class="ik" style="background:linear-gradient(#fbe9c6,#eecb8c)"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#fff" stroke="#b98a4c" stroke-width="2"/><path d="M6 18h36M6 30h36M18 6v36M30 6v36" stroke="#d8c39b" stroke-width="2"/><rect x="6" y="6" width="12" height="12" fill="#d5e5f5"/><path d="M15 12l3 0" stroke="#18355f" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="11" fill="#2547c9">Ç</text></svg></span>
-    <span class="tx"><b>Çengel Düello</b><span id="tC">Bulmacayı çöz, rakibini geç</span></span><span class="ok">›</span></a>
+    <span class="tx"><b>Çengel Düello <i class="seri" data-seri="cengel"></i></b><span id="tC">Bulmacayı çöz, rakibini geç</span></span><span class="ok">›</span></a>
   <a class="oyun" href="blok/"><span class="ik" style="background:linear-gradient(#dfe8ff,#c5d5ff)"><svg viewBox="0 0 48 48"><g fill="#3a6cf0"><rect x="6" y="6" width="11" height="11" rx="2"/><rect x="18.5" y="18.5" width="11" height="11" rx="2"/><rect x="6" y="18.5" width="11" height="11" rx="2"/><rect x="6" y="31" width="11" height="11" rx="2"/><rect x="18.5" y="31" width="11" height="11" rx="2"/><rect x="31" y="31" width="11" height="11" rx="2"/></g><g fill="#fff" stroke="#c5d5ff"><rect x="18.5" y="6" width="11" height="11" rx="2"/><rect x="31" y="6" width="11" height="11" rx="2"/><rect x="31" y="18.5" width="11" height="11" rx="2"/></g></svg></span>
-    <span class="tx"><b>Blok 9</b><span id="tB">Satır, sütun, kutu: patlat!</span></span><span class="ok">›</span></a>
+    <span class="tx"><b>Blok 9 <i class="seri" data-seri="blok"></i></b><span id="tB">Satır, sütun, kutu: patlat!</span></span><span class="ok">›</span></a>
   <a class="oyun" href="okey/"><span class="rozet" id="tYak" style="background:#2bb673;color:#fff">Yeni</span><span class="ik" style="background:linear-gradient(#ffe0d6,#ffc2b0)"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="14" height="22" rx="3" fill="#fff" stroke="#d9482f" stroke-width="2"/><rect x="26" y="16" width="14" height="22" rx="3" fill="#fff" stroke="#2547c9" stroke-width="2"/><text x="15" y="25" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#d9482f">7</text><text x="33" y="31" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#2547c9">7</text></svg></span>
-    <span class="tx"><b>Okey</b><span id="tO">3 bilgisayar rakiple masaya otur</span></span><span class="ok">›</span></a>
+    <span class="tx"><b>Okey <i class="seri" data-seri="okey"></i></b><span id="tO">3 bilgisayar rakiple masaya otur</span></span><span class="ok">›</span></a>
   <p class="not" id="tNot">Bir kez açtıktan sonra internetsiz de oynanır.</p>
 </main>
 
@@ -111,6 +112,10 @@ let L=al('salon_dil',(navigator.language||'tr').startsWith('tr')?'tr':'en');
 let ben=al('salon_ben','tarcin');let ad=al('salon_ad','');
 function ciz(){const t=T[L];document.documentElement.lang=L;
   $('tBas').textContent=t.bas;$('tSec').textContent=t.sec;$('tOyun').textContent=t.oyun;$('tC').textContent=t.c;$('tO').textContent=t.o;$('tYak').textContent=t.yak;$('tNot').textContent=t.not;$('tKar').textContent=t.kar;$('tamam').textContent=t.tamam;$('dil').textContent=t.btn;
+  document.querySelectorAll('[data-seri]').forEach(e=>{let o={};try{o=JSON.parse(localStorage.getItem('seri_'+e.dataset.seri)||'{}')}catch(x){}
+    const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),bu=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));
+    e.className='seri';if(o.son===bu){e.classList.add('var');e.textContent='🔥 '+o.gun}else if(o.son===dun&&o.gun){e.classList.add('risk');e.textContent='🔥 '+o.gun+(L==='en'?' · play today':' · bugün oyna')}else e.textContent='';
+    e.title=(L==='en'?'Best: ':'En uzun: ')+(o.en||0)});
   const en=+al('b9_en',0);$('tB').textContent=t.b+(en?' · '+t.en+': '+en:'');
   $('benAv').innerHTML=KAR[ben].svg;$('benAd').textContent=ad||KAR[ben].ad;$('adIn').placeholder=L==='tr'?'Karakterine isim ver':'Name your character'}
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';yaz('salon_dil',L);yaz('b9_dil',L);ciz()};
