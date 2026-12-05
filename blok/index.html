@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Blok 9">
 <meta name="theme-color" content="#eef2f8">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sakin, odaklı, tatmin edici; tek kişilik blok bulmaca
@@ -43,7 +44,7 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 </style>
 <div class="kap">
   <header class="ust">
-    <div class="logo"><i><b></b><b></b><b></b><b></b></i><span>Blok 9</span></div>
+    <a class="yu" href="../" aria-label="Oyun Salonu" style="display:grid;place-items:center;text-decoration:none">‹</a><div class="logo"><i><b></b><b></b><b></b><b></b></i><span>Blok 9</span></div>
     <button class="yu" id="dil" aria-label="Dil / Language">EN</button>
     <button class="yu" id="yeni" aria-label="Yeni oyun">↻</button>
   </header>
@@ -199,5 +200,6 @@ addEventListener('resize',vh);if(window.visualViewport)visualViewport.addEventLi
 const ro=new ResizeObserver(boyut);ro.observe($('tahtaK'));
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
 </body>
 </html>
