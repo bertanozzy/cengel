@@ -72,6 +72,8 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
   <div class="tahtaK" id="tahtaK"><div class="tahta" id="tahta" role="grid"></div><div class="tost" id="tost"></div></div>
 
 <style>
+.bitb{display:none;flex:none;height:min(28vw,128px);align-items:center;gap:8px;padding:0 4px}.bitb>div{flex:1;display:flex;flex-direction:column;line-height:1.2}.bitb b{font-size:26px}.bitb span{font-size:13px;opacity:.7}.bitb button{height:50px;padding:0 16px;border-radius:999px;font-weight:800;font-size:15px;background:rgb(127 127 127/.18);color:inherit}.bitb button.ana2{background:linear-gradient(#ffb03a,#f07c1a);color:#fff;box-shadow:0 3px 0 #b85a0e}
+body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 .tepsi{flex:none;height:min(28vw,128px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center}
 .par{display:grid;gap:2px;touch-action:none;cursor:grab;transition:opacity .2s,transform .15s;padding:8px}
 .par i{width:var(--m);height:var(--m);border-radius:4px}
@@ -81,7 +83,7 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 .hay.ac{display:grid}
 .hay i{width:var(--c);height:var(--c);border-radius:5px}
 </style>
-  <div class="tepsi" id="tepsi"></div>
+  <div class="tepsi" id="tepsi"></div><div class="bitb" id="bitb"><div><b id="bitbP"></b><span id="bitbT"></span></div><button id="bitbS"></button><button id="bitbY" class="ana2"></button></div>
 </div>
 <div class="hay" id="hay"></div>
 
@@ -103,8 +105,8 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 <script>
 {
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
-const DIL={tr:{en:'En iyi',seri:'Seri',bitti:'Hamle kalmadı',puan:'Puanın',rekor:'Yeni rekor!',yeni:'Yeni oyun',bak:'Tahtaya bak',sor:'Yeni oyun başlasın mı?',sorp:'Mevcut oyun silinecek.',evet:'Başlat',vaz:'Vazgeç',harika:'Harika!',super:'Süper!',muhtesem:'Muhteşem!',kombo:'Kombo',btn:'EN'},
- en:{en:'Best',seri:'Streak',bitti:'No moves left',puan:'Your score',rekor:'New record!',yeni:'New game',bak:'View board',sor:'Start a new game?',sorp:'Current game will be lost.',evet:'Start',vaz:'Cancel',harika:'Great!',super:'Super!',muhtesem:'Amazing!',kombo:'Combo',btn:'TR'}};
+const DIL={tr:{en:'En iyi',seri:'Seri',bitti:'Hamle kalmadı',puan:'Puanın',rekor:'Yeni rekor!',yeni:'Yeni oyun',bak:'Tahtaya bak',sonuc:'Sonuç',sor:'Yeni oyun başlasın mı?',sorp:'Mevcut oyun silinecek.',evet:'Başlat',vaz:'Vazgeç',harika:'Harika!',super:'Süper!',muhtesem:'Muhteşem!',kombo:'Kombo',btn:'EN'},
+ en:{en:'Best',seri:'Streak',bitti:'No moves left',puan:'Your score',rekor:'New record!',yeni:'New game',bak:'View board',sonuc:'Result',sor:'Start a new game?',sorp:'Current game will be lost.',evet:'Start',vaz:'Cancel',harika:'Great!',super:'Super!',muhtesem:'Amazing!',kombo:'Combo',btn:'TR'}};
 let L=(()=>{try{return localStorage.getItem('b9_dil')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){return 'tr'}})();
 const t=k=>DIL[L][k];
 function dilUygula(){document.documentElement.lang=L;$('tEn').textContent=t('en');$('tSeri').textContent=t('seri');$('dil').textContent=t('btn')}
@@ -130,7 +132,7 @@ function ciz(onizle,pat){
   const tb=$('tahta');if(!tb.children.length){tb.innerHTML=Array.from({length:81},(_,i)=>'<div class="h'+(kutuK(i)?' k':'')+'" data-i="'+i+'"></div>').join('')}
   const on=new Set(onizle||[]),pt=new Set(pat||[]);
   [...tb.children].forEach((el,i)=>{el.className='h'+(kutuK(i)?' k':'')+(G[i]?' d':'')+(on.has(i)?' on':'')+(pt.has(i)?' pat':'')});
-  $('puan').textContent=P;$('enIyi').textContent=Math.max(EN,P);$('seri').textContent=SR;
+  document.body.classList.toggle('bitti',!!bitti);$('bitbP').textContent=P;$('bitbT').textContent=t('bitti');$('bitbS').textContent=t('sonuc');$('bitbY').textContent=t('yeni');$('puan').textContent=P;$('enIyi').textContent=Math.max(EN,P);$('seri').textContent=SR;
 }
 function parHtml(pi,cls){const p=PAR[pi];const R=Math.max(...p.map(a=>a[0]))+1,C=Math.max(...p.map(a=>a[1]))+1;const set=new Set(p.map(a=>a[0]*C+a[1]));
   return {R,C,html:Array.from({length:R*C},(_,i)=>'<i class="'+(set.has(i)?'blk':'')+'" style="'+(set.has(i)?'':'visibility:hidden')+'"></i>').join('')}}
@@ -161,7 +163,9 @@ addEventListener('pointerup',e=>{if(!sur||e.pointerId!==sur.id)return;birak(e.cl
 addEventListener('pointercancel',()=>{if(!sur)return;birak(sur.lx,sur.ly)});
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.kutu'))e.preventDefault()},{passive:false});
 
-function yerlestir(s,pi,r,c){
+function seriIsle(k){try{const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),g=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));const s=JSON.parse(localStorage.getItem('seri_'+k)||'{}');if(s.son===g)return 0;s.gun=s.son===dun?(s.gun||0)+1:1;s.son=g;s.en=Math.max(s.en||0,s.gun);s.top=(s.top||0)+1;localStorage.setItem('seri_'+k,JSON.stringify(s));return s.gun}catch(e){return 0}}
+const seriMsj=n=>n>1?('🔥 '+n+(((localStorage.getItem('salon_dil')||'tr')==='en')?'-day streak!':' günlük seri!')):(((localStorage.getItem('salon_dil')||'tr')==='en')?'🔥 Streak started!':'🔥 Seri başladı!');
+function yerlestir(s,pi,r,c){{const sn=seriIsle('blok');if(sn)setTimeout(()=>mesaj(seriMsj(sn),''),900)}
   const yer=PAR[pi].map(([y,x])=>(r+y)*9+c+x);yer.forEach(i=>G[i]=1);P+=yer.length;T[s]=null;
   {const tb=$('tahta').children,bs=yer.map(i=>tb[i].getBoundingClientRect());ucan((Math.min(...bs.map(q=>q.left))+Math.max(...bs.map(q=>q.right)))/2,Math.min(...bs.map(q=>q.top)),'+'+yer.length)}
   const bl=bolgeler(G);
@@ -178,8 +182,9 @@ function sonra(){if(T.every(x=>x==null))yeniTepsi();cizTepsi();
   if(!T.some(sigar)){bitti=true;kaydet();setTimeout(oyunBitti,500);return}kaydet()}
 function ucan(x,y,t,al){const u=document.createElement('div');u.className='ucan'+(al?' alt':'');u.textContent=t;u.style.left=x+'px';u.style.top=y+'px';document.body.appendChild(u);setTimeout(()=>u.remove(),1000)}
 let mt=null;function mesaj(a,b){$('tost').innerHTML=a+' <span style="opacity:.85">'+b+'</span>';$('tost').classList.add('ac');clearTimeout(mt);mt=setTimeout(()=>$('tost').classList.remove('ac'),1000)}
-function oyunBitti(){const rek=P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
+function oyunBitti(tekrar){const rek=!tekrar&&P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
   perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
+$('bitbY').onclick=()=>yeniOyun();$('bitbS').onclick=()=>oyunBitti(true);
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 $('perde').addEventListener('click',e=>{if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
 $('yeni').onclick=()=>{if(bitti){yeniOyun();return}perde('<h2>'+t('sor')+'</h2><p>'+t('sorp')+'</p><button class="git" data-yeni>'+t('evet')+'</button><button class="ikinci" data-kapat>'+t('vaz')+'</button>')};
