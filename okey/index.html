@@ -21,6 +21,12 @@ body{position:fixed;inset:0;background-color:#2a1a0e;background-image:radial-gra
 button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mn{display:flex;flex-direction:column;gap:8px;text-align:left}.mn button{display:flex!important;align-items:center;gap:12px;width:100%;justify-content:flex-start;background:#f3f4f6!important;color:#152033!important;font-weight:700}
+.mn button.kir{background:#fdecea!important;color:#c0261f!important;margin-top:6px}
+.mod{display:flex;flex-direction:column;gap:10px;text-align:left}.mod button{display:block!important;text-align:left;background:#f3f4f6!important;color:#152033!important;padding:14px!important;height:auto!important;border-radius:16px!important}
+.mod button b{display:block;font-size:17px}.mod button small{display:block;font-weight:500;color:#5b6470;margin-top:3px;font-size:13px;line-height:1.35}
+body.elle #at,body.elle #bitir{display:none}
 </style>
 </head>
 <body>
@@ -68,7 +74,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 
 </style>
 <div class="kap">
-  <header class="ust"><a class="yu" href="../" aria-label="Oyun Salonu">‹</a><h1>Okey</h1><button class="yu" id="tema" aria-label="Masa rengi">🎨</button><button class="yu" id="kur" aria-label="Kurallar">?</button><button class="yu pes" id="pes">Pes</button><button class="yu" id="dil">EN</button><button class="yu" id="yeni" aria-label="Yeni el">↻</button></header>
+  <header class="ust"><a class="yu" href="../" aria-label="Oyun Salonu">‹</a><h1>Okey</h1><button class="yu" id="menu" aria-label="Menü">☰</button><span hidden><button class="yu" id="tema" aria-label="Masa rengi">🎨</button><button class="yu" id="kur" aria-label="Kurallar">?</button><button class="yu pes" id="pes">Pes</button><button class="yu" id="dil">EN</button><button class="yu" id="yeni" aria-label="Yeni el">↻</button></span></header>
   <div class="masa" id="masa">
     <div class="atk k" id="d2"></div><div class="oy" id="o2"></div><div class="atk k" id="d1"></div>
     <div class="oy yan" id="o3"></div>
@@ -78,7 +84,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
   </div>
 
 <style>
-.t{width:var(--tw);height:var(--th);border-radius:calc(var(--tw)*.16);background:linear-gradient(#fffdf6,#ece1c4);box-shadow:0 calc(var(--tw)*.1) 0 #cdbd92,0 4px 4px rgb(0 0 0/.28);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--th)*.12);font:800 calc(var(--tw)*.62)/1 Rubik,sans-serif;position:relative;transition:transform .12s;contain:layout paint}
+.t{width:var(--tw);height:var(--th);border-radius:calc(var(--tw)*.16);background:linear-gradient(#fffdf6,#ece1c4);box-shadow:0 calc(var(--tw)*.1) 0 #cdbd92,0 4px 4px rgb(0 0 0/.28);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(var(--th)*.12);font:800 calc(var(--tw)*.7)/1 Rubik,sans-serif;position:relative;transition:transform .12s;contain:layout paint}
 .t.c0{color:var(--k)}.t.c1{color:var(--s)}.t.c2{color:var(--m)}.t.c3{color:var(--sy)}
 .t::after{content:"";width:calc(var(--tw)*.24);height:calc(var(--tw)*.24);border-radius:50%;background:currentColor;margin-top:calc(var(--th)*.1);opacity:.9}
 .t.ok{box-shadow:inset 0 1px 0 #fff,0 calc(var(--tw)*.1) 0 #cdbd92,0 0 0 2px #ffd84a,0 4px 8px rgb(0 0 0/.3)}
@@ -88,11 +94,11 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .t.kalk{opacity:.18}
 .k{--tw:32px;--th:46px}
 /* gerçekçi ıstaka: arka pano + iki raf */
-.istaka{flex:none;position:relative;border-radius:10px 10px 14px 14px;padding:8px 6px 0;
+.istaka{flex:none;position:relative;border-radius:10px 10px 14px 14px;padding:8px 3px 0;
   background:linear-gradient(180deg,#9b6634 0%,#7d4e23 55%,#6a4019 100%);
   box-shadow:inset 0 2px 0 rgb(255 255 255/.18),inset 0 0 0 1px #4a2c10,0 14px 24px rgb(0 0 0/.55);
-  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));column-gap:2px;
-  --tw:min(calc((min(100vw,560px) - 40px)/13),40px,max(18px,calc((var(--vh,100vh) - 400px)/3.1)));--th:calc(var(--tw)*1.42)}
+  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));column-gap:1px;
+  --tw:min(calc((min(100vw,560px) - 26px)/13),46px,max(20px,calc((var(--vh,100vh) - 340px)/2.9)));--th:calc(var(--tw)*1.5)}
 
 .raf{grid-column:1/-1;height:9px;margin:0 -6px;background:linear-gradient(#c58a4c,#8f5a28 60%,#5e3a17);box-shadow:0 3px 4px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);position:relative;z-index:2}
 .raf.alt2{border-radius:0 0 14px 14px;height:12px}
@@ -131,7 +137,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
   body{background:radial-gradient(110% 90% at 50% 40%,var(--c1,#2c925f),var(--c2,#1b6942) 60%,var(--c3,#13502f))}
   body::after{content:"";position:fixed;inset:0;pointer-events:none;background:var(--desen,none);opacity:.5}
   .kap{max-width:none;padding:0;display:block;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
-    --W:calc(100vw - var(--sl) - var(--sr) - 196px);--LTW:min(calc((var(--W) - 34px)/13),calc((var(--vh,100vh) - 64px)*.23/1.42));--LTH:calc(var(--LTW)*1.42)}
+    --W:calc(100vw - var(--sl) - var(--sr) - 196px);--LTW:min(calc((var(--W) - 30px)/13),calc((var(--vh,100vh) - 64px)*.26/1.42));--LTH:calc(var(--LTW)*1.42)}
   .ust{position:absolute;left:calc(var(--sl) + 8px);top:6px;bottom:6px;width:44px;height:auto;flex-direction:column;justify-content:flex-start;gap:6px;z-index:6}
   .ust h1{display:none}.ust .yu{width:42px;height:42px;min-width:0;padding:0;font-size:13px;flex:none}
   .masa{position:absolute;top:0;bottom:0;left:calc(var(--sl) + 60px);right:calc(var(--sr) + 128px);border:0;border-radius:0;box-shadow:none;background:none;min-height:0;
@@ -408,6 +414,17 @@ let k=null;try{k=JSON.parse(localStorage.getItem('okey1')||'null')}catch(e){}
 if(k&&k.el&&!k.bitti){G=k;ciz();if(G.sira!==0)setTimeout(botOyna,450)}else yeniEl();
 window.__okey={seriMi:el=>seriMi(el),ciftMi:el=>ciftMi(el),G:()=>G};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
+
+function modSor(ilk){perde('<h2>'+(L==='en'?'How do you want to play?':'Nasıl oynamak istersin?')+'</h2><div class="mod"><button data-mod="elle"><b>✋ '+(L==='en'?'By hand':'Elle, gerçek gibi')+'</b><small>'+(L==='en'?'Drag a tile to the table to discard; drop it in the centre to finish.':'Taşı sürükleyip masaya bırakınca atarsın, ortaya bırakınca elini bitirirsin. Buton yok.')+'</small></button><button data-mod="sec"><b>👆 '+(L==='en'?'Tap & buttons':'Seçerek')+'</b><small>'+(L==='en'?'Tap a tile, then use Discard / Finish buttons.':'Taşa dokun, sonra At / Bitir butonuna bas. Sürükleme de çalışır.')+'</small></button></div>'+(ilk?'':'<p style="font-size:12px;color:#8a909a;margin-top:10px">'+(L==='en'?'You can change this from the menu.':'Bunu menüden her zaman değiştirebilirsin.')+'</p>'))}
+function modUygula(){document.body.classList.toggle('elle',localStorage.getItem('okey_mod')==='elle')}
+modUygula();
+$('menu').onclick=()=>{const m=localStorage.getItem('okey_mod')==='elle';perde('<h2>'+(L==='en'?'Menu':'Menü')+'</h2><div class="mn"><button data-mn="yeni">↻ '+(L==='en'?'New hand':'Yeni el')+'</button><button data-mn="mod">'+(m?'✋':'👆')+' '+(L==='en'?'Play style: ':'Oynama şekli: ')+(m?(L==='en'?'By hand':'Elle'):(L==='en'?'Tap':'Seçerek'))+'</button><button data-mn="tema">🎨 '+(L==='en'?'Table colour':'Masa rengi')+'</button><button data-mn="kur">📖 '+(L==='en'?'Rules':'Kurallar')+'</button><button data-mn="dil">🌐 '+(L==='en'?'Türkçe':'English')+'</button><button data-mn="salon">🏠 '+(L==='en'?'Back to salon':'Salona dön')+'</button><button data-mn="pes" class="kir">🏳️ '+(L==='en'?'Give up this hand':'Bu eli bırak (pes et)')+'</button></div>')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mn],[data-mod]');if(!b)return;
+ if(b.dataset.mod){localStorage.setItem('okey_mod',b.dataset.mod);modUygula();$('perde').classList.remove('ac');return}
+ const k=b.dataset.mn;$('perde').classList.remove('ac');
+ if(k==='mod'){setTimeout(()=>modSor(false),30);return}if(k==='salon'){location.href='../';return}
+ setTimeout(()=>{const t=document.getElementById(k);t&&t.click()},30)});
+if(!localStorage.getItem('okey_mod'))setTimeout(()=>modSor(true),400);
 }
 </script>
 </body>
