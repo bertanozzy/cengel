@@ -136,6 +136,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .ev-para{background:linear-gradient(#ffe08a,#f5b81f);color:#3a2a00;font-weight:800;border-radius:999px;padding:7px 14px;box-shadow:0 2px 0 #c98f10}
 .ev-sahne{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 4px;overflow:visible}
 .ev-pet{width:170px;height:212px;filter:drop-shadow(0 10px 12px rgb(0 0 0/.15))}
+.ev-poncik{width:100%;border:0;border-radius:14px;padding:12px;margin-bottom:10px;font:700 15px Rubik,sans-serif;background:linear-gradient(90deg,#ff9a4a,#f2701c);color:#fff}.ev-poz{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 10px}.ev-poz button{border:0;border-radius:99px;padding:7px 12px;font:600 13px Rubik,sans-serif;background:rgb(127 127 127/.13);color:var(--ink)}.ev-poz button.on{background:#ff8a3d;color:#fff}
 .ev-pet.sev{animation:evSev .6s ease}.ev-pet.yer{animation:evYer .7s ease}.ev-pet.tara{animation:evTara .7s ease}
 @keyframes evSev{30%{transform:scale(1.08,.94)}60%{transform:scale(.96,1.05)}}
 @keyframes evYer{25%,75%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
@@ -171,7 +172,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 <div class="evc" id="evc"><div class="evk" id="evk"></div></div>
 <div class="perde" id="perde"><div class="kutu"><h3 id="tKar">Karakterini seç</h3><input id="adIn" maxlength="16" placeholder="İsim ver" style="width:100%;height:48px;border-radius:14px;border:2px solid #d9e1ec;padding:0 14px;font:600 17px Rubik,sans-serif;margin-bottom:12px;background:var(--bg);color:var(--ink)"><div class="secs" id="secs"></div><button class="git" id="tamam">Tamam</button></div></div>
 
-<script src="ortak.js"></script>
+<script src="ortak.js"></script><script src="kedi.js"></script>
 <script>
 {
 const KAR={
@@ -197,7 +198,7 @@ function ciz(){const t=T[L];document.documentElement.lang=L;
     e.className='seri';if(o.son===bu){e.classList.add('var');e.textContent='🔥 '+o.gun}else if(o.son===dun&&o.gun){e.classList.add('risk');e.textContent='🔥 '+o.gun+(L==='en'?' · play today':' · bugün oyna')}else e.textContent='';
     e.title=(L==='en'?'Best: ':'En uzun: ')+(o.en||0)});
   const en=+al('b9_en',0);$('tB').textContent=t.b+(en?' · '+t.en+': '+en:'');
-  const O=window.Ortak,dd=O.durum(),bk=O.bakim();$('benAv').innerHTML=O.evcil(dd,'width="100%" height="100%"');const evAd=al('salon_evcil','')||KAR[HMAP[dd.hayvan]||ben].ad;$('benAd').textContent=evAd+(ad?' · @'+ad:'');
+  const O=window.Ortak,dd=O.durum(),bk=O.bakim();$('benAv').innerHTML=canli(dd);const evAd=al('salon_evcil','')||KAR[HMAP[dd.hayvan]||ben].ad;$('benAd').textContent=evAd+(ad?' · @'+ad:'');
   $('para').textContent='🪙 '+O.altin();
   $('bar3').innerHTML=[['🍖',bk.tok],['🫧',bk.tem],['💛',bk.mut]].map(x=>'<span style="'+(x[1]<30?'background:#ffd2cc':'')+'">'+x[0]+' '+Math.round(x[1])+'%</span>').join('');$('adIn').placeholder=L==='tr'?'Karakterine isim ver':'Name your character'}
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';yaz('salon_dil',L);yaz('b9_dil',L);ciz()};
@@ -213,17 +214,21 @@ const HMAP={kedi:'tarcin',kuzu:'pamuk',tilki:'lokum',baykus:'bilge',kaplumbaga:'
 let evSek='bakim';
 const EV={tr:{bakim:'Bakım',gor:'Görünüş',magaza:'Mağaza',tok:'Tokluk',tem:'Temizlik',mut:'Mutluluk',mama:'Mama ver',tara:'Tara',sev:'Sev',ad:'İsim',hay:'Hayvan',tuy:'Tüy rengi',gs:'Sol göz',gd:'Sağ göz',des:'Desen',duz:'Düz',ciz:'Çizgili',al:'Al',tak:'Tak',cik:'Çıkar',yok:'Yetersiz 🪙',kapat:'Kapat',kazan:'Oyun oynadıkça 🪙 kazanırsın',acik:'Karnı aç!',kirli:'Taranmak istiyor',uzgun:'Seninle oynamak istiyor',iyi:'Çok mutlu!'},
  en:{bakim:'Care',gor:'Look',magaza:'Shop',tok:'Food',tem:'Clean',mut:'Joy',mama:'Feed',tara:'Brush',sev:'Pet',ad:'Name',hay:'Animal',tuy:'Fur',gs:'Left eye',gd:'Right eye',des:'Pattern',duz:'Plain',ciz:'Striped',al:'Buy',tak:'Wear',cik:'Remove',yok:'Not enough 🪙',kapat:'Close',kazan:'Earn 🪙 by playing games',acik:'Hungry!',kirli:'Wants brushing',uzgun:'Wants to play',iyi:'Very happy!'}};
+function canli(d,poz){const O=window.Ortak;if(d.hayvan==='kedi'&&window.KediDetay){KediDetay.stil();return KediDetay.svg(Object.assign({},d,{_ad:al('salon_evcil','')||'Poncik'}),poz||al('kd_poz','otur'),'width="100%" height="100%"')}return O.evcil(d,'width="100%" height="100%"')}
+function kdRastgele(el){if(!el)return;const h=['esne','gerin','mirr','zipla'][Math.floor(Math.random()*4)];KediDetay.oynat(el,h,h==='mirr'?2000:2400)}
+setInterval(()=>{if(document.hidden||!window.KediDetay)return;const ac=document.getElementById('evc');const el=ac&&ac.classList.contains('ac')?document.querySelector('.ev-pet'):document.getElementById('benAv');if(Math.random()<.5)kdRastgele(el)},7000);
 function evcilAc(sek){evSek=sek||'bakim';$('evc').classList.add('ac');evCiz()}
 function evCiz(anim){const O=window.Ortak,d=O.durum(),b=O.bakim(),e=EV[L];
   const kg=b.kilo==null?50:b.kilo;const ruh=b.tok<30?e.acik:kg>75?(L==='tr'?'Biraz fazla yedi, oynamak lazım':'Ate a bit too much'):kg<30?(L==='tr'?'Zayıfladı, besle!':'Getting thin, feed me!'):b.tem<30?e.kirli:b.mut<30?e.uzgun:e.iyi;
   let h='<div class="ev-ust"><button class="ev-x" data-evx aria-label="'+e.kapat+'">✕</button><span class="ev-para">🪙 '+O.altin()+'</span></div>'+
-    '<div class="ev-sahne"><div class="ev-pet'+(anim?' '+anim:'')+'">'+O.evcil(d,'width="100%" height="100%"')+'</div><div class="ev-ad">'+(al('salon_evcil','')||KAR[HMAP[d.hayvan]||'tarcin'].ad).replace(/[<>&]/g,'')+'</div><div class="ev-ruh">'+ruh+'</div></div>'+
-    '<div class="ev-sek">'+['bakim','gor','magaza'].map(k=>'<button data-evs="'+k+'" class="'+(k===evSek?'on':'')+'">'+e[k]+'</button>').join('')+'</div><div class="ev-ic">';
+    '<div class="ev-sahne"><div class="ev-pet'+(anim?' '+anim:'')+'" data-evpet>'+canli(d)+'</div><div class="ev-ad">'+(al('salon_evcil','')||KAR[HMAP[d.hayvan]||'tarcin'].ad).replace(/[<>&]/g,'')+'</div><div class="ev-ruh">'+ruh+'</div></div>'+
+    (d.hayvan==='kedi'?'<div class="ev-poz">'+[['otur','🪑',L==='tr'?'Otur':'Sit'],['keyif','🛋️',L==='tr'?'Keyif':'Lounge'],['uzan','😴',L==='tr'?'Uzan':'Lie down']].map(x=>'<button data-kpoz="'+x[0]+'" class="'+(al('kd_poz','otur')===x[0]?'on':'')+'">'+x[1]+' '+x[2]+'</button>').join('')+'<button data-khar="esne">🥱 '+(L==='tr'?'Esne':'Yawn')+'</button><button data-khar="gerin">🙆 '+(L==='tr'?'Gerin':'Stretch')+'</button></div>':'')+'<div class="ev-sek">'+['bakim','gor','magaza'].map(k=>'<button data-evs="'+k+'" class="'+(k===evSek?'on':'')+'">'+e[k]+'</button>').join('')+'</div><div class="ev-ic">';
   if(evSek==='bakim'){
     h+=[['tok','🍖'],['tem','🫧'],['mut','💛']].map(([k,ik])=>'<div class="ev-bar"><span>'+ik+' '+e[k]+'</span><i><b style="width:'+Math.round(b[k])+'%;background:'+(b[k]<30?'#f05a4a':b[k]<60?'#f2b33d':'#3cc07a')+'"></b></i><em>'+Math.round(b[k])+'%</em></div>').join('');
     h+='<div class="ev-bar"><span>⚖️ '+(L==='tr'?'Kilo':'Weight')+'</span><i><b style="width:'+Math.round(kg)+'%;background:'+(kg>75||kg<30?'#f2b33d':'#3cc07a')+'"></b></i><em>'+(kg>75?(L==='tr'?'Kilolu':'Chubby'):kg<30?(L==='tr'?'Zayıf':'Thin'):(L==='tr'?'İdeal':'Ideal'))+'</em></div>';
     h+='<div class="ev-dug"><button data-eva="mama">🍖 '+e.mama+'<small>5 🪙</small></button><button data-eva="tara">🪮 '+e.tara+'<small>'+(L==='tr'?'ücretsiz':'free')+'</small></button><button data-eva="sev">🤚 '+e.sev+'<small>'+(L==='tr'?'ücretsiz':'free')+'</small></button></div><p class="ev-not">'+e.kazan+'</p>';
   }else if(evSek==='gor'){
+    h+='<button data-poncik class="ev-poncik">🐱 '+(L==='tr'?'Poncik görünümü (tek dokunuş)':'Poncik look (one tap)')+'</button>';
     h+='<label class="ev-l">'+(L==='tr'?'Karakterinin adı':'Character name')+'</label><input id="evAd" maxlength="16" value="'+al('salon_evcil','').replace(/"/g,'')+'" placeholder="'+(KAR[HMAP[d.hayvan]||'tarcin'].ad)+'">';
     h+='<label class="ev-l">'+(L==='tr'?'Kullanıcı adın (oyunlarda ve sıralamada görünür)':'Your username (shown in games and rankings)')+'</label><input id="evKad" maxlength="16" value="'+(ad||'').replace(/"/g,'')+'" placeholder="'+(L==='tr'?'ör. Kral':'e.g. King')+'">';
     h+='<label class="ev-l">'+e.hay+'</label><div class="ev-sw">'+Object.keys(O.HAYVAN).map(k=>'<button data-evh="'+k+'" class="ev-hay'+(d.hayvan===k?' on':'')+'"><span>'+O.avatar(Object.assign({},d,{hayvan:k,tak:{}})).replace('<svg ','<svg width="44" height="44" ')+'</span>'+O.HAYVAN[k][L==='tr'?0:1]+'</button>').join('')+'</div>';
@@ -243,15 +248,18 @@ function evCiz(anim){const O=window.Ortak,d=O.durum(),b=O.bakim(),e=EV[L];
   }
   $('evk').innerHTML=h+'</div>'}
 function kalp(ik){const s=document.querySelector('.ev-sahne');if(!s)return;for(let i=0;i<6;i++){const k=document.createElement('span');k.className='ev-kalp';k.textContent=ik;k.style.left=(30+Math.random()*40)+'%';k.style.animationDelay=(i*90)+'ms';s.appendChild(k);setTimeout(()=>k.remove(),1500)}}
-$('evk').addEventListener('click',ev=>{const O=window.Ortak,t=ev.target.closest('button');if(!t)return;const d=O.durum();
+$('evk').addEventListener('click',ev=>{const O=window.Ortak,pp=ev.target.closest('[data-evpet]');if(pp&&window.KediDetay){kdRastgele(pp);return}const t=ev.target.closest('button');if(!t)return;const d=O.durum();
   if(t.dataset.evx!=null){$('evc').classList.remove('ac');ciz();return}
   if(t.dataset.evs){evSek=t.dataset.evs;evCiz();return}
   const a=t.dataset.eva;if(a){
-    if(a==='mama'){if(O.altin()<5){t.classList.add('salla');setTimeout(()=>t.classList.remove('salla'),400);return}O.altinEkle(-5);O.bakimEkle('tok',30);O.bakimEkle('mut',4);evCiz('yer');kalp('🍖')}
-    if(a==='tara'){O.bakimEkle('tem',25);O.bakimEkle('mut',3);evCiz('tara');kalp('✨')}
-    if(a==='sev'){O.bakimEkle('mut',12);evCiz('sev');kalp('💛')}
+    if(a==='mama'){if(O.altin()<5){t.classList.add('salla');setTimeout(()=>t.classList.remove('salla'),400);return}O.altinEkle(-5);O.bakimEkle('tok',30);O.bakimEkle('mut',4);evCiz('yer');kalp('🍖');window.KediDetay&&KediDetay.oynat(document.querySelector('.ev-pet'),'zipla',800)}
+    if(a==='tara'){O.bakimEkle('tem',25);O.bakimEkle('mut',3);evCiz('tara');kalp('✨');window.KediDetay&&KediDetay.oynat(document.querySelector('.ev-pet'),'gerin')}
+    if(a==='sev'){O.bakimEkle('mut',12);evCiz('sev');kalp('💛');window.KediDetay&&KediDetay.oynat(document.querySelector('.ev-pet'),'mirr',2000)}
     try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}return}
   if(t.dataset.evh){d.hayvan=t.dataset.evh;O.durumYaz(d);ben=HMAP[d.hayvan];yaz('salon_ben',ben);try{const c=JSON.parse(al('cd2_ayar','{}'));c.ben=ben;yaz('cd2_ayar',JSON.stringify(c))}catch(_){}evCiz('sev');return}
+  if(t.dataset.kpoz){yaz('kd_poz',t.dataset.kpoz);evCiz();const p=document.querySelector('.ev-pet');setTimeout(()=>KediDetay.oynat(p,t.dataset.kpoz==='uzan'?'gerin':'zipla'),30);try{$('benAv').innerHTML=canli(O.durum())}catch(_){}return}
+  if(t.dataset.khar){KediDetay.oynat(document.querySelector('.ev-pet'),t.dataset.khar);return}
+  if(t.dataset.poncik!=null){Object.assign(d,{hayvan:'kedi',desen:'van',tuy:'turuncu',gozS:'yesil',gozD:'yesil',burun:'pembe',corap:true});O.durumYaz(d);if(!al('salon_evcil',''))yaz('salon_evcil','Poncik');evCiz('sev');return}
   if(t.dataset.evt){d.tuy=t.dataset.evt;O.durumYaz(d);evCiz('sev');return}
   if(t.dataset.evd){d.desen=t.dataset.evd;if(d.desen==='van'&&!d.tuy)d.tuy='turuncu';O.durumYaz(d);evCiz('sev');return}
   if(t.dataset.evt2){d.tuy2=t.dataset.evt2;O.durumYaz(d);evCiz('sev');return}
