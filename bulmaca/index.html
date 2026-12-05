@@ -682,7 +682,7 @@ function yeniOyun(){
   $('izg').innerHTML='';$('tanim').innerHTML='<i>Bulmaca hazırlanıyor…</i>';
   setTimeout(()=>{
     const b=BOY[AY.boy]||BOY.n,p=uret(b.R,b.C);
-    O={R:b.R,C:b.C,G:p.G,W:p.W,pS:0,pR:0,sira:'s',hak:3,raf:Array(RAF).fill(null),bek:{},rakip:AY.rakip,ben:AY.ben,bitti:false,bas:Date.now()};
+    O={surum:3,R:b.R,C:b.C,G:p.G,W:p.W,pS:0,pR:0,sira:'s',hak:3,raf:Array(RAF).fill(null),bek:{},rakip:AY.rakip,ben:AY.ben,bitti:false,bas:Date.now()};
     rafDoldur(true);secT=null;secH=null;ilerle(-1);kaydet();cizIzg();ciz();
   },30);
 }
@@ -865,7 +865,7 @@ $('perde').addEventListener('click',e=>{
   if(e.target.id==='perde'||e.target.closest('[data-kapat]'))$('perde').classList.remove('ac')});
 
 let k=null;try{k=JSON.parse(localStorage.getItem('cd2')||'null')}catch(e){}
-if(k&&k.G&&k.W&&k.R){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';ilerle(-1);cizIzg();ciz()}else yeniOyun();
+if(k&&k.G&&k.W&&k.R&&k.surum===3){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';ilerle(-1);cizIzg();ciz()}else yeniOyun();
 let cerceve=false;try{cerceve=window.top!==window.self}catch(e){cerceve=true}
 const vh=()=>{const v=window.visualViewport?Math.min(innerHeight,visualViewport.height):innerHeight;document.documentElement.style.setProperty('--vh',(v-(cerceve?84:0))+'px');window.scrollTo(0,0)};if(window.visualViewport)visualViewport.addEventListener('resize',()=>vh());vh();addEventListener('resize',vh);addEventListener('orientationchange',()=>setTimeout(vh,300));
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
