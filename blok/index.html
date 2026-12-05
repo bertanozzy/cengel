@@ -81,7 +81,8 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 @keyframes gid{50%{transform:scale(1.15);background:var(--gold)}100%{transform:scale(.2);opacity:0}}
 .ucan{position:fixed;z-index:45;transform:translate(-50%,0);font:800 22px Rubik,sans-serif;color:var(--b2);text-shadow:0 1px 0 #fff,0 0 8px #fff;pointer-events:none;animation:ucus 1s ease-out forwards}.ucan.alt{color:#e08a00;font-size:26px}
 @keyframes ucus{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50px)}}
-.tost{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.8);font:800 30px Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#ff9a3d,#ff5a7a);padding:10px 20px;border-radius:18px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;box-shadow:0 10px 30px rgb(255 90 122/.4);z-index:5}
+.tost{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.8);font:800 30px Rubik,sans-serif;color:#fff;background:linear-gradient(135deg,#ff9a3d,#ff5a7a);padding:10px 20px;border-radius:18px;opacity:0;pointer-events:none;transition:.2s;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px);line-height:1.15;box-shadow:0 10px 30px rgb(255 90 122/.4);z-index:5}
+.tost.uzun{font-size:20px}
 .tost.ac{opacity:1;transform:translate(-50%,-50%) scale(1)}
 </style>
   <div class="tahtaK" id="tahtaK"><div class="tahta" id="tahta" role="grid"></div><div class="tost" id="tost"></div></div>
@@ -228,7 +229,7 @@ function gorevCiz(){const {g,st}=gorevBugun(),el=$('gorev');el.classList.toggle(
   el.innerHTML='<i>'+(st.ok?'✓':'+25 🪙')+'</i>'+(L==='tr'?'Görev: ':'Daily: ')+g[L]+(st.ok?'':' <u>'+Math.min(st.v,g.h)+'/'+g.h+'</u>')}
 function gorevIlerle(tur,deger,topla){const {g,st}=gorevBugun();if(st.ok||g.t!==tur)return;
   st.v=topla?st.v+deger:Math.max(st.v,deger);if(st.v>=g.h){st.ok=true;paraEkle(25);konfeti(innerWidth/2,innerHeight*.25,70);setTimeout(()=>mesaj(L==='tr'?'Günün görevi tamam!':'Daily done!','+25 🪙'),300)}gorevYaz(st);gorevCiz()}
-$('gorev').onclick=()=>{const {g,st}=gorevBugun();mesaj(g[L],st.ok?'✓':Math.min(st.v,g.h)+'/'+g.h)};
+$('gorev').onclick=()=>{const {g,st}=gorevBugun();$('tost').classList.add('uzun');mesaj(g[L],st.ok?'✓':Math.min(st.v,g.h)+'/'+g.h);setTimeout(()=>$('tost').classList.remove('uzun'),1800)};
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 $('perde').addEventListener('click',e=>{if(e.target.closest('[data-ilk]')){$('ilk10').click();return}if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
 $('yeni').onclick=()=>{if(bitti){yeniOyun();return}perde('<h2>'+t('sor')+'</h2><p>'+t('sorp')+'</p><button class="git" data-yeni>'+t('evet')+'</button><button class="ikinci" data-kapat>'+t('vaz')+'</button>')};
