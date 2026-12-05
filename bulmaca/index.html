@@ -18,11 +18,11 @@
    PICTURE: ızgara ekranın ortasında, altında tahta raf; karakterler skor şeridinde konuşur
    COLOUR and TYPE: kâğıt beyazı kareler, gök mavisi tanım kareleri, kobalt (sen) ve mercan (rakip); Barlow Condensed tanım, Rubik harf
    LAYOUT: tek ekran, hiç kaymaz: üst şerit, skor, ızgara (esnek), tanım, raf, düğmeler */
-:root{color-scheme:light dark;--bg:light-dark(#e8eef7,#0f1318);--ink:light-dark(#152033,#eef2f7);--mut:light-dark(#5f6b7d,#98a2b0);--hc:light-dark(#ffffff,#1b2028);--ic:light-dark(#d5e5f5,#22324a);--it:light-dark(#18355f,#d5e5f5);--ln:light-dark(#9fb0c6,#384354);--sen:light-dark(#2547c9,#86a0ff);--rak:light-dark(#d9482f,#ff8a73);--sec:light-dark(#fff1a8,#4d4416);--bos:light-dark(#c4d0de,#151a20)}
+:root{color-scheme:light dark;--bg:light-dark(#e3f2ea,#0f1318);--ink:light-dark(#152033,#eef2f7);--mut:light-dark(#5f6b7d,#98a2b0);--hc:light-dark(#ffffff,#1b2028);--ic:light-dark(#dcefe3,#22324a);--it:light-dark(#1f4a33,#d5e5f5);--ln:light-dark(#c3dccc,#384354);--sen:light-dark(#2547c9,#86a0ff);--rak:light-dark(#d9482f,#ff8a73);--sec:light-dark(#fff1a8,#4d4416);--bos:light-dark(#d3e7da,#151a20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-touch-callout:none}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{position:fixed;inset:0}
-body{position:fixed;inset:0;background:radial-gradient(130% 55% at 50% 0%,light-dark(#ffffff,#1a2540),transparent 70%),var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+body{position:fixed;inset:0;background:linear-gradient(light-dark(#eaf6ef,#0f1318),light-dark(#dcefe4,#0f1318));color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -69,6 +69,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
     </svg>
     <header class="ust">
       <a class="yu" href="../" aria-label="Oyun Salonu" style="text-decoration:none;color:#152033">‹</a><div class="logo" aria-label="Çengel Düello"><i>Ç</i><i>E</i><i>N</i><i>G</i><i>E</i><i>L</i><span>Düello</span></div>
+      <button class="yu" id="bastan" aria-label="Baştan başla">↻</button>
       <button class="yu" id="yardim" aria-label="Nasıl oynanır">?</button>
       <button class="yu" id="ayar" aria-label="Ayarlar ve yeni oyun"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </header>
@@ -110,20 +111,37 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .sahne .balon{top:auto;bottom:-2px;right:12px;transform:translateY(100%)}
 .sahne .balon.ac{transform:translateY(110%)}
 .sahne .balon::before{right:30px}
+
+/* kompakt sahne */
+.sahne{padding-bottom:8px!important;border-radius:0 0 20px 20px!important}
+.sahne .ust{height:36px!important}
+.logo i{width:19px!important;height:22px!important;font-size:13px!important}
+.sahne .logo span{font-size:17px!important}
+.sahne .yu{width:36px;height:36px}
+.sahne .skor{margin-top:4px!important;align-items:center!important}
+.sahne .oy{flex-direction:row!important;gap:6px!important}
+.sahne .oy.r{flex-direction:row-reverse!important}
+.sahne .oy .av{width:46px!important;height:46px!important;padding:2px!important;border-width:2.5px!important}
+.sahne .bil{padding:2px 8px!important;gap:4px!important}
+.sahne .bil .ad{font-size:12px!important}.sahne .bil b{font-size:16px!important}
+.orta{gap:3px!important;padding-bottom:0!important}.orta .sira{font-size:12px!important;padding:3px 9px!important}
+.yuzde{font-size:10.5px!important}.ilerle{height:5px!important}
+.kap{gap:5px!important}
+.tahta{place-items:center!important}
 </style>
 <style>
 .tahta{flex:1;min-height:0;display:grid;place-items:center;position:relative}
-.izg{touch-action:none;display:grid;gap:1px;background:var(--ln);border:3px solid light-dark(#1d2b4a,#4a5670);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px rgb(20 40 80/.18),0 0 0 5px light-dark(#fff,#1b2028)}
+.izg{touch-action:none;display:grid;gap:1px;background:var(--ln);border:2px solid light-dark(#b5d3c0,#4a5670);border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgb(30 90 60/.12)}
 .c{width:var(--s);height:var(--s);position:relative;background:var(--hc)}
-.c.b{background:color-mix(in srgb,var(--ic) 55%,var(--bos))}
-.c.i{background:linear-gradient(160deg,light-dark(#e4effa,#28395a),var(--ic));color:var(--it);display:flex;flex-direction:column}
+.c.b{background:var(--bos)}
+.c.i{background:var(--ic);color:var(--it);display:flex;flex-direction:column}
 .c.i .t{flex:1;display:grid;place-items:center;text-align:center;padding:1px 2px;font:700 calc(var(--s)*.2)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;position:relative;overflow-wrap:anywhere;hyphens:auto}
 .c.i .t+.t{border-top:1px solid color-mix(in srgb,var(--it) 30%,transparent)}
 .c.i .t svg{width:calc(var(--s)*.74);height:calc(var(--s)*.74);display:block}
 .c.i .t+.t svg,.c.i .t:has(+.t) svg{width:calc(var(--s)*.4);height:calc(var(--s)*.4)}
 .ok{position:absolute;width:0;height:0;border:calc(var(--s)*.1) solid transparent;z-index:3;pointer-events:none}
-.ok.s{right:calc(var(--s)*-.2);top:calc(50% - var(--s)*.1);border-left-color:var(--it)}
-.ok.d{bottom:calc(var(--s)*-.2);left:calc(50% - var(--s)*.1);border-top-color:var(--it)}
+.ok.s{right:calc(var(--s)*-.2);top:calc(50% - var(--s)*.1);border-left-color:#4f9a6c}
+.ok.d{bottom:calc(var(--s)*-.2);left:calc(50% - var(--s)*.1);border-top-color:#4f9a6c}
 .c.i.bit{opacity:.45}
 .c.h{display:grid;place-items:center;font:800 calc(var(--s)*.56)/1 Rubik,sans-serif}
 .c.h.k{background:var(--sec)}
@@ -692,7 +710,7 @@ function ciz(){
   izgDurum();
   $('raf').innerHTML=O.raf.map((h,i)=>'<button class="tas'+(h?'':' bos')+(i===secT?' sec':'')+'" data-i="'+i+'"'+(O.sira!=='s'||O.bitti||!h?' disabled':'')+'>'+(h||'')+'</button>').join('');
   $('pS').textContent=O.pS;$('pR').textContent=O.pR;
-  $('sAv').innerHTML=KAR[O.ben].svg;$('sAd').textContent='Sen';
+  $('sAv').innerHTML=KAR[O.ben].svg;$('sAd').textContent=(function(){try{return localStorage.getItem('salon_ad')||'Sen'}catch(e){return 'Sen'}})();
   const rk=RAKIP[O.rakip];$('oyR').classList.toggle('yok',!rk);
   if(rk){$('rAv').innerHTML=KAR[rk.k].svg;$('rAd').textContent=KAR[rk.k].ad}
   {const tum=O.G.filter(x=>x&&x.t==='h').length,dl=O.G.filter(x=>x&&x.t==='h'&&x.f).length,y=Math.round(dl*100/Math.max(tum,1));
@@ -835,6 +853,7 @@ function ayarHtml(){
   '<h3>Izgara</h3><div class="sec2"><button data-boy="n" class="'+(AY.boy==='n'?'on':'')+'">Normal 7×9</button><button data-boy="b" class="'+(AY.boy==='b'?'on':'')+'">Büyük 8×11</button></div>'+
   '<button class="git" data-yeni>Başlat</button>'}
 $('ayar').onclick=()=>perde(ayarHtml());
+$('bastan').onclick=()=>perde('<h2>Baştan başlayalım mı?</h2><p>Bu bulmaca bırakılır, yenisi gelir.</p><button class="git" data-yeni>Evet, yeni bulmaca</button><button class="git" data-kapat style="background:var(--bg);color:var(--ink)">Vazgeç</button>');
 $('yardim').onclick=()=>perde('<h2>Nasıl oynanır</h2><ul><li>Tanım karesindeki ok kelimenin yönünü gösterir. Resimli tanımlar resmin adıdır.</li><li>Taşı parmağınla sürükleyip kareye bırak. Bir karede taşı tekrar sürükleyip yerini değiştirebilir, dokunup rafa geri alabilirsin.</li><li>Hazır olunca <b>Onayla</b>. Doğru harfler +1 puan; bir kelimeyi tamamlarsan kelime uzunluğu kadar bonus. Yanlış harfler −1 puan alır ve rafına geri döner.</li><li>Onayladıktan sonra sıra rakibe geçer. Pas ve Değiştir de sıranı harcar.</li><li>Kelime düğmesi bir kelimeyi puansız açar (3 hak).</li></ul><button class="git" data-kapat>Tamam</button>');
 $('perde').addEventListener('click',e=>{
   const b=e.target.closest('[data-rakip],[data-ben],[data-boy]');
