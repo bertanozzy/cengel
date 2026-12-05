@@ -165,7 +165,7 @@ function yerlestir(s,pi,r,c){
   const yer=PAR[pi].map(([y,x])=>(r+y)*9+c+x);yer.forEach(i=>G[i]=1);P+=yer.length;T[s]=null;
   {const tb=$('tahta').children,bs=yer.map(i=>tb[i].getBoundingClientRect());ucan((Math.min(...bs.map(q=>q.left))+Math.max(...bs.map(q=>q.right)))/2,Math.min(...bs.map(q=>q.top)),'+'+yer.length)}
   const bl=bolgeler(G);
-  if(bl.length){const tum=new Set(bl.flat());SR++;const kaz=18*bl.length*bl.length+ (SR>1?10*(SR-1):0);P+=kaz;
+  if(bl.length){const tum=new Set(bl.flat());SR++;const KB=[0,18,54,108,180],n=bl.length,taban=n<5?KB[n]:180+36*(n-4),SC=[1,1,1.5,2,2.5][Math.min(SR,4)],kaz=Math.round(taban*SC);P+=kaz;
     ciz();const tb=$('tahta').children;tum.forEach(i=>tb[i].classList.add('gid'));
     setTimeout(()=>{tum.forEach(i=>G[i]=0);ciz();sonra()},430);
     {const tb2=$('tahta').getBoundingClientRect();setTimeout(()=>ucan(tb2.left+tb2.width/2,tb2.top+tb2.height*.35,'+'+kaz,1),250)}
@@ -183,7 +183,7 @@ function oyunBitti(){const rek=P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeig
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 $('perde').addEventListener('click',e=>{if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
 $('yeni').onclick=()=>{if(bitti){yeniOyun();return}perde('<h2>'+t('sor')+'</h2><p>'+t('sorp')+'</p><button class="git" data-yeni>'+t('evet')+'</button><button class="ikinci" data-kapat>'+t('vaz')+'</button>')};
-$('nasil').onclick=()=>perde(L==='tr'?'<h2>Puanlar</h2><p style="text-align:left;line-height:1.6;color:inherit">• Koyduğun her kare <b>+1</b><br>• 1 bölge (satır, sütun ya da 3×3 kutu) patlatırsan <b>+18</b><br>• Aynı anda 2 bölge <b>+72</b>, 3 bölge <b>+162</b><br>• Arka arkaya patlatırsan (seri) her biri için <b>+10</b> fazladan</p><button class="git" data-kapat>Tamam</button>':'<h2>Scoring</h2><p style="text-align:left;line-height:1.6;color:inherit">• Each square placed <b>+1</b><br>• Clear 1 region (row, column or 3×3 box) <b>+18</b><br>• 2 at once <b>+72</b>, 3 at once <b>+162</b><br>• Consecutive clears (streak) add <b>+10</b> each</p><button class="git" data-kapat>OK</button>');
+$('nasil').onclick=()=>perde(L==='tr'?'<h2>Puanlar</h2><p style="text-align:left;line-height:1.7;color:inherit">• Koyduğun her kare <b>+1</b><br>• 1 bölge (satır, sütun ya da 3×3 kutu) <b>+18</b><br>• Aynı anda 2 bölge <b>+54</b> · 3 bölge <b>+108</b> · 4+ bölge <b>+180</b><br>• Seri (art arda patlatma): 2. hamle <b>×1,5</b> · 3. hamle <b>×2</b> · 4. ve sonrası <b>×2,5</b><br><span style="opacity:.7">Patlatmadığın hamlede seri sıfırlanır.</span></p><button class="git" data-kapat>Tamam</button>':'<h2>Scoring</h2><p style="text-align:left;line-height:1.7;color:inherit">• Each square placed <b>+1</b><br>• Clear 1 region (row, column or 3×3 box) <b>+18</b><br>• 2 at once <b>+54</b> · 3 at once <b>+108</b> · 4+ <b>+180</b><br>• Streak (back-to-back clears): 2nd <b>×1.5</b> · 3rd <b>×2</b> · 4th+ <b>×2.5</b><br><span style="opacity:.7">A move without a clear resets the streak.</span></p><button class="git" data-kapat>OK</button>');
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';try{localStorage.setItem('b9_dil',L)}catch(e){}dilUygula()};
 
 /* konfeti */
