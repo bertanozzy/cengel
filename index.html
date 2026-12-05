@@ -161,6 +161,9 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
   </div>
 
 <style>
+.tsatir{flex:none;display:flex;gap:8px;align-items:stretch}.tsatir .tanim{flex:1;min-width:0}
+.tsatir .yd{width:60px;flex:none;justify-content:center;gap:0}.tsatir .yd span.yl{width:auto;height:auto;background:none!important;box-shadow:none;border-radius:0;font-size:11px;display:block;color:var(--mut);animation:none!important;white-space:nowrap}
+.yd.emin span{background:#ffb020;color:#fff;animation:nefes .8s ease-in-out infinite}
 .tanim{flex:none;height:54px;background:var(--hc);border-radius:14px;padding:6px 14px;box-shadow:0 2px 8px rgb(20 40 80/.08);font-size:16px;font-weight:500;line-height:1.25;display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--sen);overflow:hidden}
 .tanim div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tanim b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--sen);color:#fff;font-size:13px;margin-right:4px;vertical-align:1px}.tanim i{font-style:normal;color:var(--mut);font-size:13px;margin-left:4px}
@@ -173,7 +176,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .tas:disabled{opacity:.6}
 .hay{will-change:transform;transition:none;position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none;width:60px;height:60px;border-radius:10px;background:linear-gradient(#fbe9c6,#eecb8c);box-shadow:0 5px 0 #b98a4c,0 18px 30px rgb(0 0 0/.3);place-items:center;font:800 32px/1 Rubik,sans-serif;color:#2a1d0c;rotate:-6deg;opacity:.93}
 .hay.ac{display:grid}
-.alt{flex:none;display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:10px;align-items:center;height:56px}
+.alt{flex:none;display:grid;grid-template-columns:62px minmax(0,1fr) 10px;gap:10px;align-items:center;height:56px}
 .yd{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;color:var(--mut);font-weight:500}
 .yd span{width:42px;height:42px;border-radius:50%;background:var(--hc);display:grid;place-items:center;font-size:19px;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12);position:relative}
 .yd em{position:absolute;top:-4px;right:-4px;background:var(--sen);color:#fff;font:700 11px/18px Rubik,sans-serif;min-width:18px;border-radius:9px;font-style:normal;text-align:center}
@@ -181,12 +184,12 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .ana.onay{background:linear-gradient(#2bb36a,#1f9d55);color:#fff;border-color:transparent!important;box-shadow:0 4px 0 #157a40,0 8px 16px rgb(31 157 85/.35);animation:nefes 1.6s ease-in-out infinite}@keyframes nefes{50%{transform:scale(1.03)}}
 .ana:disabled,.yd:disabled{opacity:.45;cursor:default}
 </style>
-  <div class="tanim" id="tanim"></div>
+  <div class="tsatir"><div class="tanim" id="tanim"></div><button class="yd" id="kelime"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><em id="hak">3</em></span><span class="yl">İpucu</span></button></div>
   <div class="raf" id="raf"></div>
   <div class="alt">
     <button class="yd" id="degis"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>Değiştir</button>
     <button class="ana" id="ana">Pas</button>
-    <button class="yd" id="kelime"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><em id="hak">3</em></span>İpucu</button>
+    
   </div>
 </div>
 <div class="hay" id="hay"></div>
@@ -814,7 +817,9 @@ $('ana').onclick=()=>{if(O.sira!=='s'||kilit||O.bitti)return;
   if(Object.keys(O.bek).length){onayla();return}
   if(RAKIP[O.rakip]){tost('Pas');sonraki()}else{rafDoldur(true);tost('Yeni taşlar');kaydet();ciz()}};
 $('degis').onclick=()=>{if(O.sira!=='s'||kilit)return;hepsiniGeri();rafDoldur(true);tost('Taşlar değişti');sonraki()};
-$('kelime').onclick=()=>{if(O.sira!=='s'||kilit||!O.hak)return;
+let eminT=0;$('kelime').onclick=()=>{if(O.sira!=='s'||kilit||!O.hak)return;
+  const kb=$('kelime');if(!kb.classList.contains('emin')){kb.classList.add('emin');kb.querySelector('.yl').textContent='Emin misin?';clearTimeout(eminT);eminT=setTimeout(()=>{kb.classList.remove('emin');kb.querySelector('.yl').textContent='İpucu'},2500);tost('İpucu için tekrar dokun');return}
+  clearTimeout(eminT);kb.classList.remove('emin');kb.querySelector('.yl').textContent='İpucu';
   const ad=O.W.filter(w=>hucreler(w).some(i=>!dolu(i)));if(!ad.length)return;
   let w=secH!=null?kelimeleri(secH).find(k=>ad.includes(k)):null;w=w||ad[rnd(ad.length)];
   O.hak--;hucreler(w).forEach(i=>{if(O.bek[i]){O.raf[O.bek[i].i]=O.bek[i].h;delete O.bek[i]}if(!dolu(i))O.G[i].f='s'});
