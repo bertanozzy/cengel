@@ -27,6 +27,14 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .mod{display:flex;flex-direction:column;gap:10px;text-align:left}.mod button{display:block!important;text-align:left;background:#f3f4f6!important;color:#152033!important;padding:14px!important;height:auto!important;border-radius:16px!important}
 .mod button b{display:block;font-size:17px}.mod button small{display:block;font-weight:500;color:#5b6470;margin-top:3px;font-size:13px;line-height:1.35}
 body.elle #at,body.elle #bitir{display:none}
+
+.ziy{position:fixed;z-index:40;width:118px;height:124px;bottom:calc(env(safe-area-inset-bottom) + 150px);left:-130px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 10px rgb(0 0 0/.35))}
+.ziy .ic{width:100%;height:100%}.ziy.yuru .ic{animation:ziyHop .42s ease-in-out infinite}
+@keyframes ziyHop{50%{transform:translateY(-9px) rotate(-2deg)}}
+.ziy .bal{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#152033;border-radius:14px;padding:6px 10px;font:700 13px Rubik,sans-serif;white-space:nowrap;box-shadow:0 6px 14px rgb(0 0 0/.25);opacity:0;transition:opacity .25s}
+.ziy .bal.ac{opacity:1}
+.ziy-k{position:absolute;font-size:22px;pointer-events:none;animation:ziyK 1s ease-out forwards}
+@keyframes ziyK{to{transform:translateY(-60px);opacity:0}}
 </style>
 </head>
 <body>
@@ -158,7 +166,7 @@ body.elle #at,body.elle #bitir{display:none}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ortak.js"></script>
+<script src="../ortak.js"></script><script src="../kedi.js"></script>
 <script>
 {
 const KAR={
@@ -416,13 +424,26 @@ window.__okey={seriMi:el=>seriMi(el),ciftMi:el=>ciftMi(el),G:()=>G};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 
 function modSor(ilk){perde('<h2>'+(L==='en'?'How do you want to play?':'Nasıl oynamak istersin?')+'</h2><div class="mod"><button data-mod="elle"><b>✋ '+(L==='en'?'By hand':'Elle, gerçek gibi')+'</b><small>'+(L==='en'?'Drag a tile to the table to discard; drop it in the centre to finish.':'Taşı sürükleyip masaya bırakınca atarsın, ortaya bırakınca elini bitirirsin. Buton yok.')+'</small></button><button data-mod="sec"><b>👆 '+(L==='en'?'Tap & buttons':'Seçerek')+'</b><small>'+(L==='en'?'Tap a tile, then use Discard / Finish buttons.':'Taşa dokun, sonra At / Bitir butonuna bas. Sürükleme de çalışır.')+'</small></button></div>'+(ilk?'':'<p style="font-size:12px;color:#8a909a;margin-top:10px">'+(L==='en'?'You can change this from the menu.':'Bunu menüden her zaman değiştirebilirsin.')+'</p>'))}
+
+/* karakter ziyareti */
+let ZY=null;
+function ziyaret(cagri){if(ZY||!window.Ortak)return;const O=window.Ortak,d=O.durum(),ad=localStorage.getItem('salon_evcil')||'';
+ const svg=(d.hayvan==='kedi'&&window.KediDetay)?(KediDetay.stil(),KediDetay.svg(Object.assign({},d,{_ad:ad||'Poncik'}),'otur','width="100%" height="100%"')):O.evcil(d,'width="100%" height="100%"');
+ const z=document.createElement('div');z.className='ziy yuru';z.innerHTML='<div class="bal"></div><div class="ic">'+svg+'</div>';document.body.appendChild(z);ZY=z;
+ const W=innerWidth,dur=W*5.5,orta=W/2-59,soz=L==='en'?['Hi! 👋','How is it going?','Meow 😺','Good luck!','Need an okey? 🍀','I am bored…']:['Selam! 👋','Nasıl gidiyor?','Miyav 😺','Kolay gelsin!','Okey sende mi? 🍀','Canım sıkıldı…','Bir tur atayım dedim'];
+ const bal=z.querySelector('.bal');const konus=t=>{bal.textContent=t;bal.classList.add('ac');setTimeout(()=>bal.classList.remove('ac'),1800)};
+ const a1=z.animate([{left:'-130px'},{left:orta+'px'}],{duration:dur*.45,easing:'ease-out',fill:'forwards'});
+ a1.onfinish=()=>{z.classList.remove('yuru');konus(cagri?(L==='en'?'You called? 😺':'Çağırdın mı? 😺'):soz[Math.floor(Math.random()*soz.length)]);if(window.KediDetay)KediDetay.oynat(z,Math.random()<.5?'esne':'mirr',2000);
+  setTimeout(()=>{z.classList.add('yuru');const a2=z.animate([{left:orta+'px'},{left:(W+20)+'px'}],{duration:dur*.45,easing:'ease-in',fill:'forwards'});a2.onfinish=()=>{z.remove();ZY=null}},2600)};
+ z.onclick=()=>{try{O.bakimEkle('mut',3)}catch(_){}konus(L==='en'?'Purr… 💛':'Mırr… 💛');if(window.KediDetay)KediDetay.oynat(z,'mirr',1500);const k=document.createElement('span');k.className='ziy-k';k.textContent='💛';k.style.left='45px';k.style.top='-6px';z.appendChild(k);setTimeout(()=>k.remove(),1000)}}
+setTimeout(function zamanla(){if(!document.hidden&&!$('perde').classList.contains('ac')&&Math.random()<.7)ziyaret(false);setTimeout(zamanla,(120+Math.random()*180)*1000)},(60+Math.random()*90)*1000);
 function modUygula(){document.body.classList.toggle('elle',localStorage.getItem('okey_mod')==='elle')}
 modUygula();
-$('menu').onclick=()=>{const m=localStorage.getItem('okey_mod')==='elle';perde('<h2>'+(L==='en'?'Menu':'Menü')+'</h2><div class="mn"><button data-mn="yeni">↻ '+(L==='en'?'New hand':'Yeni el')+'</button><button data-mn="mod">'+(m?'✋':'👆')+' '+(L==='en'?'Play style: ':'Oynama şekli: ')+(m?(L==='en'?'By hand':'Elle'):(L==='en'?'Tap':'Seçerek'))+'</button><button data-mn="tema">🎨 '+(L==='en'?'Table colour':'Masa rengi')+'</button><button data-mn="kur">📖 '+(L==='en'?'Rules':'Kurallar')+'</button><button data-mn="dil">🌐 '+(L==='en'?'Türkçe':'English')+'</button><button data-mn="salon">🏠 '+(L==='en'?'Back to salon':'Salona dön')+'</button><button data-mn="pes" class="kir">🏳️ '+(L==='en'?'Give up this hand':'Bu eli bırak (pes et)')+'</button></div>')};
+$('menu').onclick=()=>{const m=localStorage.getItem('okey_mod')==='elle';perde('<h2>'+(L==='en'?'Menu':'Menü')+'</h2><div class="mn"><button data-mn="yeni">↻ '+(L==='en'?'New hand':'Yeni el')+'</button><button data-mn="ziy">🐾 '+(L==='en'?'Call ':'Çağır: ')+((localStorage.getItem('salon_evcil')||'')||(L==='en'?'my pet':'karakterim'))+'</button><button data-mn="mod">'+(m?'✋':'👆')+' '+(L==='en'?'Play style: ':'Oynama şekli: ')+(m?(L==='en'?'By hand':'Elle'):(L==='en'?'Tap':'Seçerek'))+'</button><button data-mn="tema">🎨 '+(L==='en'?'Table colour':'Masa rengi')+'</button><button data-mn="kur">📖 '+(L==='en'?'Rules':'Kurallar')+'</button><button data-mn="dil">🌐 '+(L==='en'?'Türkçe':'English')+'</button><button data-mn="salon">🏠 '+(L==='en'?'Back to salon':'Salona dön')+'</button><button data-mn="pes" class="kir">🏳️ '+(L==='en'?'Give up this hand':'Bu eli bırak (pes et)')+'</button></div>')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mn],[data-mod]');if(!b)return;
  if(b.dataset.mod){localStorage.setItem('okey_mod',b.dataset.mod);modUygula();$('perde').classList.remove('ac');return}
  const k=b.dataset.mn;$('perde').classList.remove('ac');
- if(k==='mod'){setTimeout(()=>modSor(false),30);return}if(k==='salon'){location.href='../';return}
+ if(k==='mod'){setTimeout(()=>modSor(false),30);return}if(k==='ziy'){setTimeout(()=>ziyaret(true),250);return}if(k==='salon'){location.href='../';return}
  setTimeout(()=>{const t=document.getElementById(k);t&&t.click()},30)});
 if(!localStorage.getItem('okey_mod'))setTimeout(()=>modSor(true),400);
 }
