@@ -2,7 +2,7 @@
 (function(){
 const BEYAZ=['#ffffff','#f4f0ea','#ddd6cc'];
 function renk(o){const R=(window.Ortak&&Ortak.RENK)||{};const r=R[o.tuy]||['#ffc27a','#e98a2e','#b8601a'];return r}
-function gozR(o,k){const G=(window.Ortak&&Ortak.GOZ)||{};const m={yesil:['#cfd45a','#7d8b2a'],mavi:['#9fd3ff','#2f7fd0'],sari:['#ffe27a','#d9a11a'],bal:['#f3b65a','#a8621a'],gri:['#c9d1d8','#6f7c88'],mor:['#d4b6ff','#7d4fd0']};return m[o[k]]||m.yesil}
+function gozR(o,k){const G=(window.Ortak&&Ortak.GOZ)||{};const m={yesil:['#a6ea6e','#2f8f2a'],mavi:['#9fd3ff','#2f7fd0'],sari:['#ffe27a','#d9a11a'],bal:['#f3b65a','#a8621a'],gri:['#c9d1d8','#6f7c88'],mor:['#d4b6ff','#7d4fd0']};return m[o[k]]||m.yesil}
 let uid=0;
 function bas(o,id){const r=renk(o),gs=gozR(o,'gozS'),gd=gozR(o,'gozD'),burun=(window.Ortak&&Ortak.BURUN&&Ortak.BURUN[o.burun])||'#f2a0ad';
   return `<g class="kd-bas">
