@@ -1,4 +1,4 @@
-const K='salon-v17';
+const K='salon-v18';
 const ON=['./','./index.html','./manifest.json','./ortak.js','./kedi.js','./icon-180.png','./icon-192.png','./icon-512.png','./bulmaca/','./bulmaca/index.html','./blok/','./blok/index.html','./okey/','./okey/index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(ON)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==K).map(k=>caches.delete(k)))));self.clients.claim()});
