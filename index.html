@@ -113,7 +113,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 </style>
 <style>
 .tahta{flex:1;min-height:0;display:grid;place-items:center;position:relative}
-.izg{display:grid;gap:1px;background:var(--ln);border:3px solid light-dark(#1d2b4a,#4a5670);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px rgb(20 40 80/.18),0 0 0 5px light-dark(#fff,#1b2028)}
+.izg{touch-action:none;display:grid;gap:1px;background:var(--ln);border:3px solid light-dark(#1d2b4a,#4a5670);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px rgb(20 40 80/.18),0 0 0 5px light-dark(#fff,#1b2028)}
 .c{width:var(--s);height:var(--s);position:relative;background:var(--hc)}
 .c.b{background:color-mix(in srgb,var(--ic) 55%,var(--bos))}
 .c.i{background:linear-gradient(160deg,light-dark(#e4effa,#28395a),var(--ic));color:var(--it);display:flex;flex-direction:column}
@@ -756,13 +756,13 @@ function akis(){cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.cl
 const hay=$('hay');let sur=null;
 let RECT=[];
 function rectler(){RECT=[...$('izg').querySelectorAll('.c.h')].map(el=>{const b=el.getBoundingClientRect();return {ix:+el.dataset.ix,x:b.left+b.width/2,y:b.top+b.height/2,s:b.width}})}
-function altindaki(x,y){let en=null,ed=1e9;for(const r of RECT){if(O.G[r.ix].f)continue;const d=Math.hypot(r.x-x,r.y-y);if(d<ed){ed=d;en=r}}return en&&ed<en.s*.8?en.ix:null}
+function altindaki(x,y){for(const r of RECT){const y2=r.s/2;if(Math.abs(r.x-x)<=y2&&Math.abs(r.y-y)<=y2)return O.G[r.ix].f?null:r.ix}return null}
 function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId};hay.textContent=kaynak.h;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-30)+'px) scale(.9)'}
 function surHareket(e){if(!sur||e.pointerId!==sur.id)return;
-  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>6){sur.akti=true;hay.textContent=sur.h;hay.classList.add('ac');if(sur.el)sur.el.classList.add('kalk')}
-  if(!sur.akti)return;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-30)+'px)';
-  const ix=altindaki(e.clientX,e.clientY);const ok=ix!=null&&!O.G[ix].f;
-  if(ok&&ix!==secH)secH=ix;izgDurum(ok?ix:null)}
+  if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>10){sur.akti=true;hay.textContent=sur.h;hay.classList.add('ac');if(sur.el)sur.el.classList.add('kalk')}
+  if(!sur.akti)return;sur.px=e.clientX;sur.py=e.clientY;if(sur.raf)return;
+  sur.raf=requestAnimationFrame(()=>{if(!sur)return;sur.raf=0;hay.style.transform='translate('+(sur.px-30)+'px,'+(sur.py-30)+'px)';
+    const ix=altindaki(sur.px,sur.py);if(ix!==sur.son){sur.son=ix;if(ix!=null)secH=ix;izgDurum(ix)}})}
 function surBit(e){if(!sur||e.pointerId!==sur.id)return;const s=sur;sur=null;hay.classList.remove('ac');if(s.el)s.el.classList.remove('kalk');
   if(s.akti){const ix=altindaki(e.clientX,e.clientY);
     if(s.tur==='raf'){if(ix!=null&&!O.G[ix].f){koy(ix,s.i);return}}
