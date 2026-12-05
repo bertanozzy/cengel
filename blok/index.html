@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 .kap{position:absolute;left:0;right:0;top:0;height:var(--vh,100%);max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column;gap:10px}
 .ust{display:flex;align-items:center;gap:8px;height:44px;flex:none}
 .logo{flex:1;display:flex;align-items:center;gap:8px;font:800 22px Rubik,sans-serif}
-.logo i{width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.logo i{width:32px;height:32px;display:block}.logo i svg{width:100%;height:100%;display:block}
 .logo i b{border-radius:3px;background:linear-gradient(var(--b1),var(--b2))}.logo i b:nth-child(2){background:var(--alt)}
 .yu{height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:var(--hc);box-shadow:0 1px 3px rgb(0 0 0/.1);font-weight:700;font-size:14px}
 .gorev{flex:none;align-self:center;display:flex;align-items:center;gap:8px;background:rgb(127 127 127/.12);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;font-weight:700;max-width:100%}.gorev i{font-style:normal;white-space:nowrap;background:#ffb03a;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px}.gorev.ok i{background:#2bb673}.gorev u{text-decoration:none;opacity:.7;font-weight:600}
@@ -43,9 +43,22 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
 .puan.parla{animation:parla .6s ease}
 @keyframes parla{40%{transform:scale(1.18);text-shadow:0 0 24px var(--gold)}}
 </style>
+<style>
+@media (orientation:landscape) and (max-height:620px){
+  .kap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:18px;row-gap:8px;
+    padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
+  .ust{grid-column:1;grid-row:1;flex-wrap:wrap;height:auto;row-gap:6px}
+  .skor{grid-column:1;grid-row:2}
+  .gorev{grid-column:1;grid-row:3;align-self:start;justify-self:stretch;border-radius:16px}
+  .tahtaK{grid-column:2;grid-row:1/5;width:min(calc(var(--vh,100vh) - 20px),52vw);height:100%}
+  .tepsi{grid-column:3;grid-row:1/5;height:100%!important;grid-template-columns:1fr!important;grid-template-rows:repeat(3,minmax(0,1fr))}
+  .ust .logo span{display:none}
+  .bitb{grid-column:3;grid-row:1/5;height:100%!important;flex-direction:column;justify-content:center;align-items:stretch}
+}
+</style>
 <div class="kap">
   <header class="ust">
-    <a class="yu" href="../" aria-label="Oyun Salonu" style="display:grid;place-items:center;text-decoration:none">‹</a><div class="logo"><i><b></b><b></b><b></b><b></b></i><span>Blok 9</span></div>
+    <a class="yu" href="../" aria-label="Oyun Salonu" style="display:grid;place-items:center;text-decoration:none">‹</a><div class="logo"><i class="lsvg"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#2547c9"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#f2a516"/></linearGradient></defs><rect x="0" y="0" width="48" height="48" rx="11.5" fill="#1b2a5e"/><rect x="4.0" y="4.0" width="11.9" height="11.9" rx="2.6" fill="url(#lgB)"/><rect x="5.2" y="5.0" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><rect x="18.1" y="4.0" width="11.9" height="11.9" rx="2.6" fill="rgb(255 255 255/.14)"/><rect x="32.1" y="4.0" width="11.9" height="11.9" rx="2.6" fill="url(#lgG)"/><rect x="33.3" y="5.0" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><rect x="4.0" y="18.1" width="11.9" height="11.9" rx="2.6" fill="url(#lgB)"/><rect x="5.2" y="19.1" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><rect x="18.1" y="18.1" width="11.9" height="11.9" rx="2.6" fill="url(#lgB)"/><rect x="19.3" y="19.1" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><rect x="32.1" y="18.1" width="11.9" height="11.9" rx="2.6" fill="url(#lgB)"/><rect x="33.3" y="19.1" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><rect x="4.0" y="32.1" width="11.9" height="11.9" rx="2.6" fill="rgb(255 255 255/.14)"/><rect x="18.1" y="32.1" width="11.9" height="11.9" rx="2.6" fill="rgb(255 255 255/.14)"/><rect x="32.1" y="32.1" width="11.9" height="11.9" rx="2.6" fill="url(#lgB)"/><rect x="33.3" y="33.1" width="9.5" height="3.3" rx="1.4" fill="#fff" opacity=".28"/><path d="M40.5 6.5l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#fff"/></svg></i><span>Blok 9</span></div>
     <button class="yu" id="dil" aria-label="Dil / Language">EN</button>
     <button class="yu" id="ilk10" aria-label="En iyi 10">🏆</button><button class="yu" id="nasil" aria-label="Puanlar">?</button><button class="yu" id="yeni" aria-label="Yeni oyun">↻</button>
   </header>
@@ -191,9 +204,9 @@ function ilkHtml(vurgu){const l=ilkOku();if(!l.length)return '<p>'+(L==='tr'?'He
 let sonT=null;
 function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v));return v}catch(e){return 0}}
 let sonPk=0;
-function oyunBitti(tekrar){if(!tekrar){sonPk=Math.max(2,Math.round(P/25));paraEkle(sonPk);gorevIlerle('oyun',1,true);gorevIlerle('puan',P)}const pk=sonPk;if(!tekrar&&P>0){sonT=Date.now();const l=ilkOku();l.push({p:P,t:sonT});l.sort((a,b)=>b.p-a.p||a.t-b.t);try{localStorage.setItem('b9_ilk10',JSON.stringify(l.slice(0,10)))}catch(e){}}
-  const rek=!tekrar&&P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
-  perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+'<p style="font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+pk+' 🪙</p>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+(ilkOku().some(x=>x.t===sonT)?'<p style="margin-top:8px"><b>🏆 '+(L==='tr'?'İlk 10\'a girdin!':'You made the top 10!')+'</b></p>':'')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-ilk>'+(L==='tr'?'En iyi 10':'Top 10')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
+function oyunBitti(tekrar){if(!tekrar){sonPk=Math.max(2,Math.round(P/25));paraEkle(sonPk);gorevIlerle('oyun',1,true);gorevIlerle('puan',P)}if(!tekrar&&P>0){sonT=Date.now();const l=ilkOku();l.push({p:P,t:sonT});l.sort((a,b)=>b.p-a.p||a.t-b.t);try{localStorage.setItem('b9_ilk10',JSON.stringify(l.slice(0,10)))}catch(e){}}
+  const rek=!tekrar&&P>EN&&P>0;const rekB=rek&&EN>0;if(rekB){paraEkle(20);sonPk+=20}if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
+  perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+'<p style="font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+sonPk+' 🪙'+(rekB?' (rekor +20)':'')+'</p>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+(ilkOku().some(x=>x.t===sonT)?'<p style="margin-top:8px"><b>🏆 '+(L==='tr'?'İlk 10\'a girdin!':'You made the top 10!')+'</b></p>':'')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-ilk>'+(L==='tr'?'En iyi 10':'Top 10')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
 $('ilk10').onclick=()=>perde('<h2>🏆 '+(L==='tr'?'En iyi 10 oyunun':'Your top 10')+'</h2>'+ilkHtml(sonT)+'<button class="git" data-kapat>'+(L==='tr'?'Tamam':'OK')+'</button>');
 $('bitbY').onclick=()=>yeniOyun();$('bitbS').onclick=()=>oyunBitti(true);
 
