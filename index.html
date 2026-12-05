@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#e8eef7,#0f1318);--ink:light-dark(#152033,#eef2f7);--mut:light-dark(#5f6b7d,#98a2b0);--hc:light-dark(#ffffff,#1b2028);--ic:light-dark(#d5e5f5,#22324a);--it:light-dark(#18355f,#d5e5f5);--ln:light-dark(#9fb0c6,#384354);--sen:light-dark(#2547c9,#86a0ff);--rak:light-dark(#d9482f,#ff8a73);--sec:light-dark(#fff1a8,#4d4416);--bos:light-dark(#c4d0de,#151a20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-touch-callout:none}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{position:fixed;inset:0}
 body{position:fixed;inset:0;background:radial-gradient(130% 55% at 50% 0%,light-dark(#ffffff,#1a2540),transparent 70%),var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 </head>
 <body>
 <style>
-.kap{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 6px) max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 8px) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:7px;max-width:560px;margin:0 auto}
+.kap{position:absolute;left:0;right:0;top:0;height:var(--vh,100%);padding:calc(env(safe-area-inset-top) + 6px) max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 8px) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:7px;max-width:560px;margin:0 auto}
 .ust{display:flex;align-items:center;gap:8px;height:40px;flex:none}
 .logo{flex:1;display:flex;align-items:center;gap:2px}
 .logo i{font-style:normal;width:22px;height:25px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(#fbe9c6,#eecb8c);box-shadow:0 2.5px 0 #b98a4c;color:#2a1d0c;font:800 15px Rubik,sans-serif}
@@ -701,15 +701,17 @@ function akis(){cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.cl
 
 /* dokunma: sürükle-bırak (raftan ve ızgaradaki bekleyen taştan) */
 const hay=$('hay');let sur=null;
-function altindaki(x,y){const el=document.elementFromPoint(x,y);const c=el&&el.closest('.c.h');return c?+c.dataset.ix:null}
-function surBasla(e,kaynak){sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId}}
+let RECT=[];
+function rectler(){RECT=[...$('izg').querySelectorAll('.c.h')].map(el=>{const b=el.getBoundingClientRect();return {ix:+el.dataset.ix,x:b.left+b.width/2,y:b.top+b.height/2,s:b.width}})}
+function altindaki(x,y){let en=null,ed=1e9;for(const r of RECT){if(O.G[r.ix].f)continue;const d=Math.hypot(r.x-x,r.y-y);if(d<ed){ed=d;en=r}}return en&&ed<en.s*.8?en.ix:null}
+function surBasla(e,kaynak){rectler();sur={...kaynak,x:e.clientX,y:e.clientY,akti:false,id:e.pointerId}}
 function surHareket(e){if(!sur||e.pointerId!==sur.id)return;
   if(!sur.akti&&Math.hypot(e.clientX-sur.x,e.clientY-sur.y)>6){sur.akti=true;hay.textContent=sur.h;hay.classList.add('ac');if(sur.el)sur.el.classList.add('kalk')}
-  if(!sur.akti)return;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-86)+'px)';
-  const ix=altindaki(e.clientX,e.clientY-56);const ok=ix!=null&&!O.G[ix].f;
+  if(!sur.akti)return;hay.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-74)+'px)';
+  const ix=altindaki(e.clientX,e.clientY-44);const ok=ix!=null&&!O.G[ix].f;
   if(ok&&ix!==secH)secH=ix;izgDurum(ok?ix:null)}
 function surBit(e){if(!sur||e.pointerId!==sur.id)return;const s=sur;sur=null;hay.classList.remove('ac');if(s.el)s.el.classList.remove('kalk');
-  if(s.akti){const ix=altindaki(e.clientX,e.clientY-56);
+  if(s.akti){const ix=altindaki(e.clientX,e.clientY-44);
     if(s.tur==='raf'){if(ix!=null&&!O.G[ix].f){koy(ix,s.i);return}}
     else{ /* ızgaradaki taşı taşı */
       const e2=O.bek[s.ix];if(ix!=null&&ix!==s.ix&&!O.G[ix].f&&e2){delete O.bek[s.ix];O.raf[e2.i]=e2.h;koy(ix,e2.i);return}
@@ -758,6 +760,8 @@ $('perde').addEventListener('click',e=>{
 
 let k=null;try{k=JSON.parse(localStorage.getItem('cd2')||'null')}catch(e){}
 if(k&&k.G&&k.W&&k.R){O=k;O.bek=O.bek||{};if(O.sira==='r')O.sira='s';ilerle(-1);cizIzg();ciz()}else yeniOyun();
+const vh=()=>{document.documentElement.style.setProperty('--vh',innerHeight+'px');window.scrollTo(0,0)};vh();addEventListener('resize',vh);addEventListener('orientationchange',()=>setTimeout(vh,300));
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 const ro=new ResizeObserver(boyut);ro.observe($('tahta'));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
