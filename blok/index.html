@@ -46,7 +46,7 @@ button:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
   <header class="ust">
     <a class="yu" href="../" aria-label="Oyun Salonu" style="display:grid;place-items:center;text-decoration:none">‹</a><div class="logo"><i><b></b><b></b><b></b><b></b></i><span>Blok 9</span></div>
     <button class="yu" id="dil" aria-label="Dil / Language">EN</button>
-    <button class="yu" id="nasil" aria-label="Puanlar">?</button><button class="yu" id="yeni" aria-label="Yeni oyun">↻</button>
+    <button class="yu" id="ilk10" aria-label="En iyi 10">🏆</button><button class="yu" id="nasil" aria-label="Puanlar">?</button><button class="yu" id="yeni" aria-label="Yeni oyun">↻</button>
   </header>
   <div class="skor">
     <div class="en"><span id="tEn">En iyi</span><b id="enIyi">0</b></div>
@@ -94,6 +94,7 @@ body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 .kutu h2{font:800 28px/1.1 Rubik,sans-serif;margin:0 0 6px}
 .kutu p{margin:0 0 4px;color:var(--mut)}
 .kutu .buyuk{font:800 54px/1 Rubik,sans-serif;color:var(--ink);margin:10px 0}
+.ilk{list-style:none;margin:10px 0 0;padding:0;text-align:left;font-size:15px}.ilk li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px}.ilk li:nth-child(odd){background:rgb(127 127 127/.08)}.ilk li.bu{background:#ffe7c2;font-weight:700}.ilk .s{width:22px;font-weight:800;color:#d97a00}.ilk .p{flex:1;font-weight:800}.ilk .d{opacity:.65;font-size:13px}
 .kutu .rek{color:#d97a00;font-weight:700}
 .kutu .git{width:100%;height:52px;border-radius:999px;background:linear-gradient(var(--b1),var(--b2));color:#fff;font-weight:700;font-size:18px;margin-top:16px}
 .kutu .ikinci{width:100%;height:44px;border-radius:999px;color:var(--mut);font-weight:600;margin-top:6px}
@@ -182,11 +183,17 @@ function sonra(){if(T.every(x=>x==null))yeniTepsi();cizTepsi();
   if(!T.some(sigar)){bitti=true;kaydet();setTimeout(oyunBitti,500);return}kaydet()}
 function ucan(x,y,t,al){const u=document.createElement('div');u.className='ucan'+(al?' alt':'');u.textContent=t;u.style.left=x+'px';u.style.top=y+'px';document.body.appendChild(u);setTimeout(()=>u.remove(),1000)}
 let mt=null;function mesaj(a,b){$('tost').innerHTML=a+' <span style="opacity:.85">'+b+'</span>';$('tost').classList.add('ac');clearTimeout(mt);mt=setTimeout(()=>$('tost').classList.remove('ac'),1000)}
-function oyunBitti(tekrar){const rek=!tekrar&&P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
-  perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
+function ilkOku(){try{return JSON.parse(localStorage.getItem('b9_ilk10')||'[]')}catch(e){return []}}
+function ilkHtml(vurgu){const l=ilkOku();if(!l.length)return '<p>'+(L==='tr'?'Henüz biten oyun yok.':'No finished games yet.')+'</p>';
+  return '<ol class="ilk">'+l.map((x,i)=>{const d=new Date(x.t);return '<li class="'+(x.t===vurgu?'bu':'')+'"><span class="s">'+(i+1)+'</span><span class="p">'+x.p+'</span><span class="d">'+d.toLocaleDateString(L==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString(L==='tr'?'tr-TR':'en-GB',{hour:'2-digit',minute:'2-digit'})+'</span></li>'}).join('')+'</ol>'}
+let sonT=null;
+function oyunBitti(tekrar){if(!tekrar&&P>0){sonT=Date.now();const l=ilkOku();l.push({p:P,t:sonT});l.sort((a,b)=>b.p-a.p||a.t-b.t);try{localStorage.setItem('b9_ilk10',JSON.stringify(l.slice(0,10)))}catch(e){}}
+  const rek=!tekrar&&P>EN;if(rek){EN=P;konfeti(innerWidth*.3,innerHeight*.3,80);konfeti(innerWidth*.7,innerHeight*.3,80)}kaydet();ciz();
+  perde('<h2>'+t('bitti')+'</h2><p>'+t('puan')+'</p><div class="buyuk">'+P+'</div>'+(rek?'<p class="rek">🏆 '+t('rekor')+'</p>':'<p>'+t('en')+': '+EN+'</p>')+(ilkOku().some(x=>x.t===sonT)?'<p style="margin-top:8px"><b>🏆 '+(L==='tr'?'İlk 10\'a girdin!':'You made the top 10!')+'</b></p>':'')+'<button class="git" data-yeni>'+t('yeni')+'</button><button class="ikinci" data-ilk>'+(L==='tr'?'En iyi 10':'Top 10')+'</button><button class="ikinci" data-kapat>'+t('bak')+'</button>')}
+$('ilk10').onclick=()=>perde('<h2>🏆 '+(L==='tr'?'En iyi 10 oyunun':'Your top 10')+'</h2>'+ilkHtml(sonT)+'<button class="git" data-kapat>'+(L==='tr'?'Tamam':'OK')+'</button>');
 $('bitbY').onclick=()=>yeniOyun();$('bitbS').onclick=()=>oyunBitti(true);
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
-$('perde').addEventListener('click',e=>{if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
+$('perde').addEventListener('click',e=>{if(e.target.closest('[data-ilk]')){$('ilk10').click();return}if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
 $('yeni').onclick=()=>{if(bitti){yeniOyun();return}perde('<h2>'+t('sor')+'</h2><p>'+t('sorp')+'</p><button class="git" data-yeni>'+t('evet')+'</button><button class="ikinci" data-kapat>'+t('vaz')+'</button>')};
 $('nasil').onclick=()=>perde(L==='tr'?'<h2>Puanlar</h2><p style="text-align:left;line-height:1.7;color:inherit">• Koyduğun her kare <b>+1</b><br>• 1 bölge (satır, sütun ya da 3×3 kutu) <b>+18</b><br>• Aynı anda 2 bölge <b>+54</b> · 3 bölge <b>+108</b> · 4+ bölge <b>+180</b><br>• Seri (art arda patlatma): 2. hamle <b>×1,5</b> · 3. hamle <b>×2</b> · 4. ve sonrası <b>×2,5</b><br><span style="opacity:.7">Patlatmadığın hamlede seri sıfırlanır.</span></p><button class="git" data-kapat>Tamam</button>':'<h2>Scoring</h2><p style="text-align:left;line-height:1.7;color:inherit">• Each square placed <b>+1</b><br>• Clear 1 region (row, column or 3×3 box) <b>+18</b><br>• 2 at once <b>+54</b> · 3 at once <b>+108</b> · 4+ <b>+180</b><br>• Streak (back-to-back clears): 2nd <b>×1.5</b> · 3rd <b>×2</b> · 4th+ <b>×2.5</b><br><span style="opacity:.7">A move without a clear resets the streak.</span></p><button class="git" data-kapat>OK</button>');
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';try{localStorage.setItem('b9_dil',L)}catch(e){}dilUygula()};
