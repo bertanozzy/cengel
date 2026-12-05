@@ -73,8 +73,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
     <span class="tx"><b>Çengel Düello</b><span id="tC">Bulmacayı çöz, rakibini geç</span></span><span class="ok">›</span></a>
   <a class="oyun" href="blok/"><span class="ik" style="background:linear-gradient(#dfe8ff,#c5d5ff)"><svg viewBox="0 0 48 48"><g fill="#3a6cf0"><rect x="6" y="6" width="11" height="11" rx="2"/><rect x="18.5" y="18.5" width="11" height="11" rx="2"/><rect x="6" y="18.5" width="11" height="11" rx="2"/><rect x="6" y="31" width="11" height="11" rx="2"/><rect x="18.5" y="31" width="11" height="11" rx="2"/><rect x="31" y="31" width="11" height="11" rx="2"/></g><g fill="#fff" stroke="#c5d5ff"><rect x="18.5" y="6" width="11" height="11" rx="2"/><rect x="31" y="6" width="11" height="11" rx="2"/><rect x="31" y="18.5" width="11" height="11" rx="2"/></g></svg></span>
     <span class="tx"><b>Blok 9</b><span id="tB">Satır, sütun, kutu: patlat!</span></span><span class="ok">›</span></a>
-  <div class="oyun yakinda"><span class="rozet" id="tYak">Yakında</span><span class="ik" style="background:linear-gradient(#ffe0d6,#ffc2b0)"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="14" height="22" rx="3" fill="#fff" stroke="#d9482f" stroke-width="2"/><rect x="26" y="16" width="14" height="22" rx="3" fill="#fff" stroke="#2547c9" stroke-width="2"/><text x="15" y="25" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#d9482f">7</text><text x="33" y="31" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#2547c9">7</text></svg></span>
-    <span class="tx"><b>Okey</b><span id="tO">3 bilgisayar rakiple masaya otur</span></span></div>
+  <a class="oyun" href="okey/"><span class="rozet" id="tYak" style="background:#2bb673;color:#fff">Yeni</span><span class="ik" style="background:linear-gradient(#ffe0d6,#ffc2b0)"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="14" height="22" rx="3" fill="#fff" stroke="#d9482f" stroke-width="2"/><rect x="26" y="16" width="14" height="22" rx="3" fill="#fff" stroke="#2547c9" stroke-width="2"/><text x="15" y="25" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#d9482f">7</text><text x="33" y="31" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="10" fill="#2547c9">7</text></svg></span>
+    <span class="tx"><b>Okey</b><span id="tO">3 bilgisayar rakiple masaya otur</span></span><span class="ok">›</span></a>
   <p class="not" id="tNot">Bir kez açtıktan sonra internetsiz de oynanır.</p>
 </main>
 
@@ -89,7 +89,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .secs button.on{border-color:var(--sen)}
 .kutu .git{width:100%;height:48px;border-radius:999px;background:var(--sen);color:#fff;font-weight:700;margin-top:14px}
 </style>
-<div class="perde" id="perde"><div class="kutu"><h3 id="tKar">Karakterini seç</h3><div class="secs" id="secs"></div><button class="git" id="tamam">Tamam</button></div></div>
+<div class="perde" id="perde"><div class="kutu"><h3 id="tKar">Karakterini seç</h3><input id="adIn" maxlength="16" placeholder="İsim ver" style="width:100%;height:48px;border-radius:14px;border:2px solid #d9e1ec;padding:0 14px;font:600 17px Rubik,sans-serif;margin-bottom:12px;background:var(--bg);color:var(--ink)"><div class="secs" id="secs"></div><button class="git" id="tamam">Tamam</button></div></div>
 
 <script>
 {
@@ -104,21 +104,21 @@ const RAKIP={yok:null,pamuk:{k:'pamuk',adim:2,hata:.35},lokum:{k:'lokum',adim:3,
 const SOZ={dus:['Hmm…','Dur bir düşüneyim','Bu zor bir tane','Şuna bakayım…'],bul:['Buldum!','İşte bu!','Hah!','Kolaymış'],hata:['Eyvah, yanlış!','Hay aksi!','Olmadı…'],kelime:['Kelime benim!','Tamamladım!']};
 
 const $=id=>document.getElementById(id);
-const T={tr:{bas:'Oyun Salonu',sec:'Karakterine dokun, değiştir',oyun:'Oyunlar',c:'Bulmacayı çöz, rakibini geç',b:'Satır, sütun, kutu: patlat!',o:'3 bilgisayar rakiple masaya otur',yak:'Yakında',not:'Bir kez açtıktan sonra internetsiz de oynanır.',kar:'Karakterini seç',tamam:'Tamam',btn:'EN',en:'En iyi'},
- en:{bas:'Game Room',sec:'Tap your character to change',oyun:'Games',c:'Solve the puzzle, beat your rival',b:'Rows, columns, boxes: clear them!',o:'Sit at the table with 3 bots',yak:'Soon',not:'Works offline after the first visit.',kar:'Pick your character',tamam:'Done',btn:'TR',en:'Best'}};
+const T={tr:{bas:'Oyun Salonu',sec:'Karakterine dokun: adını ve görünüşünü değiştir',oyun:'Oyunlar',c:'Bulmacayı çöz, rakibini geç',b:'Satır, sütun, kutu: patlat!',o:'3 bilgisayar rakiple masaya otur',yak:'Yeni',not:'Bir kez açtıktan sonra internetsiz de oynanır.',kar:'Karakterini seç',tamam:'Tamam',btn:'EN',en:'En iyi'},
+ en:{bas:'Game Room',sec:'Tap your character to rename or change',oyun:'Games',c:'Solve the puzzle, beat your rival',b:'Rows, columns, boxes: clear them!',o:'Sit at the table with 3 bots',yak:'New',not:'Works offline after the first visit.',kar:'Pick your character',tamam:'Done',btn:'TR',en:'Best'}};
 const al=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let L=al('salon_dil',(navigator.language||'tr').startsWith('tr')?'tr':'en');
-let ben=al('salon_ben','tarcin');
+let ben=al('salon_ben','tarcin');let ad=al('salon_ad','');
 function ciz(){const t=T[L];document.documentElement.lang=L;
   $('tBas').textContent=t.bas;$('tSec').textContent=t.sec;$('tOyun').textContent=t.oyun;$('tC').textContent=t.c;$('tO').textContent=t.o;$('tYak').textContent=t.yak;$('tNot').textContent=t.not;$('tKar').textContent=t.kar;$('tamam').textContent=t.tamam;$('dil').textContent=t.btn;
   const en=+al('b9_en',0);$('tB').textContent=t.b+(en?' · '+t.en+': '+en:'');
-  $('benAv').innerHTML=KAR[ben].svg;$('benAd').textContent=KAR[ben].ad}
+  $('benAv').innerHTML=KAR[ben].svg;$('benAd').textContent=ad||KAR[ben].ad;$('adIn').placeholder=L==='tr'?'Karakterine isim ver':'Name your character'}
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';yaz('salon_dil',L);yaz('b9_dil',L);ciz()};
-$('benAv').onclick=()=>{$('secs').innerHTML=Object.keys(KAR).map(k=>'<button data-k="'+k+'" class="'+(k===ben?'on':'')+'">'+KAR[k].svg+KAR[k].ad+'</button>').join('');$('perde').classList.add('ac')};
+$('benAd').onclick=()=>$('benAv').onclick();$('benAv').onclick=()=>{$('adIn').value=ad;$('secs').innerHTML=Object.keys(KAR).map(k=>'<button data-k="'+k+'" class="'+(k===ben?'on':'')+'">'+KAR[k].svg+KAR[k].ad+'</button>').join('');$('perde').classList.add('ac')};
 $('secs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;ben=b.dataset.k;yaz('salon_ben',ben);
   try{const a=JSON.parse(al('cd2_ayar','{}'));a.ben=ben;yaz('cd2_ayar',JSON.stringify(a))}catch(_){}
   for(const x of $('secs').children)x.classList.toggle('on',x===b);ciz()};
-$('tamam').onclick=()=>$('perde').classList.remove('ac');
+$('tamam').onclick=()=>{ad=$('adIn').value.trim().slice(0,16);yaz('salon_ad',ad);ciz();$('perde').classList.remove('ac')};
 $('perde').onclick=e=>{if(e.target.id==='perde')$('perde').classList.remove('ac')};
 ciz();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
