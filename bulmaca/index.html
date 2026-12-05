@@ -783,6 +783,7 @@ function rakip(){
   const bitir=()=>{setTimeout(()=>{O.sira='s';kilit=false;if(secH!=null&&dolu(secH))ilerle(secH);kaydet();ciz()},500)};
   setTimeout(adim,900);
 }
+function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v));return v}catch(e){return 0}}
 function bittiMi(){if(O.G.some(x=>x&&x.t==='h'&&!x.f))return false;
   O.bitti=true;kaydet();ciz();const rk=RAKIP[O.rakip];
   const sure=Math.round((Date.now()-O.bas)/1000);
@@ -790,7 +791,8 @@ function bittiMi(){if(O.G.some(x=>x&&x.t==='h'&&!x.f))return false;
   if(!rk){bas='Bulmaca bitti!';kim=O.ben}
   else if(O.pS>O.pR){bas='Kazandın!';kim=O.ben}else if(O.pS<O.pR){bas=KAR[rk.k].ad+' kazandı';kim=rk.k}else{bas='Berabere';kim=O.ben}
   if(kim===O.ben)setTimeout(()=>{konfeti(innerWidth*.3,innerHeight*.35,90);konfeti(innerWidth*.7,innerHeight*.35,90)},300);
-  setTimeout(()=>perde('<div class="kazan">'+KAR[kim].svg+'</div><h2 style="text-align:center">'+bas+'</h2><p style="text-align:center">Sen '+O.pS+(rk?' · '+KAR[rk.k].ad+' '+O.pR:'')+' · '+Math.floor(sure/60)+' dk '+(sure%60)+' sn</p><button class="git" data-yeni>Yeni oyun</button>'),900);return true}
+  const pk=(kim===O.ben&&rk?30:10)+Math.min(20,Math.floor(O.pS/5));paraEkle(pk);
+  setTimeout(()=>perde('<div class="kazan">'+KAR[kim].svg+'</div><h2 style="text-align:center">'+bas+'</h2><p style="text-align:center">Sen '+O.pS+(rk?' · '+KAR[rk.k].ad+' '+O.pR:'')+' · '+Math.floor(sure/60)+' dk '+(sure%60)+' sn</p><p style="text-align:center;font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+pk+' 🪙</p><button class="git" data-yeni>Yeni oyun</button>'),900);return true}
 
 /* parlama + konfeti */
 function parla(){const ws=tamamlar;tamamlar=[];ws.forEach(w=>{hucreler(w).forEach((i,j)=>{const el=$('izg').querySelector('[data-ix="'+i+'"]');if(el){el.style.setProperty('--j',j);el.classList.remove('tam');void el.offsetWidth;el.classList.add('tam')}});
