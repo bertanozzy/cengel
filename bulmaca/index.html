@@ -228,6 +228,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .sec4 .yokk{display:grid;place-items:center;width:44px;height:44px;font-size:22px}
 .sec2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .sec2 button{padding:10px;font-size:14px}
+.dsec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}.dt{width:46px;height:52px;border-radius:10px;background:linear-gradient(#fff6e2,#f1dcb0);box-shadow:0 3px 0 #c9a76a;font:800 24px Rubik,sans-serif;color:#2b2113;transition:transform .12s}.dt.on{transform:translateY(-6px);box-shadow:0 3px 0 #c9a76a,0 0 0 3px var(--rak);background:linear-gradient(#ffe2d9,#ffc0ad)}.dsec2{text-align:center}.dsec2 button{font-weight:700;color:var(--sen);padding:6px 12px}
 .kutu .git{width:100%;height:50px;border-radius:999px;background:var(--sen);color:#fff;font-weight:700;font-size:17px;margin-top:16px}
 .kazan{display:flex;justify-content:center;margin-bottom:6px}.kazan svg{width:110px;height:110px;animation:zipla 1s ease-in-out infinite}
 #konf{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
@@ -744,7 +745,9 @@ function hepsiniGeri(){for(const ix in O.bek){const e=O.bek[ix];O.raf[e.i]=e.h}O
 function doldur(ix,kim){const x=O.G[ix];x.f=kim;let p=1;
   for(const w of kelimeleri(ix))if(hucreler(w).every(dolu)){p+=w.k.length;tamamlar.push(w)}
   if(kim==='s')O.pS+=p;else O.pR+=p;return p}
-function onayla(){
+function seriIsle(k){try{const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),g=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));const s=JSON.parse(localStorage.getItem('seri_'+k)||'{}');if(s.son===g)return 0;s.gun=s.son===dun?(s.gun||0)+1:1;s.son=g;s.en=Math.max(s.en||0,s.gun);s.top=(s.top||0)+1;localStorage.setItem('seri_'+k,JSON.stringify(s));return s.gun}catch(e){return 0}}
+const seriMsj=n=>n>1?('🔥 '+n+(((localStorage.getItem('salon_dil')||'tr')==='en')?'-day streak!':' günlük seri!')):(((localStorage.getItem('salon_dil')||'tr')==='en')?'🔥 Streak started!':'🔥 Seri başladı!');
+function onayla(){{const sn=seriIsle('cengel');if(sn)setTimeout(()=>tost(seriMsj(sn)),1600)}
   const ixs=Object.keys(O.bek).map(Number);if(!ixs.length||kilit)return;
   kilit=true;const sonuc={};
   for(const ix of ixs)sonuc[ix]=O.G[ix].h===O.bek[ix].h;
@@ -838,7 +841,12 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 $('ana').onclick=()=>{if(O.sira!=='s'||kilit||O.bitti)return;
   if(Object.keys(O.bek).length){onayla();return}
   if(RAKIP[O.rakip]){tost('Pas');sonraki()}else{rafDoldur(true);tost('Yeni taşlar');kaydet();ciz()}};
-$('degis').onclick=()=>{if(O.sira!=='s'||kilit)return;hepsiniGeri();rafDoldur(true);tost('Taşlar değişti');sonraki()};
+let dSec=new Set();
+function degisHtml(){return '<h2>Hangi taşlar değişsin?</h2><p>Değiştirmek istediklerine dokun. Sıran rakibe geçer.</p><div class="dsec">'+O.raf.map((h,i)=>h?'<button class="dt'+(dSec.has(i)?' on':'')+'" data-dsec="'+i+'">'+esc(h)+'</button>':'').join('')+'</div><div class="dsec2"><button data-dhep>'+(dSec.size===O.raf.filter(Boolean).length?'Hiçbiri':'Hepsi')+'</button></div><button class="git" data-degis'+(dSec.size?'':' disabled style="opacity:.4"')+'>'+(dSec.size?dSec.size+' taşı değiştir':'Taş seç')+'</button><button class="git" data-kapat style="background:var(--bg);color:var(--ink)">Vazgeç</button>'}
+$('degis').onclick=()=>{if(O.sira!=='s'||kilit)return;hepsiniGeri();kaydet();ciz();dSec=new Set();perde(degisHtml())};
+$('perde').addEventListener('click',e=>{const d=e.target.closest('[data-dsec]');if(d){const i=+d.dataset.dsec;dSec.has(i)?dSec.delete(i):dSec.add(i);$('kutu').innerHTML=degisHtml();return}
+  if(e.target.closest('[data-dhep]')){const n=O.raf.filter(Boolean).length;if(dSec.size===n)dSec.clear();else O.raf.forEach((h,i)=>{if(h)dSec.add(i)});$('kutu').innerHTML=degisHtml();return}
+  if(e.target.closest('[data-degis]')&&dSec.size){$('perde').classList.remove('ac');dSec.forEach(i=>O.raf[i]=tasCek());const n=dSec.size;dSec=new Set();kaydet();ciz();tost(n+' taş değişti');sonraki()}});
 let eminT=0;$('kelime').onclick=()=>{if(O.sira!=='s'||kilit||!O.hak)return;
   const kb=$('kelime');if(!kb.classList.contains('emin')){kb.classList.add('emin');kb.querySelector('.yl').textContent='Emin misin?';clearTimeout(eminT);eminT=setTimeout(()=>{kb.classList.remove('emin');kb.querySelector('.yl').textContent='İpucu'},2500);tost('İpucu için tekrar dokun');return}
   clearTimeout(eminT);kb.classList.remove('emin');kb.querySelector('.yl').textContent='İpucu';
