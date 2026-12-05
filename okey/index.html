@@ -16,8 +16,8 @@
    LAYOUT: tek ekran, kaymaz: üst rakip, yan rakipler ve orta deste, altta iki sıralı ıstaka ve düğmeler */
 :root{--cuha:#1f6b45;--cuha2:#175536;--ink:#fff;--tas:#fbf6e9;--tas2:#e9dfc6;--k:#d6312b;--s:#e0a100;--m:#1f5fd1;--sy:#1d1d1f}
 *{box-sizing:border-box;min-width:0;-webkit-touch-callout:none}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{position:fixed;inset:0}
-body{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 40%,#2b8a5a,var(--cuha2));color:var(--ink);font:15px/1.35 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background-color:#2a1a0e}html{position:fixed;inset:0}
+body{position:fixed;inset:0;background-color:#2a1a0e;background-image:radial-gradient(circle at 50% 30%,#4a2d16,#2a1a0e 70%);color:var(--ink);font:15px/1.35 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .ust{display:flex;align-items:center;gap:8px;height:40px;flex:none}
 .ust h1{flex:1;margin:0;font:800 22px Rubik,sans-serif}
 .yu{height:38px;min-width:38px;padding:0 12px;border-radius:999px;background:rgb(255 255 255/.16);font-weight:700;display:grid;place-items:center}
-.masa{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px;align-items:center}
+.masa{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:space-evenly;gap:6px;align-items:center;background-color:#1f6b45;background-image:radial-gradient(120% 90% at 50% 45%,#2f9a63,#17573a);border-radius:28px;border:10px solid #7a4a22;box-shadow:inset 0 0 0 2px #a0682f,inset 0 10px 30px rgb(0 0 0/.35),0 10px 24px rgb(0 0 0/.4);padding:10px 4px}
 .oy{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 .oy .av{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,#dfe8df);padding:2px;border:3px solid transparent;transition:.2s}
 .oy .av svg{width:100%;height:100%}
@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .sl.hd{background:rgb(255 216 74/.45)}
 .istaka .t{width:100%}
 .alt{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.alt button{height:46px;border-radius:14px;background:rgb(255 255 255/.14);font-weight:700;font-size:14px}
+.alt button{height:46px;border-radius:14px;background:#5a3a1c;color:#fff;box-shadow:0 3px 0 #3a230f;font-weight:700;font-size:14px}
 .alt button.ana{background:linear-gradient(#ffd84a,#f0b400);color:#3a2a00}
 .alt button.bit{background:linear-gradient(#3ccf7a,#1f9d55)}
 .alt button:disabled{opacity:.35}
