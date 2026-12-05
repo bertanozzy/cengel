@@ -167,7 +167,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 .c.h.tam{animation:tamam .9s ease;animation-delay:calc(var(--j)*60ms)}
 @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.16)}100%{transform:none}}
 @keyframes salla{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
-@keyframes tamam{30%{background:light-dark(#c9f2d8,#1f5a37);transform:scale(1.08)}}
+@keyframes tamam{30%{background:light-dark(#c9f2d8,#1f5a37)}}
 .tost{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .tost.ac{opacity:1}
 .hazir{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-weight:500}
@@ -620,7 +620,7 @@ function uret(R,C){
       let kes=0,kom=0;
       for(let i=0;i<L;i++){const rr=r+dr*i,cc=c+dc*i,o=G[rr*C+cc];
         if(o){if(o.t!=='h'||o.h!==w.k[i]||o[y?'d':'s']!=null)return -1;kes++}
-        else{if(yasak.has(rr*C+cc))return -1;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=at(rr+a,cc+b);if(n&&n.t==='h')kom++}}}
+        else{if(yasak.has(rr*C+cc))return -1;const p1=at(rr+dc,cc+dr),p2=at(rr-dc,cc-dr);if((p1&&p1.t==='h')||(p2&&p2.t==='h'))return -1;kom++}}
       if(kes===L||(W.length&&!kes&&!serbest))return -1;
       if(serbest){const pp=G[pr*C+pc];return (L-kes)*6+kes*8+(pp&&pp.t==='i'?4:0)+Math.random()*2}
       return kes*10+kom*1.5+Math.random()*2-(L===2?4:0);
@@ -651,12 +651,16 @@ function uret(R,C){
       for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const y of [false,true]){const s=dene(w,r,c,y,true);if(s>=0&&(!iyi||s>iyi.s))iyi={r,c,y,s}}
       if(iyi&&iyi.s>=14)koy(w,iyi.r,iyi.c,iyi.y);
     }
+    let gecerli=true;const bas=new Set(W.map(w=>w.r*C+w.c+(w.d?'d':'s')));
+    for(let r=0;r<R&&gecerli;r++)for(let c=0;c<C&&gecerli;c++){const x=G[r*C+c];if(!x||x.t!=='h')continue;
+      for(const [dr,dc,y] of [[0,1,'s'],[1,0,'d']]){const on=at(r-dr,c-dc);if(on&&on.t==='h')continue;const s2=at(r+dr,c+dc);if(!(s2&&s2.t==='h'))continue;if(!bas.has(r*C+c+y)){gecerli=false;break}}}
+    if(!gecerli)continue;
     const harf=G.filter(x=>x&&x.t==='h').length,bos=G.filter(x=>!x).length;
     const ikon=W.filter(w=>IK[w.k]).length;
     const puan=harf*3-bos*4+W.length+ikon*2;
     if(!en||puan>en.puan)en={puan,G,W};
   }
-  return en;
+  return en||uret(R,C);
 }
 
 let O=null,secT=null,secH=null,kilit=false,tamamlar=[];
