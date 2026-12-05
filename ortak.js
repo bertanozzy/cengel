@@ -8,7 +8,7 @@ const JY=(k,v)=>yaz(k,JSON.stringify(v));
 const RENK={turuncu:['#ffc27a','#e2741a','#b8560f'],beyaz:['#ffffff','#ebe7e1','#cfc8be'],gri:['#d5dae1','#9198a3','#646b75'],siyah:['#5d5d69','#2a2a31','#121214'],krem:['#fff3dc','#ebd2a6','#c8a574'],tekir:['#dcc7a4','#9c7d57','#5e4630']};
 const RENK_AD={turuncu:['Turuncu','Orange'],beyaz:['Beyaz','White'],gri:['Gri','Grey'],siyah:['Siyah','Black'],krem:['Krem','Cream'],tekir:['Tekir','Tabby']};
 const GOZ={yesil:'#2f9e63',mavi:'#3b8fe0',sari:'#e8b21a',bal:'#c27a1a',gri:'#7d8a96',mor:'#8a5ad6'};
-const HAYVAN={kedi:['Kedi','Cat'],kuzu:['Kuzu','Lamb'],tilki:['Tilki','Fox'],baykus:['Baykuş','Owl'],kaplumbaga:['Kaplumbağa','Turtle']};
+const HAYVAN={kedi:['Kedi','Cat'],kuzu:['Kuzu','Lamb'],tilki:['Tilki','Fox'],baykus:['Baykuş','Owl'],kaplumbaga:['Kaplumbağa','Turtle'],kopek:['Köpek','Dog']};
 const GOVDE={kedi:null,kuzu:['#ffffff','#e6e2da'],tilki:['#ff9a4d','#d9531a'],baykus:['#b98653','#7a4f2a'],kaplumbaga:['#9fdc7c','#4f9a3c']};
 
 /* ---- gerçekçi kedi: desen + bölge renkleri ---- */
@@ -80,13 +80,13 @@ function durum(){const d=J('salon_ben2',null);if(d)return d;
   const eski=al('salon_ben','tarcin'),m={tarcin:'kedi',pamuk:'kuzu',lokum:'tilki',bilge:'baykus',dede:'kaplumbaga'};
   return {hayvan:m[eski]||'kedi',tuy:'turuncu',gozS:'yesil',gozD:'yesil',desen:'cizgili',tak:{},sahip:[]}}
 function durumYaz(d){JY('salon_ben2',d)}
-function evcil(o,ek){o=o||durum();if(o.kilo==null){try{o=Object.assign({},o,{kilo:J('salon_bakim',{}).kilo})}catch(e){}}const g=GOVDE[o.hayvan]||[RENK[o.tuy||'turuncu'][1],RENK[o.tuy||'turuncu'][2]];const kedi=o.hayvan==='kedi';const r=RENK[o.tuy]||RENK.turuncu;
+function evcil(o,ek){o=o||durum();if(o.hayvan==='kopek'&&window.KopekDetay){KopekDetay.stil();return KopekDetay.svg(Object.assign({},o,{_ad:al('salon_evcil','')}),'otur',ek)}if(o.kilo==null){try{o=Object.assign({},o,{kilo:J('salon_bakim',{}).kilo})}catch(e){}}const g=GOVDE[o.hayvan]||[RENK[o.tuy||'turuncu'][1],RENK[o.tuy||'turuncu'][2]];const kedi=o.hayvan==='kedi';const r=RENK[o.tuy]||RENK.turuncu;
   const govde=kedi?[r[1],r[0]]:g;const tak=o.tak||{};const es=s=>{const e=ESYA.find(x=>x.id===tak[s]);return e?e.svg:''};
   return '<svg viewBox="0 0 120 150" '+(ek||'')+'><ellipse cx="60" cy="142" rx="34" ry="6" fill="rgb(0 0 0/.12)"/>'+
    (kedi?kediGovde(o):'<ellipse cx="60" cy="114" rx="'+(30*(.78+((o.kilo==null?50:o.kilo))/220)).toFixed(1)+'" ry="27" fill="'+govde[0]+'"/><ellipse cx="60" cy="120" rx="18" ry="17" fill="'+(o.hayvan==='baykus'?'#e8c9a0':'rgb(255 255 255/.5)')+'"/>'+
    '<ellipse cx="44" cy="138" rx="9" ry="6" fill="'+govde[0]+'"/><ellipse cx="76" cy="138" rx="9" ry="6" fill="'+govde[0]+'"/>')+
    es('govde')+'<svg x="20" y="10" width="80" height="80" viewBox="0 0 64 64">'+bas(o)+'</svg>'+es('boyun')+es('kulak')+es('goz')+es('bas')+'</svg>'}
-function avatar(o){o=o||durum();return evcil(o).replace('viewBox="0 0 120 150"','viewBox="14 2 92 92"')}
+function avatar(o){o=o||durum();if(o.hayvan==='kopek'&&window.KopekDetay){KopekDetay.stil();return KopekDetay.avatar(o)}return evcil(o).replace('viewBox="0 0 120 150"','viewBox="14 2 92 92"')}
 
 /* altın, ipucu, bakım */
 function altin(){return +al('salon_altin','120')}
