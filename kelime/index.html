@@ -75,7 +75,7 @@ const TX={tr:{bas:'Günün Kelimesi',kisa:'5 harf yaz',kaz:['Dâhice!','Muhteşe
  en:{bas:'Word of the Day',kisa:'Type 5 letters',kaz:['Genius!','Magnificent!','Great!','Very good!','Nice!','Phew!'],kayb:'The word: ',ist:'Statistics',oyn:'Played',kazY:'Win %',seri:'Streak',en:'Best',dag:'Guess distribution',paylas:'Copy result',kopya:'Copied',kapat:'Close',sonraki:'Next word in',nasil:'How to play',gir:'ENTER',sil:'DEL'}};
 const t=k=>TX[L][k];
 const B=new Date(2026,0,1);const gunNo=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.round((d-B)/86400000)};
-const EKSOZ=["CAHİL", "DATÇA", "DOMUZ", "GÖKÇE", "HAMAL", "KATİL", "KONYA", "KUMAR", "LODOS", "MERMİ", "MEZAR", "PEDER", "RAKIP", "REZİL", "SAVAŞ", "SISKA", "SÜSEN", "SİLAH", "VOICE", "İZMİR", "ŞARAP"];const BILINEN=new Set(CEVAP.concat(EKSOZ));let sorulan='';
+const EKSOZ=["CAHİL", "DATÇA", "DOMUZ", "GÖKÇE", "HAMAL", "KATİL", "KONYA", "KUMAR", "LODOS", "MERMİ", "MEZAR", "PEDER", "RAKİP", "REZİL", "SAVAŞ", "SISKA", "SÜSEN", "SİLAH", "İZMİR", "ŞARAP"];const BILINEN=new Set(CEVAP.concat(EKSOZ));let sorulan='';
 const no=gunNo(),CVP=CEVAP[((no%CEVAP.length)+CEVAP.length)%CEVAP.length];
 const KLV=['ERTYUIOPĞÜ','ASDFGHJKLŞİ','<ZCVBNMÖÇ>'];
 let D=(()=>{try{const x=JSON.parse(al('kelime_gun','null'));if(x&&x.no===no)return x}catch(e){}return {no,tahmin:[],bitti:false,kaz:false}})();
@@ -107,7 +107,7 @@ const seriMsj=n=>n>1?'🔥 '+n+(L==='en'?'-day streak!':' günlük seri!'):(L===
 function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 function kalanSure(){const d=new Date(),y=new Date(d);y.setHours(24,0,0,0);const s=Math.floor((y-d)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 let sz=null;
-function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};const mx=Math.max(1,...s.dag);
+function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};if(s.son!=null&&s.son<no-1)s.seri=0;const mx=Math.max(1,...s.dag);
   perde((D.bitti?'<div class="cvp">'+(D.kaz?'🎉 ':'')+'<small>'+(L==='tr'?'Günün kelimesi':'Today\'s word')+'</small><b>'+[...CVP].map(c=>'<i>'+c+'</i>').join('')+'</b></div>':'')+'<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
    (D.bitti?'<p>'+t('sonraki')+'</p><div class="sayac" id="sayac">'+kalanSure()+'</div><button class="ana" id="paylas">'+t('paylas')+'</button>':'')+'<button class="ikinci" data-kapat>'+t('kapat')+'</button>');
   clearInterval(sz);sz=setInterval(()=>{const e=$('sayac');if(e)e.textContent=kalanSure();else clearInterval(sz)},1000);
@@ -119,6 +119,7 @@ addEventListener('keydown',e=>{if(e.key==='Enter')tus('gir');else if(e.key==='Ba
 $('istB').onclick=istGoster;$('nasil').onclick=nasil;$('tBas').textContent=t('bas');document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇');
 ciz();if(!al('kelime_ist',''))setTimeout(nasil,400);else if(D.bitti)setTimeout(istGoster,500);
 window.__kelime=()=>({CVP,D});
+const gunBak=()=>{if(gunNo()!==no)location.reload()};setInterval(gunBak,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gunBak()});addEventListener('focus',gunBak);
 }
 </script>
 <script>window.Ebeveyn&&Ebeveyn.koru('kelime')</script>
