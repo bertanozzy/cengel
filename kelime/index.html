@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 .ana{display:block;width:100%;padding:13px;border-radius:14px;background:var(--dogru);color:#fff;font-weight:800;font-size:16px;margin-top:6px}.ikinci{display:block;width:100%;padding:11px;border-radius:14px;background:var(--tus);font-weight:700;margin-top:8px}
 .ornek{display:flex;gap:4px;justify-content:center;margin:6px 0}.ornek .h{width:38px;height:38px;font-size:18px}
 .sayac{font:800 26px Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.cvp{text-align:center;margin:-4px 0 10px}.cvp small{display:block;color:var(--mut,#8a8f88);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.cvp b{display:flex;gap:5px;justify-content:center}.cvp i{font-style:normal;width:38px;height:38px;border-radius:9px;background:#3a9d5d;color:#fff;display:grid;place-items:center;font:800 20px Rubik,sans-serif}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 function kalanSure(){const d=new Date(),y=new Date(d);y.setHours(24,0,0,0);const s=Math.floor((y-d)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 let sz=null;
 function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};const mx=Math.max(1,...s.dag);
-  perde('<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
+  perde((D.bitti?'<div class="cvp">'+(D.kaz?'🎉 ':'')+'<small>'+(L==='tr'?'Günün kelimesi':'Today\'s word')+'</small><b>'+[...CVP].map(c=>'<i>'+c+'</i>').join('')+'</b></div>':'')+'<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
    (D.bitti?'<p>'+t('sonraki')+'</p><div class="sayac" id="sayac">'+kalanSure()+'</div><button class="ana" id="paylas">'+t('paylas')+'</button>':'')+'<button class="ikinci" data-kapat>'+t('kapat')+'</button>');
   clearInterval(sz);sz=setInterval(()=>{const e=$('sayac');if(e)e.textContent=kalanSure();else clearInterval(sz)},1000);
   const p=$('paylas');if(p)p.onclick=()=>{const em={d:'🟩',v:'🟨',y:'⬜'};const txt=t('bas')+' #'+(no+1)+' '+(D.kaz?D.tahmin.length:'X')+'/6\n'+D.tahmin.map(g=>renkler(g).map(x=>em[x]).join('')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>tost(t('kopya')))}catch(e){}}}
