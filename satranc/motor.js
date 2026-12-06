@@ -77,12 +77,12 @@ function sakin(s,a,b,d){const st=degerle(s);if(st>=b)return b;if(a<st)a=st;if(d<
 let dugum=0,bitis=0;
 function ara(s,d,a,b,ply){if(++dugum%2048===0&&Date.now()>bitis)throw 'zaman';const L=yasal(s);if(!L.length)return sahta(s)?-100000+ply:0;if(s.yarim>=100)return 0;
   if(d<=0)return sakin(s,a,b,4);sirala(L);for(const m of L){yap(s,m);const v=-ara(s,d-1,-b,-a,ply+1);geri(s);if(v>=b)return b;if(v>a)a=v}return a}
-/* seviye: 1 kolay (sığ + rastgele hata), 2 orta, 3 zor */
+/* seviye: 1 Basit (sığ, sık küçük hatalar), 2 Normal (3 kat, nadiren eşdeğer hamle), 3 Zor (6 kata kadar, hatasız, zaman sınırlı) */
 function enIyi(s,seviye,sure){const L=yasal(s);if(!L.length)return null;if(L.length===1)return L[0];
-  const derin=seviye===1?1:seviye===2?2:4,hata=seviye===1?.35:seviye===2?.08:0;bitis=Date.now()+(sure||(seviye===3?2500:1200));dugum=0;
-  let en=L[0],puanlar=[];
-  for(let d=1;d<=derin;d++){try{const sc=[];sirala(L);if(d>1)L.sort((x,y)=>x===en?-1:y===en?1:0);let a=-1e9;for(const m of L){yap(s,m);const v=-ara(s,d-1,-1e9,-a,1);geri(s);sc.push([m,v]);if(v>a){a=v}}sc.sort((x,y)=>y[1]-x[1]);en=sc[0][0];puanlar=sc}catch(e){if(e!=='zaman')throw e;break}}
-  if(hata&&puanlar.length>1&&Math.random()<hata){const iyi=puanlar.filter(x=>x[1]>=puanlar[0][1]-(seviye===1?250:90));return iyi[Math.floor(Math.random()*iyi.length)][0]}
+  const derin=seviye===1?2:seviye===2?3:6,hata=seviye===1?.45:seviye===2?.15:0;bitis=Date.now()+(sure||(seviye===3?2500:seviye===2?1500:600));dugum=0;
+  let en=L[0],puanlar=[];const n0=s.gecmis.length;
+  for(let d=1;d<=derin;d++){try{const sc=[];sirala(L);if(d>1)L.sort((x,y)=>x===en?-1:y===en?1:0);let a=-1e9;const tam=hata>0;for(const m of L){yap(s,m);const v=-ara(s,d-1,-1e9,tam?1e9:-a,1);geri(s);sc.push([m,v]);if(v>a){a=v}}sc.sort((x,y)=>y[1]-x[1]);en=sc[0][0];puanlar=sc}catch(e){if(e!=='zaman')throw e;while(s.gecmis.length>n0)geri(s);break}}
+  if(hata&&puanlar.length>1&&Math.random()<hata){const iyi=puanlar.filter(x=>x[1]>=puanlar[0][1]-(seviye===1?220:35)&&x[1]>-50000);if(iyi.length)return iyi[Math.floor(Math.random()*iyi.length)][0]}
   return en}
 window.Satranc={bas,yasal,oyna,geri,durum,san,enIyi,sahta,sahYeri,fil,sira,anahtar};
 })();
