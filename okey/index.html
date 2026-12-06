@@ -28,7 +28,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 .mod button b{display:block;font-size:17px}.mod button small{display:block;font-weight:500;color:#5b6470;margin-top:3px;font-size:13px;line-height:1.35}
 body.elle #at,body.elle #bitir{display:none}
 
-.ziy{position:fixed;z-index:40;width:118px;height:124px;bottom:calc(env(safe-area-inset-bottom) + 150px);left:-130px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 10px rgb(0 0 0/.35))}
+.ziy{position:fixed;z-index:40;width:130px;height:130px;bottom:calc(env(safe-area-inset-bottom) + 150px);left:-130px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 10px rgb(0 0 0/.35))}
 .ziy .ic{width:100%;height:100%}.ziy.yuru .ic{animation:ziyHop .42s ease-in-out infinite}
 @keyframes ziyHop{50%{transform:translateY(-9px) rotate(-2deg)}}
 .ziy .bal{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#152033;border-radius:14px;padding:6px 10px;font:700 13px Rubik,sans-serif;white-space:nowrap;box-shadow:0 6px 14px rgb(0 0 0/.25);opacity:0;transition:opacity .25s}
@@ -432,13 +432,13 @@ function modSor(ilk){perde('<h2>'+(L==='en'?'How do you want to play?':'Nasıl o
 /* karakter ziyareti */
 let ZY=null;
 function ziyaret(cagri){if(ZY||!window.Ortak)return;const O=window.Ortak,d=O.durum(),ad=localStorage.getItem('salon_evcil')||'';
- const svg=(d.hayvan==='kedi'&&window.KediDetay)?(KediDetay.stil(),KediDetay.svg(Object.assign({},d,{_ad:ad||'Poncik'}),'otur','width="100%" height="100%"')):O.evcil(d,'width="100%" height="100%"');
- const z=document.createElement('div');z.className='ziy yuru';z.innerHTML='<div class="bal"></div><div class="ic">'+svg+'</div>';document.body.appendChild(z);ZY=z;
- const W=innerWidth,dur=W*5.5,orta=W/2-59,soz=L==='en'?['Hi! 👋','How is it going?','Meow 😺','Good luck!','Need an okey? 🍀','I am bored…']:['Selam! 👋','Nasıl gidiyor?','Miyav 😺','Kolay gelsin!','Okey sende mi? 🍀','Canım sıkıldı…','Bir tur atayım dedim'];
+ const kedi=d.hayvan==='kedi'&&window.KediDetay;if(kedi)KediDetay.stil();const pz=p=>kedi?KediDetay.svg(Object.assign({},d,{_ad:ad||'Poncik'}),p,'width="100%" height="100%"'):O.evcil(d,'width="100%" height="100%"');const svg=pz('yuru');
+ const z=document.createElement('div');z.className='ziy'+(kedi?' kedi':' yuru');z.innerHTML='<div class="bal"></div><div class="ic">'+svg+'</div>';try{const r=$('istaka').getBoundingClientRect();z.style.bottom=Math.max(20,innerHeight-r.top-6)+'px'}catch(_){}document.body.appendChild(z);ZY=z;
+ const W=innerWidth,dur=W*(kedi?9:5.5),orta=W/2-59,soz=L==='en'?['Hi! 👋','How is it going?','Meow 😺','Good luck!','Need an okey? 🍀','I am bored…']:['Selam! 👋','Nasıl gidiyor?','Miyav 😺','Kolay gelsin!','Okey sende mi? 🍀','Canım sıkıldı…','Bir tur atayım dedim'];
  const bal=z.querySelector('.bal');const konus=t=>{bal.textContent=t;bal.classList.add('ac');setTimeout(()=>bal.classList.remove('ac'),1800)};
  const a1=z.animate([{left:'-130px'},{left:orta+'px'}],{duration:dur*.45,easing:'ease-out',fill:'forwards'});
- a1.onfinish=()=>{z.classList.remove('yuru');konus(cagri?(L==='en'?'You called? 😺':'Çağırdın mı? 😺'):soz[Math.floor(Math.random()*soz.length)]);if(window.KediDetay)KediDetay.oynat(z,Math.random()<.5?'esne':'mirr',2000);
-  setTimeout(()=>{z.classList.add('yuru');const a2=z.animate([{left:orta+'px'},{left:(W+20)+'px'}],{duration:dur*.45,easing:'ease-in',fill:'forwards'});a2.onfinish=()=>{z.remove();ZY=null}},2600)};
+ a1.onfinish=()=>{z.classList.remove('yuru');if(kedi)z.querySelector('.ic').innerHTML=pz('otur');konus(cagri?(L==='en'?'You called? 😺':'Çağırdın mı? 😺'):soz[Math.floor(Math.random()*soz.length)]);if(window.KediDetay)KediDetay.oynat(z,Math.random()<.5?'esne':'mirr',2000);
+  setTimeout(()=>{if(kedi)z.querySelector('.ic').innerHTML=pz('yuru');else z.classList.add('yuru');const a2=z.animate([{left:orta+'px'},{left:(W+20)+'px'}],{duration:dur*.45,easing:'ease-in',fill:'forwards'});a2.onfinish=()=>{z.remove();ZY=null}},2600)};
  z.onclick=()=>{try{O.bakimEkle('mut',3)}catch(_){}konus(L==='en'?'Purr… 💛':'Mırr… 💛');if(window.KediDetay)KediDetay.oynat(z,'mirr',1500);const k=document.createElement('span');k.className='ziy-k';k.textContent='💛';k.style.left='45px';k.style.top='-6px';z.appendChild(k);setTimeout(()=>k.remove(),1000)}}
 setTimeout(function zamanla(){if(!document.hidden&&!$('perde').classList.contains('ac')&&Math.random()<.7)ziyaret(false);setTimeout(zamanla,(120+Math.random()*180)*1000)},(60+Math.random()*90)*1000);
 
