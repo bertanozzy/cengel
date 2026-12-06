@@ -26,6 +26,7 @@ body{position:fixed;inset:0;background:linear-gradient(light-dark(#eaf6ef,#0f131
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:430px){.ust .logo span{display:none}}
 </style>
 </head>
 <body>
@@ -1753,7 +1754,7 @@ let AY=ayarlar();
 function ayarYaz(){try{localStorage.setItem('cd2_ayar',JSON.stringify(AY))}catch(e){}}
 const R=()=>O.R,C=()=>O.C;
 function gerekli(){const a=[];O.G.forEach((x,i)=>{if(x&&x.t==='h'&&!x.f&&!(i in O.bek))a.push(x.h)});return a}
-function tasCek(){const g=gerekli();if(g.length&&Math.random()<.7)return g[rnd(g.length)];return FREK[rnd(FREK.length)]}
+function tasCek(){const g=gerekli();if(!g.length)return FREK[rnd(FREK.length)];const kalan=g.slice();(O.raf||[]).forEach(h=>{if(!h)return;const i=kalan.indexOf(h);if(i>=0)kalan.splice(i,1)});const h=kalan.length?kalan:g;return h[rnd(h.length)]}
 function rafDoldur(hepsi){for(let i=0;i<RAF;i++)if(hepsi||!O.raf[i])O.raf[i]=tasCek();
   const g=gerekli();if(g.length&&!O.raf.some(h=>h&&g.includes(h)))O.raf[rnd(RAF)]=g[rnd(g.length)]}
 const hucreler=w=>{const a=[];for(let i=0;i<w.k.length;i++)a.push((w.r+(w.d?i:0))*O.C+(w.c+(w.d?0:i)));return a};
