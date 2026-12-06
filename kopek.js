@@ -18,7 +18,7 @@ const CINS={
 const SIRA=['golden','labrador','frenchie','alman','sosis','kanis','beagle','yorkie','maltese','kangal','melez'];
 const RENK_AD={altin:['Altın','Gold'],krem:['Krem','Cream'],koyu:['Koyu','Dark'],sari:['Sarı','Yellow'],siyah:['Siyah','Black'],cikolata:['Çikolata','Chocolate'],acik:['Açık','Light'],tigrili:['Tigrili','Brindle'],mavi:['Mavi','Blue'],klasik:['Klasik','Classic'],kizil:['Kızıl','Red'],siyahTarcin:['Siyah-tarçın','Black & tan'],kayisi:['Kayısı','Apricot'],beyaz:['Beyaz','White'],kahve:['Kahve','Brown'],ucrenk:['Üç renk','Tricolour'],limon:['Limon','Lemon'],fildisi:['Fildişi','Ivory'],gumus:['Gümüş-tarçın','Silver & tan'],tarcin:['Tarçın','Cinnamon'],gri:['Gri-krem','Grey & cream']};
 let uid=0;
-const GK=(o,a)=>window.Ortak&&Ortak.giysiKafa?Ortak.giysiKafa(o.tak,a):'',GB=(o,a)=>window.Ortak&&Ortak.giysiBoyun?Ortak.giysiBoyun(o.tak,a):'',GG=(o,a)=>window.Ortak&&Ortak.giysiGovde?Ortak.giysiGovde(o.tak,a):{arka:'',on:'',kol:''};
+const GY=(o,d,a)=>window.Ortak&&Ortak.giysiYatay?Ortak.giysiYatay(o.tak,d,a):'',GK=(o,a)=>window.Ortak&&Ortak.giysiKafa?Ortak.giysiKafa(o.tak,a):'',GB=(o,a)=>window.Ortak&&Ortak.giysiBoyun?Ortak.giysiBoyun(o.tak,a):'',GG=(o,a)=>window.Ortak&&Ortak.giysiGovde?Ortak.giysiGovde(o.tak,a):{arka:'',on:'',kol:''};
 function bilgi(o){const c=CINS[o.cins]||CINS.golden;const rk=Object.keys(c.renk);const r=c.renk[o.krenk]||c.renk[rk[0]];return {c,r}}
 function koyuGoz(o){return {kahve:['#7a4a26','#3a2010'],ela:['#a8772e','#5a3a12'],siyah:['#3a2a22','#120c08'],mavi:['#8fbfe6','#3c6f9c']}[o.kgoz]||['#6b3f1f','#2c170a']}
 function defs(id,r,g){return `<defs>
@@ -120,13 +120,32 @@ function govdeUzan(o,id){const {c,r}=bilgi(o);
  g+=`<path d="M70 156 C80 132 124 126 164 132 C200 138 216 162 208 186 C202 204 170 206 130 204 C96 202 66 198 62 182 C60 172 63 164 70 156 Z" fill="url(#${id}a)"/>`;
  if(c.desen==='eyer'||c.desen==='beagle')g+=`<path d="M96 140 C130 126 180 130 206 160 C190 150 140 146 100 160 Z" fill="${r[2]}" opacity=".9"/>`;
  g+=`<ellipse cx="188" cy="184" rx="26" ry="20" fill="url(#${id}a)"/>`;
+ g+=GY(o,'M70 156 C80 132 124 126 164 132 C200 138 216 162 208 186 C202 204 170 206 130 204 C96 202 66 198 62 182 C60 172 63 164 70 156 Z',{x1:62,x2:214,ust:130,alt:204});
  const bc=c.desen==='beagle'||c.desen==='kas'||c.desen==='eyer'||c.desen==='yorkie'||c.desen==='melez'?r[1]:r[0];
  g+=`<g class="kd-onbacak"><path d="M70 186 C52 188 30 190 16 192 L16 204 C34 204 54 202 76 200 Z" fill="${bc}"/><path d="M88 192 C70 196 50 200 36 202 L38 212 C54 212 76 208 94 204 Z" fill="${bc}"/><ellipse cx="14" cy="198" rx="11" ry="7" fill="${bc}"/><ellipse cx="34" cy="207" rx="11" ry="7" fill="${bc}"/></g>`;
  g+=tasma(84,166,.85,o._ad)+GB(o,{x:84,y:168,w:56});
  g+=`<g transform="translate(70 140) rotate(-6) scale(.86)">${bas(o,id)}</g>`;
  return `<g class="kd-poz kd-uzan">${g}</g>`}
+function govdeYuru(o,id){const {c,r}=bilgi(o);const kb=c.kisaBacak,b=c.boy;const by=kb?168:150,uz=kb?32:52;
+ const bc=c.desen==='beagle'||c.desen==='kas'||c.desen==='eyer'||c.desen==='yorkie'||c.desen==='melez'?r[1]:r[0];
+ const bacak=(x,cls,arka)=>`<g class="kd-bacak ${cls}" style="transform-origin:${x}px ${by}px"><path d="M${x-8} ${by-4} C${x-9} ${by+uz*.4} ${x-8} ${by+uz*.8} ${x-6} ${by+uz} L${x+7} ${by+uz} C${x+8} ${by+uz*.8} ${x+9} ${by+uz*.4} ${x+8} ${by-4} Z" fill="${bc}" ${arka?'opacity=".85"':''}/><ellipse cx="${x+2}" cy="${by+uz+2}" rx="10" ry="5.5" fill="${bc}"/></g>`;
+ const kp=c.kuyruk==='kivrik'?'M64 '+(by-34)+' C40 '+(by-60)+' 36 '+(by-92)+' 56 '+(by-96)+' C70 '+(by-98)+' 70 '+(by-80)+' 60 '+(by-78):c.kuyruk==='kisa'?'M64 '+(by-30)+' C56 '+(by-34)+' 52 '+(by-40)+' 52 '+(by-44):'M64 '+(by-30)+' C44 '+(by-40)+' 34 '+(by-60)+' 30 '+(by-80);
+ const kw=c.kuyruk==='tuylu'?15:c.kuyruk==='kalin'?13:c.kuyruk==='ince'?8:10;
+ let g=`<ellipse cx="122" cy="${by+uz+8}" rx="${kb?92:80}" ry="6" fill="#000" opacity=".1"/>`;
+ g+=bacak(84,'b2',true)+bacak(kb?170:158,'b4',true);
+ g+=`<g class="kd-govdey"><g class="kd-kuyruk kp-kuy"><path d="${kp}" stroke="url(#${id}k)" stroke-width="${kw}" fill="none" stroke-linecap="round"/></g>`;
+ const x1=60,x2=kb?196:184,ust=by-44,alt=by+6;
+ g+=`<path d="M${x1} ${(ust+alt)/2} C${x1-2} ${ust+6} ${x1+24} ${ust} ${(x1+x2)/2} ${ust} C${x2-20} ${ust} ${x2+4} ${ust+8} ${x2+2} ${(ust+alt)/2} C${x2} ${alt} ${x2-24} ${alt+4} ${(x1+x2)/2} ${alt+2} C${x1+24} ${alt+4} ${x1+2} ${alt} ${x1} ${(ust+alt)/2} Z" fill="url(#${id}a)"/>`;
+ if(c.desen==='eyer'||c.desen==='beagle')g+=`<path d="M${x1+8} ${ust+14} C${x1+30} ${ust-2} ${x2-30} ${ust-2} ${x2-14} ${ust+14} C${x2-40} ${ust+24} ${x1+40} ${ust+24} ${x1+8} ${ust+14} Z" fill="${r[2]}" opacity=".92"/>`;
+ if(c.tuy==='uzun')g+=sacak((x1+x2)/2,alt-2,(x2-x1)*.42,6,20,160,10,c.desen==='yorkie'||c.desen==='melez'?r[1]:r[0],8);
+ if(c.tuy==='kivircik')g+=kivir((x1+x2)/2,(ust+alt)/2,(x2-x1)*.42,18,22,r[0],8);
+ g+=`<ellipse cx="${x2-12}" cy="${alt-6}" rx="18" ry="12" fill="${c.desen==='beagle'||c.desen==='maske'?'#fff':r[1]}" opacity=".7"/></g>`;
+ g+=bacak(96,'b1')+bacak(kb?182:168,'b3');
+ const hx=kb?200:188,hy=kb?by-58:by-70;
+ g+=`<g class="kd-govdey">${tasma(hx-6,hy+40,.62,o._ad)}${GB(o,{x:hx-6,y:hy+42,w:42})}<g transform="translate(${hx} ${hy}) scale(.66)">${bas(o,id)}</g></g>`;
+ return `<g class="kd-poz kd-yuru">${g}</g>`}
 function svg(o,poz,ek){o=o||{};const id='kp'+(++uid);const {r}=bilgi(o);const g=koyuGoz(o);
- const govde=poz==='uzan'?govdeUzan(o,id):govdeOtur(o,id);
+ const govde=poz==='yuru'?govdeYuru(o,id):poz==='uzan'?govdeUzan(o,id):govdeOtur(o,id);
  return `<svg class="kd kp kd-${poz||'otur'}" viewBox="-6 -34 252 262" ${ek||''} xmlns="http://www.w3.org/2000/svg">${defs(id,r,g)}<g class="kd-nefes">${govde}</g></svg>`}
 function avatar(o){o=o||{};const id='kp'+(++uid);const {r}=bilgi(o);const g=koyuGoz(o);return `<svg class="kd kp" viewBox="-78 -92 156 156" xmlns="http://www.w3.org/2000/svg">${defs(id,r,g)}${bas(o,id)}</svg>`}
 const CSS=`.kp .kp-kuy{animation:kpKuy .45s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}

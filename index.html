@@ -130,6 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
     <span class="tx"><b><span id="tSb">Satranç</span> <i class="seri" data-seri="satranc"></i></b><span id="tS">Pamuk, Lokum ya da Bilge'ye karşı</span></span><span class="ok">›</span></a>
   <a class="oyun" href="kelime/"><span class="rozet" id="tYak3" style="background:#3a9d5d;color:#fff">Yeni</span><span class="ik" style="background:linear-gradient(#f4f1ea,#e4dfd3)"><svg viewBox="0 0 48 48" style="width:50px;height:50px"><rect x="3" y="14" width="13" height="13" rx="3" fill="#3a9d5d"/><rect x="17.5" y="14" width="13" height="13" rx="3" fill="#e0a92e"/><rect x="32" y="14" width="13" height="13" rx="3" fill="#8c8f95"/><text x="9.5" y="24.5" font-family="Arial" font-weight="900" font-size="9" fill="#fff" text-anchor="middle">K</text><text x="24" y="24.5" font-family="Arial" font-weight="900" font-size="9" fill="#fff" text-anchor="middle">E</text><text x="38.5" y="24.5" font-family="Arial" font-weight="900" font-size="9" fill="#fff" text-anchor="middle">L</text><rect x="3" y="29" width="13" height="5" rx="2" fill="#d9d4c8"/><rect x="17.5" y="29" width="13" height="5" rx="2" fill="#d9d4c8"/><rect x="32" y="29" width="13" height="5" rx="2" fill="#d9d4c8"/></svg></span>
     <span class="tx"><b><span id="tKb">Günün Kelimesi</span> <i class="seri" data-seri="kelime"></i></b><span id="tK">Her gün yeni kelime, 6 deneme</span></span><span class="ok">›</span></a>
+  <h2 id="tRoz">Rozetler</h2><div class="rozetler" id="rozetler"></div>
   <button class="oneri-b" id="oneriB">💬 <span id="tOneri">Öneri ya da şikâyet gönder</span></button>
   <p class="not" id="tNot">Bir kez açtıktan sonra internetsiz de oynanır.</p>
 </main>
@@ -183,6 +184,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .ebk{background:linear-gradient(135deg,#5b4bd6,#8b7cf6);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 12px 26px -14px #5b4bd6;display:flex;flex-direction:column;gap:8px}.ebk h3{margin:0;font:800 16px Rubik,sans-serif;display:flex;justify-content:space-between;align-items:center}.ebk h3 span{font-size:13px;font-weight:700;background:rgb(255 255 255/.2);border-radius:99px;padding:3px 10px}
 .ebk .gv{display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.14);border-radius:14px;padding:9px 10px}.ebk .gv b{flex:1;font:700 15px Rubik,sans-serif}.ebk .gv small{display:block;font-weight:500;font-size:12px;opacity:.85}.ebk .gv button{border:0;border-radius:12px;padding:8px 12px;font:800 13px Rubik,sans-serif;background:#fff;color:#5b4bd6}.ebk .gv em{font-style:normal;font-size:12px;font-weight:700;background:rgb(255 255 255/.22);border-radius:99px;padding:4px 10px}.ebk .nt{font-size:12px;background:rgb(255 200 80/.25);border-radius:10px;padding:6px 10px}
 .oyun .tx b span{font:inherit!important;color:inherit!important;display:inline!important;margin:0!important}
+.rozetler{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}.rozetler::-webkit-scrollbar{display:none}
+.rz{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:700 11px Rubik,sans-serif;color:var(--ink);text-align:center;line-height:1.15}
+.rz i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:28px;background:conic-gradient(from 200deg,#ffd76a,#ff9d3d,#ff5a7a,#b052ff,#ffd76a);box-shadow:0 8px 16px -8px rgb(255 120 60/.6),inset 0 0 0 4px rgb(255 255 255/.75);position:relative}
+.rz.kilit i{background:rgb(127 127 127/.18);box-shadow:inset 0 0 0 3px rgb(127 127 127/.15);filter:grayscale(1);opacity:.55}.rz.kilit{color:var(--mut)}
+.rz small{font-weight:500;font-size:10px;color:var(--mut)}
+.rz.yeni i::after{content:"YENİ";position:absolute;top:-4px;right:-6px;background:#e5304d;color:#fff;font-size:9px;font-weight:800;border-radius:99px;padding:2px 5px}
 .oneri-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:18px;background:var(--hc);box-shadow:0 2px 10px rgb(20 40 80/.08);font:700 15px Rubik,sans-serif;color:var(--ink)}
 .on-tur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.on-tur button{border:2px solid transparent;border-radius:14px;padding:8px 2px;background:rgb(127 127 127/.1);font:700 12px Rubik,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}.on-tur button b{font-size:20px}.on-tur button.on{border-color:#2346c9;background:rgb(35 70 201/.08)}
 .ilk-k select,.ilk-k textarea{width:100%;border-radius:14px;border:2px solid rgb(127 127 127/.25);padding:10px 12px;font:500 16px Rubik,sans-serif;background:transparent;color:var(--ink);margin-bottom:10px}.ilk-k textarea{min-height:120px;resize:vertical}
@@ -250,7 +257,7 @@ function ciz(){const t=T[L];document.documentElement.lang=L;
     e.title=(L==='en'?'Best: ':'En uzun: ')+(o.en||0)});
   const en=+al('b9_en',0);$('tB').textContent=t.b+(en?' · '+t.en+': '+en:'');
   const O=window.Ortak,dd=O.durum(),bk=O.bakim();$('benAv').innerHTML=canli(dd);{const ab=al('salon_arka',''),sh=document.querySelector('.sahne');if(sh){sh.style.backgroundImage=ab?'linear-gradient(rgb(0 0 0/.05),rgb(0 0 0/.25)),url('+ab+')':'';sh.style.backgroundSize=ab?'cover':'';sh.style.backgroundPosition=ab?'center':''}}const evAd=al('salon_evcil','')||(L==='tr'?'Karakterin':'Your pet');$('benAd').textContent=evAd+(ad?' · @'+ad:'');
-  $('para').textContent='🪙 '+O.altin();suruCiz();
+  $('para').textContent='🪙 '+O.altin();suruCiz();rozetCiz();
   $('bar3').innerHTML=[['🍖',bk.tok],['🫧',bk.tem],['💛',bk.mut]].map(x=>'<span style="'+(x[1]<30?'background:#ffd2cc':'')+'">'+x[0]+' '+Math.round(x[1])+'%</span>').join('');$('adIn').placeholder=L==='tr'?'Karakterine isim ver':'Name your character'}
 $('dil').onclick=()=>{L=L==='tr'?'en':'tr';yaz('salon_dil',L);yaz('b9_dil',L);ciz()};
 $('benAd').onclick=()=>evcilAc('bakim');$('para').onclick=()=>evcilAc('magaza');$('benAv').onclick=()=>evcilAc('bakim');const eskiKar=()=>{$('adIn').value=ad;$('secs').innerHTML=Object.keys(KAR).map(k=>'<button data-k="'+k+'" class="'+(k===ben?'on':'')+'">'+KAR[k].svg+KAR[k].ad+'</button>').join('');$('perde').classList.add('ac')};
@@ -386,6 +393,29 @@ function oneriAc(oy){const tr=L==='tr';let tur='oneri';const w=document.createEl
       fetch(YED_U,{method:'POST',body:JSON.stringify({fn:'oneriKaydet',a:[{ad:al('salon_ad',''),oyun:w.querySelector('#onOy').value,tur,metin:m}]})}).then(r=>r.json()).then(j=>{if(j&&j.sonuc&&j.sonuc.ok){w.querySelector('.ilk-k').innerHTML='<h2 style="text-align:center">🙏</h2><p style="text-align:center">'+(tr?'Teşekkürler! Mesajın bize ulaştı.':'Thank you! We got your message.')+'</p><button class="ilk-b" id="onOk">OK</button>';w.querySelector('#onOk').onclick=()=>w.remove();try{Ses.cal('para')}catch(_){}}else throw 0}).catch(()=>{e.target.disabled=false;alert(tr?'Gönderilemedi, internet bağlantını kontrol et.':'Could not send, check your connection.')})}};g()}
 $('oneriB').onclick=()=>oneriAc();
 try{const q=new URLSearchParams(location.search).get('oneri');if(q)setTimeout(()=>oneriAc(q),600)}catch(_){}
+
+function rozetler(){const J2=k=>{try{return JSON.parse(al(k,'null'))}catch(e){return null}};const O=['cengel','blok','okey','satranc','kelime'];
+  let enSeri=0,top=0;O.forEach(o=>{const x=J2('seri_'+o)||{};enSeri=Math.max(enSeri,x.en||0);top+=x.top||0});
+  const ki=J2('kelime_ist')||{dag:[]};const tr=L==='tr';
+  return [
+   ['s3','🔥',tr?'Isınma':'Warm-up',tr?'3 gün üst üste oyna':'Play 3 days in a row',enSeri>=3],
+   ['s7','🗓️',tr?'Bir hafta':'One week',tr?'7 günlük seri':'7-day streak',enSeri>=7],
+   ['s14','⚡',tr?'İki hafta':'Two weeks',tr?'14 günlük seri':'14-day streak',enSeri>=14],
+   ['s30','🏆',tr?'Bir ay':'One month',tr?'30 günlük seri':'30-day streak',enSeri>=30],
+   ['g10','🎮',tr?'Oyuncu':'Player',tr?'10 farklı gün oyna':'Play on 10 days',top>=10],
+   ['g50','🎖️',tr?'Müdavim':'Regular',tr?'50 gün oyna':'Play on 50 days',top>=50],
+   ['blok','🧊',tr?'Blok ustası':'Block master',tr?'Blok 9\'da 1000 puan':'1000 points in Blok 9',+al('b9_en',0)>=1000],
+   ['okey','🀄',tr?'Okey!':'Okey!',tr?'Okey\'de bir el kazan':'Win a hand of Okey',+al('okey_kaz',0)>=1],
+   ['sat','♟️',tr?'Bilge\'yi yen':'Beat Bilge',tr?'Satrançta zor rakibi yen':'Beat the hard chess bot',al('satranc_bilge','')==='1'],
+   ['kel','🧠',tr?'Keskin göz':'Sharp eye',tr?'Kelimeyi 2 denemede bul':'Find the word in 2 tries',((ki.dag||[])[0]||0)+((ki.dag||[])[1]||0)>0],
+   ['altin','🪙',tr?'Hazine':'Treasure',tr?'500 altın biriktir':'Save 500 coins',+al('salon_altin',0)>=500],
+   ['suru','🐾',tr?'Kalabalık ev':'Full house',tr?'3 karakterin olsun':'Have 3 characters',(J2('salon_hayvanlar')||[]).length>=3]]}
+function rozetCiz(){const e=$('rozetler');if(!e)return;const l=rozetler(),gor=(()=>{try{return JSON.parse(al('rozet_gor','[]'))}catch(_){return []}})();
+  const yeni=l.filter(r=>r[4]&&!gor.includes(r[0]));
+  e.innerHTML=l.sort((a,b)=>(b[4]?1:0)-(a[4]?1:0)).map(r=>'<button class="rz'+(r[4]?'':' kilit')+(yeni.some(y=>y[0]===r[0])?' yeni':'')+'" data-rz="'+r[0]+'"><i>'+r[1]+'</i>'+r[2]+'<small>'+r[3]+'</small></button>').join('');
+  $('tRoz').textContent=(L==='tr'?'Rozetler ':'Badges ')+l.filter(r=>r[4]).length+'/'+l.length;
+  if(yeni.length){setTimeout(()=>{try{Ses.cal('kazan')}catch(_){}const t=document.createElement('div');t.className='ilk';t.style.background='rgb(10 14 30/.55)';t.innerHTML='<div class="ilk-k"><div style="font-size:64px">'+yeni[0][1]+'</div><h2>'+(L==='tr'?'Yeni rozet!':'New badge!')+'</h2><p><b>'+yeni[0][2]+'</b> · '+yeni[0][3]+'</p><button class="ilk-b">'+(L==='tr'?'Harika!':'Great!')+'</button></div>';document.body.appendChild(t);t.querySelector('.ilk-b').onclick=()=>t.remove()},900);
+    yaz('rozet_gor',JSON.stringify(gor.concat(yeni.map(y=>y[0]))))}}
 
 function ilkGiris(){if(al('salon_ad',''))return;const O=window.Ortak;let adim=1,secH='kedi';const w=document.createElement('div');w.className='ilk';document.body.appendChild(w);
  const goster=()=>{if(adim===1){w.innerHTML='<div class="ilk-k"><div class="ilk-adim">1 / 2</div><h2>'+(L==='tr'?'Hoş geldin! 👋':'Welcome! 👋')+'</h2><p>'+(L==='tr'?'Önce kendine bir kullanıcı adı seç.':'First, pick a username.')+'</p><input id="ilkAd" maxlength="16" placeholder="'+(L==='tr'?'kullanıcı adın':'your username')+'" autocomplete="off" autocapitalize="off"><button class="ilk-b" id="ilkIl" disabled>'+(L==='tr'?'İleri':'Next')+'</button><button id="ilkEski" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif;text-decoration:underline">'+(L==='tr'?'Eski telefonumdan devam et':'Continue from my old phone')+'</button></div>';const i=w.querySelector('#ilkAd'),b=w.querySelector('#ilkIl');i.oninput=()=>{b.disabled=i.value.trim().length<2};i.onkeydown=e=>{if(e.key==='Enter'&&!b.disabled)b.click()};w.querySelector('#ilkEski').onclick=()=>{w.innerHTML='<div class="ilk-k"><h2>'+(L==='tr'?'Kaydını geri yükle':'Restore your save')+'</h2><p>'+(L==='tr'?'Eski telefonda Karakter > Görünüş bölümündeki 8 haneli yedek kodunu yaz.':'Enter the 8-character backup code from your old phone (Character > Look).')+'</p><input id="ilkKod" maxlength="9" placeholder="abcd-efgh" autocapitalize="off" autocomplete="off"><button class="ilk-b" id="ilkGeri">'+(L==='tr'?'Geri yükle':'Restore')+'</button><button id="ilkGeriD" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif">'+(L==='tr'?'‹ Geri':'‹ Back')+'</button><p id="ilkHata" style="color:#d33;margin:10px 0 0"></p></div>';w.querySelector('#ilkGeriD').onclick=goster;w.querySelector('#ilkGeri').onclick=e=>{e.target.disabled=true;yedekGeri(w.querySelector('#ilkKod').value).then(()=>location.reload()).catch(er=>{e.target.disabled=false;w.querySelector('#ilkHata').textContent=er.message})}};

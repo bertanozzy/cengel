@@ -122,6 +122,12 @@ function giysiGovde(tak,a){tak=tak||{};const {cx,top,bot,w}=a,r={arka:'',on:'',k
   if(tak.govde==='pelerin'){r.arka=`<path d="M${cx-w*.36} ${top-6} Q${cx-w*1.05} ${bot-10} ${cx-w*.95} ${bot+18} Q${cx} ${bot+32} ${cx+w*.95} ${bot+18} Q${cx+w*1.05} ${bot-10} ${cx+w*.36} ${top-6} Z" fill="#d9482f"/><path d="M${cx-w*.8} ${bot+16} Q${cx} ${bot+28} ${cx+w*.8} ${bot+16}" stroke="#a8321f" stroke-width="3" fill="none"/>`;r.on=`<path d="M${cx-w*.4} ${top-4} Q${cx-w*.5} ${top+(bot-top)*.5} ${cx-w*.56} ${bot-8} M${cx+w*.4} ${top-4} Q${cx+w*.5} ${top+(bot-top)*.5} ${cx+w*.56} ${bot-8}" stroke="#d9482f" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="${cx}" cy="${top+2}" r="5" fill="#ffd84a" stroke="#d4a017" stroke-width="1.5"/>`}
   return r}
 
+function giysiYatay(tak,d,a){tak=tak||{};const id='gy'+Math.floor(Math.random()*1e7),{x1,x2,ust,alt}=a;
+  if(tak.govde==='kazak')return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><rect x="${x1+(x2-x1)*.18}" y="${ust-10}" width="${(x2-x1)*.6}" height="${alt-ust+20}" fill="#3a6cf0"/>${[.3,.5,.7].map(f=>`<path d="M${x1+(x2-x1)*(.18+.6*f)} ${ust-10} v${alt-ust+20}" stroke="#ffd84a" stroke-width="5"/>`).join('')}</g>`;
+  if(tak.govde==='yelek')return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><rect x="${x1+(x2-x1)*.2}" y="${ust-10}" width="${(x2-x1)*.4}" height="${alt-ust+20}" fill="#9b5de5"/><circle cx="${x1+(x2-x1)*.3}" cy="${(ust+alt)/2+8}" r="3" fill="#ffd84a"/><circle cx="${x1+(x2-x1)*.45}" cy="${(ust+alt)/2+10}" r="3" fill="#ffd84a"/></g>`;
+  if(tak.govde==='pelerin')return `<path d="M${x1+(x2-x1)*.15} ${ust+4} C${x1+(x2-x1)*.4} ${ust-10} ${x2-(x2-x1)*.15} ${ust-6} ${x2-4} ${ust+22} L${x2-10} ${alt-8} C${x1+(x2-x1)*.6} ${ust+26} ${x1+(x2-x1)*.35} ${ust+24} ${x1+(x2-x1)*.15} ${ust+4} Z" fill="#d9482f"/><circle cx="${x1+(x2-x1)*.17}" cy="${ust+8}" r="5" fill="#ffd84a" stroke="#d4a017" stroke-width="1.5"/>`;
+  return ''}
+
 /* ---- birden çok hayvan ---- */
 function hListe(){let l=J('salon_hayvanlar',null);if(!Array.isArray(l)||!l.length){l=[{id:'h'+Date.now().toString(36)}];JY('salon_hayvanlar',l);yaz('salon_aktif',l[0].id)}return l}
 function aktifId(){const l=hListe(),a=al('salon_aktif','');return l.some(x=>x.id===a)?a:l[0].id}
@@ -133,5 +139,5 @@ function hayvanEkle(d,ad){const l=kaydetAnlik();const id='h'+Date.now().toString
 function hayvanSil(id){if(id===aktifId())return false;const l=hListe().filter(x=>x.id!==id);JY('salon_hayvanlar',l);return true}
 function hayvanBakimEkle(id,k,n){if(id===aktifId())return bakimEkle(k,n);const l=hListe(),x=l.find(y=>y.id===id);if(!x)return;const s=bakimHesap(x.b);if(k==='tok'&&n>0&&s.tok>=75)s.kilo=Math.min(100,(s.kilo==null?50:s.kilo)+6);if(k==='mut'&&n>=12)s.kilo=Math.max(10,(s.kilo==null?50:s.kilo)-1);s[k]=Math.max(0,Math.min(100,s[k]+n));x.b=s;JY('salon_hayvanlar',l);return s}
 
-window.Ortak={giysiKafa,giysiBoyun,giysiGovde,DESEN,BURUN,RENK,RENK_AD,GOZ,HAYVAN,ESYA,SLOTLAR,bas,evcil,avatar,durum,durumYaz,altin,altinEkle,ipucu,ipucuEkle,gunluk,bakim,bakimEkle,bakimHesap,hayvanlar,aktifId,hayvanSec,hayvanEkle,hayvanSil,hayvanBakimEkle,oyunBitti,ad,al,yaz,J,JY};
+window.Ortak={giysiYatay,giysiKafa,giysiBoyun,giysiGovde,DESEN,BURUN,RENK,RENK_AD,GOZ,HAYVAN,ESYA,SLOTLAR,bas,evcil,avatar,durum,durumYaz,altin,altinEkle,ipucu,ipucuEkle,gunluk,bakim,bakimEkle,bakimHesap,hayvanlar,aktifId,hayvanSec,hayvanEkle,hayvanSil,hayvanBakimEkle,oyunBitti,ad,al,yaz,J,JY};
 })();
