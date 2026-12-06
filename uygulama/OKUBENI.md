@@ -1,21 +1,21 @@
 # Pöti Salon — iOS uygulaması
 
-Bu klasör, web oyunlarını (repo kökündeki dosyalar) gerçek bir iPhone uygulamasına çevirir.
-Uygulama internetsiz çalışır; **Yakındakilerle oyna** telefonları Bluetooth / eşler arası Wi-Fi ile bağlar (Apple MultipeerConnectivity, sunucu yok).
+Web oyunlarını gerçek bir iPhone uygulamasına çevirir. Uygulama internetsiz çalışır; **Yakındakilerle oyna** telefonları Bluetooth / Wi-Fi ile bağlar (Apple MultipeerConnectivity, sunucu yok).
 
-## Mac'te bir kez yapılacaklar
-1. Xcode'u App Store'dan kur, açıp ek bileşenleri yüklemesine izin ver.
-2. Terminal: `cd uygulama && npm install && npx cap add ios`
-3. `ios-eklenti/` içindeki iki Swift dosyasını Xcode'da **App/App** klasörüne sürükle ("Copy items if needed"). `Main.storyboard` içinde Bridge View Controller'ın **Custom Class** alanını `SalonViewController` yap.
-4. `ios/App/App/Info.plist` içine ekle:
-   - `NSLocalNetworkUsageDescription` → "Yakındaki arkadaşlarınla internetsiz oynamak için"
-   - `NSBluetoothAlwaysUsageDescription` → "Yakındaki arkadaşlarınla internetsiz oynamak için"
-   - `NSBonjourServices` → `_poti-salon._tcp`, `_poti-salon._udp`
-5. Xcode › Signing & Capabilities › Team: kendi Apple Developer hesabını seç.
+## İlk kurulum (bir kez)
+1. Xcode'u aç, lisansı kabul et, iOS bileşenini indirmesine izin ver.
+2. Node.js LTS kur: https://nodejs.org
+3. Terminal:
+   ```
+   git clone https://github.com/bertanozzy/petit-salon.git
+   bash petit-salon/uygulama/ios-kur.sh
+   ```
+4. Xcode › Settings › Accounts › **+** ile Apple hesabına gir.
+5. Soldan **App** › Signing & Capabilities › **Team**: kendi hesabın.
+6. iPhone'u kabloyla bağla, üstten telefonunu seç, ▶︎. (İlk seferde telefonda Ayarlar › Gizlilik ve Güvenlik › **Geliştirici Modu**'nu aç.)
 
-## Her güncellemede
-`npm run ios` → oyunları kopyalar, Xcode'u açar → ▶︎ ile telefonda dene, **Product › Archive** ile TestFlight'a gönder.
-
-## Notlar
-- Paket kimliği: `com.bertanozzy.potisalon` (istersen değiştirilebilir).
-- Veri telefonun içinde kalır; yedek ve ebeveyn kontrolü kendi Google hesabındaki ev uygulaması sunucusunu kullanır.
+## Güncelleme
+```
+cd petit-salon && git pull && bash uygulama/ios-kur.sh
+```
+TestFlight için: Xcode › Product › **Archive** › Distribute App.

@@ -5,7 +5,7 @@
   "description": "Pöti Salon iOS uygulaması (Capacitor). Web oyunları www/ klasöründen yüklenir.",
   "scripts": {
     "hazirla": "node hazirla.js",
-    "ios": "npm run hazirla && npx cap sync ios && npx cap open ios"
+    "ios": "bash ios-kur.sh"
   },
   "dependencies": {
     "@capacitor/core": "^6.1.0",
