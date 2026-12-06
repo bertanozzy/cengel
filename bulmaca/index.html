@@ -1755,7 +1755,8 @@ function ayarYaz(){try{localStorage.setItem('cd2_ayar',JSON.stringify(AY))}catch
 const R=()=>O.R,C=()=>O.C;
 function gerekli(){const a=[];O.G.forEach((x,i)=>{if(x&&x.t==='h'&&!x.f&&!(i in O.bek))a.push(x.h)});return a}
 function tasCek(){const g=gerekli();if(!g.length)return FREK[rnd(FREK.length)];const kalan=g.slice();(O.raf||[]).forEach(h=>{if(!h)return;const i=kalan.indexOf(h);if(i>=0)kalan.splice(i,1)});const h=kalan.length?kalan:g;return h[rnd(h.length)]}
-function rafDoldur(hepsi){for(let i=0;i<RAF;i++)if(hepsi||!O.raf[i])O.raf[i]=tasCek();
+function rafAyikla(){const g=gerekli();if(!g.length)return;const k=g.slice();const fazla=[];O.raf.forEach((h,i)=>{if(!h)return;const j=k.indexOf(h);if(j>=0)k.splice(j,1);else fazla.push(i)});fazla.forEach(i=>{O.raf[i]=null});fazla.forEach(i=>{O.raf[i]=tasCek()})}
+function rafDoldur(hepsi){for(let i=0;i<RAF;i++)if(hepsi||!O.raf[i])O.raf[i]=tasCek();rafAyikla();
   const g=gerekli();if(g.length&&!O.raf.some(h=>h&&g.includes(h)))O.raf[rnd(RAF)]=g[rnd(g.length)]}
 const hucreler=w=>{const a=[];for(let i=0;i<w.k.length;i++)a.push((w.r+(w.d?i:0))*O.C+(w.c+(w.d?0:i)));return a};
 const kelimeleri=ix=>{const x=O.G[ix];if(!x||x.t!=='h')return[];return ['s','d'].filter(y=>x[y]!=null).map(y=>O.W[x[y]])};
@@ -1957,7 +1958,7 @@ $('perde').addEventListener('click',e=>{
   if(e.target.id==='perde'||e.target.closest('[data-kapat]'))$('perde').classList.remove('ac')});
 
 let k=null;try{k=JSON.parse(localStorage.getItem('cd2')||'null')}catch(e){}
-if(k&&k.G&&k.W&&k.R&&k.surum===4){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';ilerle(-1);cizIzg();ciz()}else yeniOyun();
+if(k&&k.G&&k.W&&k.R&&k.surum===4){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';try{rafAyikla();kaydet()}catch(_){}ilerle(-1);cizIzg();ciz()}else yeniOyun();
 let cerceve=false;try{cerceve=window.top!==window.self}catch(e){cerceve=true}
 const vh=()=>{const v=window.visualViewport?Math.min(innerHeight,visualViewport.height):innerHeight;document.documentElement.style.setProperty('--vh',(v-(cerceve?84:0))+'px');window.scrollTo(0,0)};if(window.visualViewport)visualViewport.addEventListener('resize',()=>vh());vh();addEventListener('resize',vh);addEventListener('orientationchange',()=>setTimeout(vh,300));
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
