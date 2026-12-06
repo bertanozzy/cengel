@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Günün Kelimesi</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kelime"><meta name="theme-color" content="#f4f1ea">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, merak uyandıran günlük bulmaca · IDEA: 6 denemede 5 harfli Türkçe kelime
+   COLOUR: krem kâğıt zemin, yeşil (doğru yer), bal (var ama başka yerde), gri (yok) · TYPE: Rubik */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#14161a);--ink:light-dark(#1f232a,#eef0f3);--mut:light-dark(#7a7f88,#9aa0a8);--hc:light-dark(#ffffff,#1e2126);--kenar:light-dark(#d9d4c8,#3a3e45);--dogru:#3a9d5d;--var:#e0a92e;--yok:light-dark(#8c8f95,#4a4e55);--tus:light-dark(#e4dfd3,#2b2f35)}
+*{box-sizing:border-box;min-width:0;-webkit-touch-callout:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{position:fixed;inset:0}
+body{position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+.kap{position:absolute;inset:0;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:8px}
+.ust{display:flex;align-items:center;gap:8px;height:44px;flex:none}
+.ust h1{flex:1;margin:0;font:800 clamp(16px,4.6vw,22px) Rubik,sans-serif;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ust h1 i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--dogru);color:#fff;font-style:normal;font-size:16px}
+.yu{height:40px;min-width:40px;padding:0 11px;border-radius:999px;background:var(--hc);box-shadow:0 1px 3px rgb(0 0 0/.1);font-weight:700;font-size:15px;display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.izgara{flex:1;display:grid;place-items:center;min-height:0}
+.ic{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(330px,100%,calc((100vh - 330px) * .85));aspect-ratio:5/6}
+.sat{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sat.salla{animation:salla .45s}@keyframes salla{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.h{display:grid;place-items:center;border:2px solid var(--kenar);border-radius:10px;font:800 clamp(22px,7vw,32px) Rubik,sans-serif;text-transform:uppercase;background:var(--hc);transition:transform .1s}
+.h.dolu{border-color:var(--mut);animation:pop .12s}@keyframes pop{50%{transform:scale(1.08)}}
+.h.d,.h.v,.h.y{color:#fff;border-color:transparent}
+.h.d{background:var(--dogru)}.h.v{background:var(--var)}.h.y{background:var(--yok)}
+.h.cevir{animation:cevir .5s ease both}@keyframes cevir{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.h.zipla{animation:zipla .5s ease}@keyframes zipla{40%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
+.klavye{flex:none;display:flex;flex-direction:column;gap:6px;padding-bottom:2px}
+.ks{display:flex;gap:4px;justify-content:center}
+.t{flex:1;max-width:42px;height:54px;border-radius:8px;background:var(--tus);font-weight:800;font-size:17px;display:grid;place-items:center}
+.t.gen{flex:1.6;max-width:66px;font-size:14px}
+.t.d{background:var(--dogru);color:#fff}.t.v{background:var(--var);color:#fff}.t.y{background:var(--yok);color:#fff;opacity:.85}
+.tost{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;z-index:40;white-space:nowrap}.tost.ac{opacity:1}
+.perde{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.perde.ac{display:flex}
+.kutu{background:var(--hc);border-radius:24px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 60px -20px rgb(0 0 0/.5);max-height:86vh;overflow:auto}
+.kutu h2{margin:4px 0 8px}.kutu p{color:var(--mut);margin:0 0 12px}
+.ist{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}.ist div{font-size:12px;color:var(--mut)}.ist b{display:block;font-size:24px;color:var(--ink)}
+.dag{display:flex;flex-direction:column;gap:4px;text-align:left;margin-bottom:14px}.dag div{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}.dag i{height:20px;background:var(--yok);color:#fff;border-radius:5px;font-style:normal;padding:0 6px;display:flex;align-items:center;justify-content:flex-end;min-width:22px}.dag i.on{background:var(--dogru)}
+.ana{display:block;width:100%;padding:13px;border-radius:14px;background:var(--dogru);color:#fff;font-weight:800;font-size:16px;margin-top:6px}.ikinci{display:block;width:100%;padding:11px;border-radius:14px;background:var(--tus);font-weight:700;margin-top:8px}
+.ornek{display:flex;gap:4px;justify-content:center;margin:6px 0}.ornek .h{width:38px;height:38px;font-size:18px}
+.sayac{font:800 26px Rubik,sans-serif;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="kap">
+  <header class="ust"><a class="yu" href="../" aria-label="Oyun Salonu">‹</a><h1><i>K</i><span id="tBas">Günün Kelimesi</span></h1><button class="yu" data-ses-dugme aria-label="Ses">🔊</button><button class="yu" id="nasil">?</button><button class="yu" id="istB">📊</button></header>
+  <div class="izgara"><div class="ic" id="ic"></div></div>
+  <div class="klavye" id="klavye"></div>
+</div>
+<div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
+<div class="tost" id="tost"></div>
+<script src="../ses.js"></script><script src="../ebeveyn.js"></script>
+<script>
+{
+const CEVAP=["BAHÇE", "KÜÇÜK", "TAVAN", "HUKUK", "MODEL", "BAKIŞ", "TUHAF", "ÖDLEK", "RADAR", "BASİT", "ÇANAK", "ORMAN", "GÖLGE", "SABAH", "KAHVE", "BAKIM", "KUKLA", "ÇAĞRI", "SAKAL", "VÜCUT", "YAŞLI", "FİKİR", "HİLAL", "ASKER", "KESİN", "KARŞI", "HAYAL", "ZEMİN", "TANIK", "TARİH", "İDDİA", "GÖBEK", "KADIN", "DOKUZ", "ISSIZ", "BİRAZ", "KARGA", "SAHNE", "LİMAN", "KİLİM", "SOMUN", "DUVAR", "ARMUT", "NEFES", "KARIN", "KÖYLÜ", "PAMUK", "SOĞUK", "CESUR", "ŞAPKA", "KALIN", "BEDEN", "KİMYA", "LOKMA", "TABLO", "ŞİFRE", "DUDAK", "MELEK", "DÜZEY", "TEPKİ", "SABIR", "YAVRU", "ZAFER", "HAYIR", "SAHİP", "ŞÜPHE", "YORUM", "DOSYA", "DÖVİZ", "GİTAR", "LİMON", "ESMER", "GARİP", "KUTUP", "KEYİF", "ÇETİN", "DÖNEM", "GELİN", "KOMİK", "HARİÇ", "TEYZE", "RADYO", "SEÇİM", "ERKEK", "BİLET", "BESİN", "TUZAK", "DÜNYA", "SAHTE", "KEMAN", "BELKİ", "TORUN", "MUTLU", "PEMBE", "ÇİZGİ", "YAKIT", "MİRAS", "SAYFA", "SEBEP", "ÇEŞİT", "CEVAP", "SİYAH", "SADIK", "HAMSİ", "DOĞAL", "SORUN", "YEMEK", "YATAK", "İFTAR", "ŞEKİL", "FENER", "BÜTÜN", "TAKIM", "SINIF", "HAMLE", "KASIM", "ZAYIF", "DENİZ", "BİTKİ", "SEDİR", "HİSSE", "KEBAP", "ENGEL", "KAVGA", "NEHİR", "HIZLI", "MISIR", "KASAP", "BAŞKA", "RAHAT", "KUPON", "ŞİRİN", "OKUMA", "AYRAN", "GÜZEL", "KAYIT", "YAVAŞ", "TARLA", "ALTIN", "TENİS", "CÜMLE", "ÜZGÜN", "TABAN", "YÜREK", "TEKNE", "SİNEK", "KANUN", "DEVAM", "GURUR", "HANIM", "KEMER", "DURUM", "AŞAĞI", "BASIN", "PAKET", "ERKEN", "KANIT", "KAŞIK", "TÜRLÜ", "KULÜP", "YAKIN", "DALGA", "GİZLİ", "DEMİR", "UYGUN", "SAYGI", "HABER", "GİYSİ", "DAİMA", "YERLİ", "BASKI", "ÖNDER", "RESİM", "HAFİF", "GİZEM", "MÜDÜR", "BEYİN", "DURAK", "ARABA", "YAYLA", "HURMA", "YEŞİL", "DİĞER", "DOLMA", "KULAK", "FAKAT", "BALON", "ÇİÇEK", "YARIŞ", "NAKİT", "BANKA", "DAVUL", "ÇÖZÜM", "GÖĞÜS", "BAĞIŞ", "EVLAT", "TAVUK", "KOPYA", "DOLAP", "ZARİF", "SAÇMA", "DELİK", "ORTAK", "NADİR", "GENİŞ", "FAYDA", "ÖNLEM", "SEBZE", "DOĞUM", "KIZIL", "MARTI", "DÜĞME", "BAKIR", "EKSİK", "ZORLU", "EMLAK", "İPTAL", "SARAY", "SAKİN", "ŞEHİR", "HOROZ", "ÇİFTE", "BELGE", "SELAM", "KAYIK", "BİLGİ", "GÜMÜŞ", "MEYVE", "BEDEL", "ÇOCUK", "SEVAP", "SERİN", "SÜPER", "FİZİK", "BÖCEK", "HEPSİ", "KARAR", "İNCİR", "EYLÜL", "İDARE", "KIBLE", "VAKİT", "GÜÇLÜ", "KİTAP", "ASLAN", "BOĞAZ", "KÖPEK", "HESAP", "SİHİR", "AREFE", "SONUÇ", "GİDER", "SINAV", "KADEH", "HÜCRE", "FAZLA", "SEZON", "HUZUR", "TARAF", "EKMEK", "DERİN", "DOĞRU", "TAVLA", "TURNA", "TEMEL", "HEVES", "SAMAN", "HASAR", "HIYAR", "KİMSE", "SOKAK", "MOTOR", "AYLIK", "KABAK", "IRMAK", "BARIŞ", "BELLİ", "İSTEK", "BİLGE", "TORBA", "ÇABUK", "DÜŞÜK", "MERAK", "SİMİT", "KAVAK", "SANKİ", "YARIM", "HASTA", "PİLOT", "DEĞER", "KEŞİF", "BOZUK", "SICAK", "MANTI", "CİHAZ", "KİLİT", "ÖRDEK", "YANIT", "DAVET", "YAKUT", "UTANÇ", "POSTA", "ÇELİK", "ALKIŞ", "DETAY", "ÇAMUR", "TEKER", "SAHUR", "BALIK", "CASUS", "GELİR", "DİLEK", "BOYUN", "TATLI", "PERDE", "YILAN", "ACELE", "BURUN", "ARAZİ", "ÇORBA", "DELİL", "KEMİK", "DÜĞÜN", "BÖLGE", "KANAT", "ÇADIR", "GÜNEY", "BEBEK", "YEMİN", "YARIN", "DUYGU", "KURUL", "VİRAJ", "MASUM", "KORKU", "ÇUKUR", "SURAT", "HEDEF", "HAKİM", "BAHAR", "SIFIR", "ZARAR", "KONUK", "MACUN", "MASAL", "KÜREK", "LAMBA", "GÖRÜŞ", "DİLİM", "KAFES", "LOKUM", "TUTKU", "YUFKA", "RAKAM", "SEVGİ", "DENEY", "BACAK", "ALÇAK", "GÜNEŞ", "HAMAM", "DİREK", "KONAK", "ZEHİR", "VAPUR", "SİVRİ", "MAKAS", "ŞEREF", "İLERİ", "HATIR", "SINIR", "KAĞIT", "NİŞAN", "ÇANTA", "NAZAR", "TAKSİ", "YARAR", "SOLUK", "KUZEY", "SİVİL", "SANAT", "CEKET", "FAKİR", "KİRLİ", "YOĞUN", "KİBAR", "KOLAY", "İÇERİ", "TAMAM", "ŞEKER", "SOFRA", "METAL", "YOLCU", "BANYO", "CİDDİ", "TÜFEK", "ŞARKI", "PASTA", "YENGE", "MEMUR", "ZİHİN", "KİRAZ", "OLGUN", "İPUCU", "GÖREV", "METRE", "ÇARŞI", "ÇEVRE", "ŞAFAK", "ÖRNEK", "MARKA", "KISIM", "BİÇİM", "MADDE", "NOKTA", "PROJE", "KAÇAK", "BULUT", "KIRIK", "KÖPRÜ", "KALEM", "KANAL", "TAHTA", "ATLAS", "HAVUÇ", "PAZAR", "TALEP", "TABAK", "SEFER", "DAİRE", "KÖMÜR", "ÇÜNKÜ", "HALKA", "MÜZİK", "NİSAN", "BUGÜN", "HÜKÜM", "TARAK", "BEYAZ", "SAĞIR", "ŞUBAT", "TEMİZ", "KAPAK", "YASAK", "KADER", "ISLAK", "GEREK", "KAZAN", "ELMAS", "HAYAT", "SONRA", "ÖZGÜR", "SOĞAN", "YAZAR", "ANLAM", "KURAL", "BÖLÜM", "YAŞAM", "HAKLI", "BİLİM", "BIÇAK", "SAHİL", "AKŞAM", "FİYAT", "KOYUN", "PİLAV", "TİLKİ", "TEPSİ", "LİDER", "TÜRKÜ", "UYGAR", "TATİL", "YÜZÜK", "NAZİK", "PARÇA", "VERGİ", "KILIÇ", "NÖBET", "SALON", "ROBOT", "ÇÜRÜK", "EYLEM", "ÇIKIŞ", "BÜYÜK", "ZİRVE", "SEKİZ", "MASKE", "MAKUL", "HENÜZ", "CANLI"];
+const $=id=>document.getElementById(id),al=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let L=al('salon_dil',(navigator.language||'tr').startsWith('tr')?'tr':'en');
+const TX={tr:{bas:'Günün Kelimesi',kisa:'5 harf yaz',kaz:['Dâhice!','Muhteşem!','Harika!','Çok iyi!','Güzel!','Son anda!'],kayb:'Kelime: ',ist:'İstatistik',oyn:'Oynanan',kazY:'Kazanma %',seri:'Seri',en:'En uzun',dag:'Deneme dağılımı',paylas:'Sonucu kopyala',kopya:'Panoya kopyalandı',kapat:'Kapat',sonraki:'Sonraki kelimeye',nasil:'Nasıl oynanır',gir:'GİR',sil:'SİL'},
+ en:{bas:'Word of the Day',kisa:'Type 5 letters',kaz:['Genius!','Magnificent!','Great!','Very good!','Nice!','Phew!'],kayb:'The word: ',ist:'Statistics',oyn:'Played',kazY:'Win %',seri:'Streak',en:'Best',dag:'Guess distribution',paylas:'Copy result',kopya:'Copied',kapat:'Close',sonraki:'Next word in',nasil:'How to play',gir:'ENTER',sil:'DEL'}};
+const t=k=>TX[L][k];
+const B=new Date(2026,0,1);const gunNo=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.round((d-B)/86400000)};
+const no=gunNo(),CVP=CEVAP[((no%CEVAP.length)+CEVAP.length)%CEVAP.length];
+const KLV=['ERTYUIOPĞÜ','ASDFGHJKLŞİ','<ZCVBNMÖÇ>'];
+let D=(()=>{try{const x=JSON.parse(al('kelime_gun','null'));if(x&&x.no===no)return x}catch(e){}return {no,tahmin:[],bitti:false,kaz:false}})();
+let yazilan='';
+const up=s=>s.toLocaleUpperCase('tr');
+function renkler(g){const r=Array(5).fill('y'),kal={};for(let i=0;i<5;i++){if(g[i]===CVP[i])r[i]='d';else kal[CVP[i]]=(kal[CVP[i]]||0)+1}
+  for(let i=0;i<5;i++){if(r[i]==='d')continue;if(kal[g[i]]){r[i]='v';kal[g[i]]--}}return r}
+function kaydet(){yaz('kelime_gun',JSON.stringify(D))}
+function ciz(anim){const ic=$('ic');let h='';for(let s=0;s<6;s++){h+='<div class="sat" data-s="'+s+'">';const g=D.tahmin[s];const rr=g?renkler(g):null;
+  for(let i=0;i<5;i++){const ch=g?g[i]:(s===D.tahmin.length?(yazilan[i]||''):'');let c='h';if(g)c+=' '+rr[i]+(anim===s?' cevir':'');else if(ch)c+=' dolu';h+='<div class="'+c+'"'+(anim===s?' style="animation-delay:'+(i*.18)+'s"':'')+'>'+ch+'</div>'}h+='</div>'}ic.innerHTML=h;
+  if(anim!=null){ic.querySelectorAll('[data-s="'+anim+'"] .h').forEach((e,i)=>{const cl=[...e.classList].find(x=>'dvy'.includes(x)&&x.length===1);e.classList.remove('d','v','y');e.style.background='var(--hc)';e.style.color='var(--ink)';e.style.borderColor='var(--mut)';setTimeout(()=>{e.classList.add(cl);e.style.background='';e.style.color='';e.style.borderColor=''},i*180+250)})}
+  klavye()}
+function klavye(){const dur={};const oncelik={d:3,v:2,y:1};D.tahmin.forEach(g=>{const r=renkler(g);for(let i=0;i<5;i++){const c=g[i];if(!dur[c]||oncelik[r[i]]>oncelik[dur[c]])dur[c]=r[i]}});
+  $('klavye').innerHTML=KLV.map(sat=>'<div class="ks">'+[...sat].map(c=>c==='<'?'<button class="t gen" data-t="sil">⌫</button>':c==='>'?'<button class="t gen" data-t="gir">'+t('gir')+'</button>':'<button class="t '+(dur[c]||'')+'" data-t="'+c+'">'+c+'</button>').join('')+'</div>').join('')}
+let tz=null;function tost(m,ms){$('tost').textContent=m;$('tost').classList.add('ac');clearTimeout(tz);tz=setTimeout(()=>$('tost').classList.remove('ac'),ms||1400)}
+function tus(k){if(D.bitti)return;if(k==='sil'){yazilan=yazilan.slice(0,-1);ciz();return}
+  if(k==='gir'){if(yazilan.length<5){salla();tost(t('kisa'));return}gonder();return}
+  if(yazilan.length<5){yazilan+=k;try{Ses.cal('harf')}catch(e){}ciz()}}
+function salla(){const r=$('ic').querySelector('[data-s="'+D.tahmin.length+'"]');if(r){r.classList.remove('salla');void r.offsetWidth;r.classList.add('salla')}try{Ses.cal('hata')}catch(e){}}
+function gonder(){const g=yazilan;D.tahmin.push(g);yazilan='';const s=D.tahmin.length-1;if(D.tahmin.length===1){const n=seriIsle('kelime');if(n)setTimeout(()=>tost(seriMsj(n)),2200)}
+  if(g===CVP){D.bitti=true;D.kaz=true}else if(D.tahmin.length>=6){D.bitti=true}kaydet();ciz(s);try{Ses.cal('tik')}catch(e){}
+  setTimeout(()=>{if(D.kaz){const r=$('ic').querySelectorAll('[data-s="'+s+'"] .h');r.forEach((e,i)=>setTimeout(()=>e.classList.add('zipla'),i*90));tost(t('kaz')[s],1800);try{Ses.cal('kelime')}catch(e){}istYaz(true,s+1);setTimeout(istGoster,2000)}
+    else if(D.bitti){tost(t('kayb')+CVP,2600);istYaz(false);setTimeout(istGoster,2600)}},5*180+500)}
+function istYaz(kaz,n){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0],son:-1}}catch(e){return {oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0],son:-1}}})();
+  if(s.son===no)return;s.oyn++;if(kaz){s.kaz++;s.seri=s.son===no-1?s.seri+1:1;s.en=Math.max(s.en,s.seri);s.dag[n-1]++;const a=15+(6-n)*5;paraEkle(a);setTimeout(()=>tost('+'+a+' 🪙'),2400)}else s.seri=0;s.son=no;yaz('kelime_ist',JSON.stringify(s))}
+function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v))}catch(e){}}
+function seriIsle(k){try{const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),g=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));const s=JSON.parse(localStorage.getItem('seri_'+k)||'{}');if(s.son===g)return 0;s.gun=s.son===dun?(s.gun||0)+1:1;s.son=g;s.en=Math.max(s.en||0,s.gun);s.top=(s.top||0)+1;localStorage.setItem('seri_'+k,JSON.stringify(s));return s.gun}catch(e){return 0}}
+const seriMsj=n=>n>1?'🔥 '+n+(L==='en'?'-day streak!':' günlük seri!'):(L==='en'?'🔥 Streak started!':'🔥 Seri başladı!');
+function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
+function kalanSure(){const d=new Date(),y=new Date(d);y.setHours(24,0,0,0);const s=Math.floor((y-d)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+let sz=null;
+function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null'))}catch(e){return null}})()||{oyn:0,kaz:0,seri:0,en:0,dag:[0,0,0,0,0,0]};const mx=Math.max(1,...s.dag);
+  perde('<h2>'+t('ist')+'</h2><div class="ist"><div><b>'+s.oyn+'</b>'+t('oyn')+'</div><div><b>'+(s.oyn?Math.round(s.kaz/s.oyn*100):0)+'</b>'+t('kazY')+'</div><div><b>'+s.seri+'</b>'+t('seri')+'</div><div><b>'+s.en+'</b>'+t('en')+'</div></div><p style="font-weight:700;color:var(--ink);text-align:left;margin-bottom:6px">'+t('dag')+'</p><div class="dag">'+s.dag.map((v,i)=>'<div>'+(i+1)+'<i class="'+(D.kaz&&D.tahmin.length===i+1?'on':'')+'" style="width:'+Math.max(8,v/mx*100)+'%">'+v+'</i></div>').join('')+'</div>'+
+   (D.bitti?'<p>'+t('sonraki')+'</p><div class="sayac" id="sayac">'+kalanSure()+'</div><button class="ana" id="paylas">'+t('paylas')+'</button>':'')+'<button class="ikinci" data-kapat>'+t('kapat')+'</button>');
+  clearInterval(sz);sz=setInterval(()=>{const e=$('sayac');if(e)e.textContent=kalanSure();else clearInterval(sz)},1000);
+  const p=$('paylas');if(p)p.onclick=()=>{const em={d:'🟩',v:'🟨',y:'⬜'};const txt=t('bas')+' #'+(no+1)+' '+(D.kaz?D.tahmin.length:'X')+'/6\n'+D.tahmin.map(g=>renkler(g).map(x=>em[x]).join('')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>tost(t('kopya')))}catch(e){}}}
+function nasil(){const ornek=(w,i,c)=>'<div class="ornek">'+[...w].map((ch,j)=>'<div class="h'+(j===i?' '+c:'')+'">'+ch+'</div>').join('')+'</div>';
+  perde('<h2>'+t('nasil')+'</h2><p style="text-align:left">'+(L==='tr'?'Günün 5 harfli kelimesini 6 denemede bul. Her denemeden sonra harflerin rengi değişir:':'Guess the 5-letter Turkish word in 6 tries. After each guess the tiles change colour:')+'</p>'+ornek('KİTAP',0,'d')+'<p style="font-size:14px">'+(L==='tr'?'<b>K</b> kelimede var ve doğru yerde.':'<b>K</b> is in the word and in the right spot.')+'</p>'+ornek('BAHÇE',2,'v')+'<p style="font-size:14px">'+(L==='tr'?'<b>H</b> kelimede var ama başka yerde.':'<b>H</b> is in the word but elsewhere.')+'</p>'+ornek('SOKAK',3,'y')+'<p style="font-size:14px">'+(L==='tr'?'<b>A</b> kelimede yok. Aynı harf iki kez geçebilir; renkler harf sayısına göre verilir.':'<b>A</b> is not in the word. Letters can repeat; colours follow the letter count.')+'</p><p style="font-size:13px">'+(L==='tr'?'I ile İ farklı harflerdir. Her gün yeni kelime gelir, herkes aynı kelimeyi çözer.':'I and İ are different letters. A new word every day; everyone gets the same word.')+'</p><button class="ana" data-kapat>OK</button>')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tus(b.dataset.t);return}if(e.target.closest('[data-kapat]')||e.target===$('perde')){$('perde').classList.remove('ac')}});
+addEventListener('keydown',e=>{if(e.key==='Enter')tus('gir');else if(e.key==='Backspace')tus('sil');else if(e.key.length===1){const c=e.key==='i'?'İ':e.key==='ı'?'I':up(e.key);if(/[A-ZÇĞİÖŞÜ]/.test(c)&&c.length===1)tus(c)}});
+$('istB').onclick=istGoster;$('nasil').onclick=nasil;$('tBas').textContent=t('bas');document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇');
+ciz();if(!al('kelime_ist',''))setTimeout(nasil,400);else if(D.bitti)setTimeout(istGoster,500);
+window.__kelime=()=>({CVP,D});
+}
+</script>
+<script>window.Ebeveyn&&Ebeveyn.koru('kelime')</script>
+</body>
+</html>
