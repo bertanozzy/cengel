@@ -237,7 +237,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde" role="dialog" aria-modal="true"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ses.js"></script><script src="../ebeveyn.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script>
+<script src="../ses.js"></script><script src="../ebeveyn.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script><script src="../yakin.js"></script>
 <script>
 {
 const IK={
@@ -1857,6 +1857,7 @@ function siraDegis(gizle){/* aynı telefonda iki kişi: bakış açısını değ
   if(!O.ben1)O.ben1=O.ben;const b=O.ben;O.ben=O.oyuncu===1?O.ben2:O.ben1;O.oyuncu=O.oyuncu===1?2:1;p2Kar();secT=null;secH=null;rafAyikla();kaydet();cizIzg();ilerle(-1);ciz();
   if(gizle){perde('<div class="kazan">'+KAR[O.ben].svg+'</div><h2 style="text-align:center">Sıra '+esc(O.adlar[O.oyuncu])+'\'de</h2><p style="text-align:center">Telefonu '+esc(O.adlar[O.oyuncu])+'\'e ver. Harfler sadece hazır olunca görünür.</p><button class="git" data-kapat>Hazırım</button>');$('perde').style.background='linear-gradient(160deg,#1d2433,#2346c9)';try{Ses.cal('tik')}catch(_){}}}
 function sonraki(){rafDoldur(false);secT=null;kaydet();
+  if(O.yk){O.sira='r';kaydet();ciz();ykGonder();return}
   if(O.rakip==='iki'){siraDegis(true);return}
   if(RAKIP[O.rakip]){O.sira='r';kaydet();ciz();setTimeout(rakip,900)}else ciz()}
 function rakip(){
@@ -1876,12 +1877,12 @@ function rakip(){
 }
 function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v));return v}catch(e){return 0}}
 function bittiMi(){if(O.G.some(x=>x&&x.t==='h'&&!x.f))return false;
-  if(O.rakip==='iki'&&O.oyuncu===2){const r=O.raf;O.raf=O.raf2;O.raf2=r;const p=O.pS;O.pS=O.pR;O.pR=p;O.G.forEach(x=>{if(x&&x.f)x.f=x.f==='s'?'r':'s'});O.ben=O.ben1||O.ben;O.oyuncu=1;p2Kar()}
-  O.bitti=true;kaydet();ciz();const rk=RAKIP[O.rakip];
+  if(O.rakip==='iki'&&O.oyuncu===2&&!O.yk){const r=O.raf;O.raf=O.raf2;O.raf2=r;const p=O.pS;O.pS=O.pR;O.pR=p;O.G.forEach(x=>{if(x&&x.f)x.f=x.f==='s'?'r':'s'});O.ben=O.ben1||O.ben;O.oyuncu=1;p2Kar()}
+  O.bitti=true;kaydet();ciz();if(O.yk&&YK&&!YK.aliyor)ykGonder();const rk=RAKIP[O.rakip];
   const sure=Math.round((Date.now()-O.bas)/1000);
   let bas,kim;
   if(!rk){bas='Bulmaca bitti!';kim=O.ben}
-  else if(O.rakip==='iki'&&O.pS!==O.pR){const k1=O.pS>O.pR;bas=esc(O.adlar[k1?1:2])+' kazandı!';kim=k1?O.ben:O.ben2}else if(O.pS>O.pR){bas='Kazandın!';kim=O.ben}else if(O.pS<O.pR){bas=KAR[rk.k].ad+' kazandı';kim=rk.k}else{bas='Berabere';kim=O.ben}
+  else if(O.rakip==='iki'&&O.pS!==O.pR){const k1=O.pS>O.pR,ben=O.oyuncu||1;bas=esc(O.adlar[k1?ben:3-ben])+' kazandı!';kim=k1?O.ben:(ben===1?O.ben2:(O.ben1||O.ben))}else if(O.pS>O.pR){bas='Kazandın!';kim=O.ben}else if(O.pS<O.pR){bas=KAR[rk.k].ad+' kazandı';kim=rk.k}else{bas='Berabere';kim=O.ben}
   if(kim===O.ben)setTimeout(()=>{konfeti(innerWidth*.3,innerHeight*.35,90);konfeti(innerWidth*.7,innerHeight*.35,90)},300);
   const pk=(kim===O.ben&&rk?30:10)+Math.min(20,Math.floor(O.pS/5));paraEkle(pk);
   setTimeout(()=>perde('<div class="kazan">'+KAR[kim].svg+'</div><h2 style="text-align:center">'+bas+'</h2><p style="text-align:center">Sen '+O.pS+(rk?' · '+KAR[rk.k].ad+' '+O.pR:'')+' · '+Math.floor(sure/60)+' dk '+(sure%60)+' sn</p><p style="text-align:center;font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+pk+' 🪙</p><button class="git" data-yeni>Yeni oyun</button>'),900);return true}
@@ -1958,7 +1959,46 @@ function ayarHtml(){
   const iki='<div id="ikiAlan" style="display:'+(AY.rakip==='iki'?'block':'none')+'"><h3>İkinci oyuncu</h3><input id="ad2" maxlength="14" value="'+esc(AY.ad2||'')+'" placeholder="Adı (ör. Ceren)" style="width:100%;height:44px;border-radius:12px;border:2px solid var(--kenar,#ddd);padding:0 12px;font:600 16px Rubik,sans-serif;background:transparent;color:inherit"><div class="sec4" style="margin-top:8px">'+['pamuk','lokum','bilge','dede'].map(k=>'<button data-ben2="'+k+'" class="'+((AY.ben2||'pamuk')===k?'on':'')+'">'+KAR[k].svg+KAR[k].ad+'</button>').join('')+'</div></div>';
   return '<h2>Yeni oyun</h2><h3>Rakibin</h3>'+rk+iki+'<h3>Senin karakterin</h3>'+bn+
   '<h3>Izgara</h3><div class="sec2"><button data-boy="n" class="'+(AY.boy==='n'?'on':'')+'">Normal 7×8</button><button data-boy="b" class="'+(AY.boy==='b'?'on':'')+'">Büyük 8×9</button></div>'+
-  '<button class="git" data-yeni>Başlat</button>'}
+  '<button class="git" data-yeni>Başlat</button>'+(window.Yakin?'<button class="git" data-yk="menu" style="background:#14917f">📶 Yakındaki arkadaşla · internetsiz</button>':'')}
+/* ---------- Yakındaki arkadaşla (internetsiz): iki telefon, her biri kendi rafını görür ---------- */
+let YK=null;window.__cd=k=>eval(k);
+function ykBen(){return {ad:ad1().slice(0,14),svg:(KAR[AY.ben]||KAR.tarcin).svg}}
+function karsiBakis(o){const x=JSON.parse(JSON.stringify(o));const r=x.raf;x.raf=x.raf2;x.raf2=r;const p=x.pS;x.pS=x.pR;x.pR=p;
+  x.G.forEach(c=>{if(c&&c.f)c.f=c.f==='s'?'r':'s'});x.oyuncu=x.oyuncu===1?2:1;x.ben=x.oyuncu===1?x.ben1:x.ben2;x.sira=x.sira==='s'?'r':'s';x.bek={};return x}
+function ykGonder(){if(!YK||!O||!O.yk)return;try{Yakin.gonder(YK.karsi?YK.karsi.id:null,{t:'O',o:karsiBakis(O)})}catch(e){}}
+function ykMenu(){if(window.Ebeveyn&&Ebeveyn.yakin&&!Ebeveyn.yakin()){tost('Yakındakilerle oyun ebeveynin tarafından kapalı');return}
+  perde('<h2>📶 Yakındaki arkadaşla</h2><p>İnternet gerekmez. İki telefon birbirini Bluetooth / Wi-Fi ile bulur, herkes kendi harflerini kendi telefonunda görür.'+(Yakin.tur==='test'?'<br><small style="color:#8a909a">Tarayıcıda deneme modu: aynı cihazdaki iki sekme.</small>':'')+'</p><button class="git" data-yk="ac">🪑 Masa aç</button><button class="git" data-yk="ara" style="background:var(--bg);color:var(--ink)">🔎 Masaya katıl</button>')}
+function ykLobi(){const k=YK.karsi;perde('<h2>🪑 Masan açık</h2><p>'+(k&&YK.mrb?'<b>'+esc(YK.mrb.ad)+'</b> masaya oturdu. Hazırsanız başlayın.':'Arkadaşın kendi telefonunda Çengel › Yeni oyun › <b>Yakındaki arkadaşla › Masaya katıl</b> desin.')+'</p>'+(k&&YK.mrb?'<button class="git" data-yk="basla">▶ Başlat</button>':'<p style="text-align:center;font-size:28px;margin:6px 0">⏳</p>')+'<button class="git" data-yk="kapat" style="background:var(--bg);color:var(--ink)">Masayı kapat</button>')}
+function ykAc(){YK={rol:'host',karsi:null,mrb:null};
+  Yakin.masaAc('cengel',ykBen(),{katildi:p=>{YK.karsi=p;ykLobi()},ayrildi:p=>ykKoptu(),mesaj:(p,v)=>ykGeldi(v)},1);ykLobi()}
+function ykAra(){YK={rol:'ara'};perde('<h2>🔎 Masaya katıl</h2><div id="ykL"><p>Yakındaki masalar aranıyor…</p></div><button class="git" data-yk="kapat" style="background:var(--bg);color:var(--ink)">Vazgeç</button>');
+  Yakin.ara('cengel',l=>{const e=$('ykL');if(!e)return;e.innerHTML=l.length?l.map(m=>'<button class="git" data-ykm="'+esc(m.masa)+'" style="background:#14917f">🪑 '+esc(m.ad)+'</button>').join(''):'<p>Henüz masa yok. Arkadaşın “Masa aç” desin.</p>'})}
+function ykKatil(masa){YK={rol:'misafir',karsi:null};perde('<h2>🪑 Bağlanıyor…</h2><p>Masa sahibi oyunu başlatınca harflerin burada görünecek.</p><button class="git" data-yk="kapat" style="background:var(--bg);color:var(--ink)">Vazgeç</button>');
+  Yakin.katil(masa,ykBen(),{kabul:()=>{Yakin.gonder(null,{t:'mrb',ad:ad1().slice(0,14),ben:AY.ben})},mesaj:v=>ykGeldi(v),koptu:n=>ykKoptu(n)})}
+function ykBasla(){if(!YK||!YK.mrb)return;$('perde').classList.remove('ac');
+  const b=BOY[AY.boy]||BOY.n,p=uret(b.R,b.C);
+  O={surum:4,R:b.R,C:b.C,G:p.G,W:p.W,pS:0,pR:0,sira:'s',hak:3,raf:Array(RAF).fill(null),bek:{},rakip:'iki',ben:AY.ben,bitti:false,bas:Date.now()};
+  rafDoldur(true);const r1=O.raf;O.raf=Array(RAF).fill(null);rafDoldur(true);O.raf2=O.raf;O.raf=r1;
+  O.oyuncu=1;O.adlar=[null,ad1().slice(0,14),YK.mrb.ad];O.ben1=AY.ben;O.ben2=YK.mrb.ben||'pamuk';O.yk=true;p2Kar();
+  secT=null;secH=null;ilerle(-1);kaydet();cizIzg();ciz();ykGonder();tost('Oyun başladı · ilk sıra sende')}
+function ykGeldi(v){if(!YK||!v)return;
+  if(v.t==='mrb'&&YK.rol==='host'){YK.mrb={ad:String(v.ad||'Arkadaş').slice(0,14),ben:KAR[v.ben]?v.ben:'pamuk'};ykLobi();try{Ses.cal('tik')}catch(_){}return}
+  if(v.t==='O'&&v.o&&v.o.G){const ilk=!O||!O.yk;O=v.o;O.yk=true;O.bek={};if(!KAR[O.ben])O.ben='tarcin';p2Kar();secT=null;secH=null;
+    if(ilk)$('perde').classList.remove('ac');
+    try{rafAyikla()}catch(_){}kaydet();cizIzg();ilerle(-1);ciz();
+    if(O.bitti){O.bitti=false;YK.aliyor=true;bittiMi();YK.aliyor=false;return}
+    if(O.sira==='s'){tost(ilk?'Oyun başladı':'Sıra sende');try{Ses.cal('tik')}catch(_){}}else if(ilk)tost('Oyun başladı · ilk sıra '+O.adlar[O.oyuncu===1?2:1]+'\'de')}}
+function ykKoptu(n){const vardi=O&&O.yk;try{Yakin.kapat()}catch(_){}YK=null;
+  if(vardi){O.yk=false;O.sira='s';kaydet();ciz();perde('<h2>Bağlantı koptu</h2><p>Oyuna bu telefonda “İki kişi · aynı telefonda” olarak devam edebilirsin.</p><button class="git" data-kapat>Tamam</button>')}
+  else perde('<h2>'+(n==='dolu'?'Masa dolu':'Masa kapandı')+'</h2><button class="git" data-kapat>Tamam</button>')}
+$('perde').addEventListener('click',e=>{
+  const m=e.target.closest('[data-ykm]');if(m){e.stopImmediatePropagation();ykKatil(m.dataset.ykm);return}
+  const y=e.target.closest('[data-yk]');if(y){e.stopImmediatePropagation();const a=y.dataset.yk;
+    if(a==='menu')ykMenu();else if(a==='ac')ykAc();else if(a==='ara')ykAra();else if(a==='basla')ykBasla();
+    else if(a==='kapat'){const vardi=O&&O.yk;try{Yakin.kapat()}catch(_){}YK=null;if(vardi){O.yk=false;O.sira='s';kaydet();ciz()}$('perde').classList.remove('ac')}return}
+  if(e.target.closest('[data-yeni]')&&O&&O.yk&&YK){e.stopImmediatePropagation();
+    if(YK.rol==='host'){ykBasla()}else{$('perde').classList.remove('ac');tost('Yeni oyunu masa sahibi başlatır')}}
+},true);
 $('ayar').onclick=()=>perde(ayarHtml());
 $('bastan').onclick=()=>perde('<h2>Baştan başlayalım mı?</h2><p>Bu bulmaca bırakılır, yenisi gelir.</p><button class="git" data-yeni>Evet, yeni bulmaca</button><button class="git" data-kapat style="background:var(--bg);color:var(--ink)">Vazgeç</button>');
 $('yardim').onclick=()=>perde('<h2>Nasıl oynanır</h2><ul><li>Tanım karesindeki ok kelimenin yönünü gösterir. Resimli tanımlar resmin adıdır.</li><li>Taşı parmağınla sürükleyip kareye bırak. Bir karede taşı tekrar sürükleyip yerini değiştirebilir, dokunup rafa geri alabilirsin.</li><li>Hazır olunca <b>Onayla</b>. Doğru harfler +1 puan; bir kelimeyi tamamlarsan kelime uzunluğu kadar bonus. Yanlış harfler −1 puan alır ve rafına geri döner.</li><li>Onayladıktan sonra sıra rakibe geçer. Pas ve Değiştir de sıranı harcar.</li><li>Kelime düğmesi bir kelimeyi puansız açar (3 hak).</li></ul><button class="git" data-kapat>Tamam</button>');
@@ -1970,7 +2010,7 @@ $('perde').addEventListener('click',e=>{
   if(e.target.id==='perde'||e.target.closest('[data-kapat]'))$('perde').classList.remove('ac')});
 
 let k=null;try{k=JSON.parse(localStorage.getItem('cd2')||'null')}catch(e){}
-if(k&&k.G&&k.W&&k.R&&k.surum===4){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';try{rafAyikla();kaydet()}catch(_){}ilerle(-1);cizIzg();ciz()}else yeniOyun();
+if(k&&k.G&&k.W&&k.R&&k.surum===4){O=k;O.bek=O.bek||{};if(O.raf.length>RAF){for(const ix in O.bek)if(O.bek[ix].i>=RAF){O.raf[O.bek[ix].i]=O.bek[ix].h;delete O.bek[ix]}O.raf=O.raf.slice(0,RAF)}if(O.sira==='r')O.sira='s';if(O.yk){O.yk=false;setTimeout(()=>tost('Yakın bağlantı kapandı · oyun bu telefonda devam ediyor'),800)}try{rafAyikla();kaydet()}catch(_){}ilerle(-1);cizIzg();ciz()}else yeniOyun();
 let cerceve=false;try{cerceve=window.top!==window.self}catch(e){cerceve=true}
 const vh=()=>{const v=window.visualViewport?Math.min(innerHeight,visualViewport.height):innerHeight;document.documentElement.style.setProperty('--vh',(v-(cerceve?84:0))+'px');window.scrollTo(0,0)};if(window.visualViewport)visualViewport.addEventListener('resize',()=>vh());vh();addEventListener('resize',vh);addEventListener('orientationchange',()=>setTimeout(vh,300));
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
