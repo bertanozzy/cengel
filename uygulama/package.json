@@ -1,0 +1,17 @@
+{
+  "name": "poti-salon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pöti Salon iOS uygulaması (Capacitor). Web oyunları www/ klasöründen yüklenir.",
+  "scripts": {
+    "hazirla": "node hazirla.js",
+    "ios": "npm run hazirla && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/ios": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0"
+  }
+}
