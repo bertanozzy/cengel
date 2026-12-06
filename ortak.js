@@ -94,11 +94,24 @@ function altinEkle(n){const v=Math.max(0,altin()+n);yaz('salon_altin',String(v))
 function ipucu(){return +al('salon_ipucu','3')}
 function ipucuEkle(n){const v=Math.max(0,Math.min(9,ipucu()+n));yaz('salon_ipucu',String(v));return v}
 function gunluk(){const b=new Date().toDateString();if(al('salon_gun','')!==b){yaz('salon_gun',b);ipucuEkle(1);altinEkle(10);return true}return false}
-function bakim(){const s=J('salon_bakim',{tok:80,tem:80,mut:80,t:Date.now()});const sa=(Date.now()-s.t)/3600000;
-  if(s.kilo==null)s.kilo=50;const ac=Math.max(0,Math.min(sa,(s.tok-15)/(100/24)<0?sa:sa-(s.tok-15)/(100/24)));s.kilo=Math.max(10,s.kilo-ac*1.5);s.tok=Math.max(0,s.tok-sa*100/24);s.tem=Math.max(0,s.tem-sa*100/36);s.mut=Math.max(0,s.mut-sa*100/16);s.t=Date.now();JY('salon_bakim',s);return s}
+function bakimHesap(s){s=Object.assign({tok:80,tem:80,mut:80,t:Date.now()},s||{});const sa=(Date.now()-s.t)/3600000;
+  if(s.kilo==null)s.kilo=50;const ac=Math.max(0,Math.min(sa,(s.tok-15)/(100/24)<0?sa:sa-(s.tok-15)/(100/24)));s.kilo=Math.max(10,s.kilo-ac*1.5);s.tok=Math.max(0,s.tok-sa*100/24);s.tem=Math.max(0,s.tem-sa*100/36);s.mut=Math.max(0,s.mut-sa*100/16);s.t=Date.now();return s}
+function bakim(){const s=bakimHesap(J('salon_bakim',null));JY('salon_bakim',s);return s}
 function bakimEkle(k,n){const s=bakim();if(k==='tok'&&n>0&&s.tok>=75)s.kilo=Math.min(100,(s.kilo==null?50:s.kilo)+6);if(k==='mut'&&n>=12)s.kilo=Math.max(10,(s.kilo==null?50:s.kilo)-1);s[k]=Math.max(0,Math.min(100,s[k]+n));JY('salon_bakim',s);return s}
 function oyunBitti(kazanc,mutluluk){altinEkle(kazanc||0);bakimEkle('mut',mutluluk==null?8:mutluluk)}
 function ad(){return al('salon_ad','')}
 
-window.Ortak={DESEN,BURUN,RENK,RENK_AD,GOZ,HAYVAN,ESYA,SLOTLAR,bas,evcil,avatar,durum,durumYaz,altin,altinEkle,ipucu,ipucuEkle,gunluk,bakim,bakimEkle,oyunBitti,ad,al,yaz,J,JY};
+
+/* ---- birden çok hayvan ---- */
+function hListe(){let l=J('salon_hayvanlar',null);if(!Array.isArray(l)||!l.length){l=[{id:'h'+Date.now().toString(36)}];JY('salon_hayvanlar',l);yaz('salon_aktif',l[0].id)}return l}
+function aktifId(){const l=hListe(),a=al('salon_aktif','');return l.some(x=>x.id===a)?a:l[0].id}
+function anlik(){return {id:aktifId(),d:durum(),ad:al('salon_evcil',''),b:bakim()}}
+function hayvanlar(){const a=aktifId();return hListe().map(x=>x.id===a?Object.assign(anlik(),{aktif:true}):{id:x.id,d:x.d||{hayvan:'kedi'},ad:x.ad||'',b:bakimHesap(x.b)})}
+function kaydetAnlik(){const a=anlik(),l=hListe().map(x=>x.id===a.id?{id:a.id,d:a.d,ad:a.ad,b:a.b}:x);JY('salon_hayvanlar',l);return l}
+function hayvanSec(id){const l=kaydetAnlik(),t=l.find(x=>x.id===id);if(!t||id===aktifId())return;const sahip=(durum().sahip||[]);const d=Object.assign({},t.d||{hayvan:'kedi'});d.sahip=sahip;durumYaz(d);yaz('salon_evcil',t.ad||'');JY('salon_bakim',bakimHesap(t.b));yaz('salon_aktif',id)}
+function hayvanEkle(d,ad){const l=kaydetAnlik();const id='h'+Date.now().toString(36);l.push({id,d:Object.assign({},d,{tak:{}}),ad:ad||'',b:{tok:80,tem:80,mut:80,t:Date.now(),kilo:50}});JY('salon_hayvanlar',l.slice(0,6));hayvanSec(id);return id}
+function hayvanSil(id){if(id===aktifId())return false;const l=hListe().filter(x=>x.id!==id);JY('salon_hayvanlar',l);return true}
+function hayvanBakimEkle(id,k,n){if(id===aktifId())return bakimEkle(k,n);const l=hListe(),x=l.find(y=>y.id===id);if(!x)return;const s=bakimHesap(x.b);if(k==='tok'&&n>0&&s.tok>=75)s.kilo=Math.min(100,(s.kilo==null?50:s.kilo)+6);if(k==='mut'&&n>=12)s.kilo=Math.max(10,(s.kilo==null?50:s.kilo)-1);s[k]=Math.max(0,Math.min(100,s[k]+n));x.b=s;JY('salon_hayvanlar',l);return s}
+
+window.Ortak={DESEN,BURUN,RENK,RENK_AD,GOZ,HAYVAN,ESYA,SLOTLAR,bas,evcil,avatar,durum,durumYaz,altin,altinEkle,ipucu,ipucuEkle,gunluk,bakim,bakimEkle,bakimHesap,hayvanlar,aktifId,hayvanSec,hayvanEkle,hayvanSil,hayvanBakimEkle,oyunBitti,ad,al,yaz,J,JY};
 })();
