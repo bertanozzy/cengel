@@ -166,7 +166,7 @@ body.elle #at,body.elle #bitir{display:none}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ses.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script><script src="../kedi.js"></script><script src="../yakin.js"></script>
+<script src="../ses.js"></script><script src="../ebeveyn.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script><script src="../kedi.js"></script><script src="../yakin.js"></script>
 <script>
 {
 const KAR={
@@ -447,7 +447,7 @@ const ykBen=()=>({ad:al('salon_ad','')||t('sen'),svg:(()=>{try{return window.Ort
 const TXY={tr:{yk:'Yakındakilerle oyna',ac:'Masa aç',kat:'Masaya katıl',bek:'Arkadaşların “Masaya katıl” desin. Boş koltuklara bot oturur.',bas:'Oyunu başlat',ara:'Yakındaki masalar aranıyor…',yok:'Henüz masa yok. Arkadaşın “Masa aç” desin; aynı Wi-Fi’da ya da yakınında olun.',otur:'Masaya oturdun. Ev sahibi başlatınca oyun açılır.',kapandi:'Masa kapandı',dolu:'Masa dolu',cik:'Masadan kalk',kisi:' kişi',test:'Test modu: aynı tarayıcıda iki sekme aç.'},
  en:{yk:'Play with people nearby',ac:'Host a table',kat:'Join a table',bek:'Your friends should tap “Join a table”. Bots fill empty seats.',bas:'Start the game',ara:'Looking for tables nearby…',yok:'No tables yet. Ask your friend to host; stay close or on the same Wi-Fi.',otur:'You are seated. The game starts when the host begins.',kapandi:'Table closed',dolu:'Table is full',cik:'Leave table',kisi:' players',test:'Test mode: open two tabs in this browser.'}};
 const ty=k=>TXY[L][k];
-function ykMenu(){perde('<h2>📶 '+ty('yk')+'</h2><p style="font-size:14px">'+(L==='tr'?'İnternet gerekmez. Telefonlar birbirini Bluetooth/Wi-Fi ile bulur.':'No internet needed. Phones find each other over Bluetooth/Wi-Fi.')+(Yakin.tur==='test'?'<br><small style="color:#8a909a">'+ty('test')+'</small>':'')+'</p><div class="mn"><button data-yk="ac">🪑 '+ty('ac')+'</button><button data-yk="kat">🔎 '+ty('kat')+'</button></div>')}
+function ykMenu(){if(window.Ebeveyn&&!Ebeveyn.yakin()){tost(L==='tr'?'Yakındakilerle oyun ebeveynin tarafından kapalı':'Nearby play is turned off by a parent');return}perde('<h2>📶 '+ty('yk')+'</h2><p style="font-size:14px">'+(L==='tr'?'İnternet gerekmez. Telefonlar birbirini Bluetooth/Wi-Fi ile bulur.':'No internet needed. Phones find each other over Bluetooth/Wi-Fi.')+(Yakin.tur==='test'?'<br><small style="color:#8a909a">'+ty('test')+'</small>':'')+'</p><div class="mn"><button data-yk="ac">🪑 '+ty('ac')+'</button><button data-yk="kat">🔎 '+ty('kat')+'</button></div>')}
 function ykLobiCiz(){const u=YK.lobi;perde('<h2>🪑 '+ty('ac')+'</h2><p style="font-size:14px">'+ty('bek')+'</p><div class="mn">'+['<div style="display:flex;align-items:center;gap:10px;font-weight:700"><span style="width:34px;height:34px;display:inline-block">'+ykBen().svg+'</span>'+esc(ykBen().ad)+' ⭐</div>'].concat(u.map(p=>'<div style="display:flex;align-items:center;gap:10px;font-weight:700"><span style="width:34px;height:34px;display:inline-block">'+(p.svg||'')+'</span>'+esc(p.ad)+'</div>')).join('')+'</div><div class="mn" style="margin-top:12px"><button data-yk="basla" style="background:#14917f!important;color:#fff!important;justify-content:center">▶ '+ty('bas')+' ('+(u.length+1)+'/4)</button><button data-yk="kapat" class="kir" style="justify-content:center">'+ty('cik')+'</button></div>')}
 function ykAc(){YK={rol:'lobi-host',lobi:[]};
   Yakin.masaAc('okey',ykBen(),{katildi:p=>{if(YK.rol==='lobi-host'){YK.lobi.push(p);ykLobiCiz()}},
@@ -500,5 +500,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mn],[data-
 if(!localStorage.getItem('okey_mod'))setTimeout(()=>modSor(true),400);
 }
 </script>
-</body>
+<script>window.Ebeveyn&&Ebeveyn.koru('okey')</script></body>
 </html>
