@@ -50,6 +50,20 @@ function defs(o,id){const r=renk(o),gs=gozR(o,'gozS'),gd=gozR(o,'gozD');
   </defs>`}
 function tasma(x,y,s){const AD=(tasma.ad||'PONCİK').toLocaleUpperCase('tr').slice(0,9);return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 -4 q30 12 60 0 l1 8 q-31 13 -62 0 z" fill="#2f5fbf"/><path d="M-30 -1 q30 12 60 0" stroke="#4f86e8" stroke-width="1.5" fill="none"/><g class="kd-kunye"><circle cx="0" cy="9" r="2.4" fill="#c7cdd4"/><path d="M-9 11 h18 v12 q0 4 -4 4 h-10 q-4 0 -4 -4 z" fill="#dfe4ea" stroke="#9aa3ad" stroke-width="1"/><text x="0" y="20" font-size="4.6" font-family="Arial" font-weight="700" text-anchor="middle" fill="#4a5560">${AD}</text></g></g>`}
 function kuyruk(id,d,cls){return `<g class="${cls||'kd-kuyruk'}"><path d="${d}" stroke="url(#${id}k)" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width="15" stroke-dasharray="4 9" fill="none"/><path d="${d}" stroke="#ffe9cf" stroke-width="15" stroke-dasharray="0 1000" fill="none"/></g>`}
+function yuruyus(o,id){
+  const bacak=(x,cls,arka)=>`<g class="kd-bacak ${cls}" style="transform-origin:${x}px 150px"><path d="M${x-8} 146 C${x-9} 168 ${x-8} 188 ${x-6} 200 L${x+7} 200 C${x+8} 188 ${x+9} 168 ${x+8} 146 Z" fill="${arka?'#e9e3da':'#fbf8f3'}"/><ellipse cx="${x+2}" cy="202" rx="10" ry="5.5" fill="${arka?'#ece6dd':'#fff'}"/></g>`;
+  return `<g class="kd-poz kd-yuru">
+  <ellipse cx="122" cy="208" rx="78" ry="6" fill="#000" opacity=".1"/>
+  ${bacak(84,'b2',true)}${bacak(158,'b4',true)}
+  <g class="kd-govdey">
+  ${kuyruk(id,'M66 128 C40 118 30 92 38 66 C42 52 54 46 60 52','kd-kuyruk kd-kuyrukY')}
+  <path d="M60 128 C58 108 80 96 120 96 C160 96 180 106 182 126 C184 146 164 156 120 156 C80 156 62 148 60 128 Z" fill="url(#${id}g)"/>
+  <path d="M74 112 q46 -12 96 0" stroke="#e2dbd0" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M86 150 q34 8 70 0" stroke="#e2dbd0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+  </g>
+  ${bacak(94,'b1')}${bacak(166,'b3')}
+  <g class="kd-govdey">${tasma(178,104,.62)}<g transform="translate(186 84) scale(.66)">${bas(o,id)}</g></g>
+  </g>`}
 function oturus(o,id){
   return `<g class="kd-poz kd-otur">
   ${kuyruk(id,'M148 196 C190 200 204 176 196 148 C192 132 182 124 176 126','kd-kuyruk')}
@@ -89,7 +103,7 @@ function keyif(o,id){
   <g transform="translate(120 56) rotate(6)" class="kd-keyifbas">${bas(o,id)}</g>
   </g>`}
 function svg(o,poz,ek){o=o||{};tasma.ad=o._ad;const id='kd'+(++uid);poz=poz||'otur';
-  const govde=poz==='uzan'?uzanis(o,id):poz==='keyif'?keyif(o,id):oturus(o,id);
+  const govde=poz==='yuru'?yuruyus(o,id):poz==='uzan'?uzanis(o,id):poz==='keyif'?keyif(o,id):oturus(o,id);
   return `<svg class="kd kd-${poz}" viewBox="-6 -34 252 262" ${ek||''} xmlns="http://www.w3.org/2000/svg">${defs(o,id)}<g class="kd-nefes">${govde}</g></svg>`}
 const CSS=`.kd{overflow:visible}
 .kd .kd-nefes{transform-origin:120px 205px;animation:kdNefes 3.2s ease-in-out infinite}
@@ -117,6 +131,15 @@ const CSS=`.kd{overflow:visible}
 @keyframes kdZip{40%{transform:translateY(-14px) scale(.97,1.04)}}
 .kd.mirr .kd-bas{animation:kdMirr .5s ease-in-out 4}
 @keyframes kdMirr{50%{transform:rotate(4deg)}}
+
+.kd .kd-bacak{animation:kdAdim .56s ease-in-out infinite alternate}
+.kd .kd-bacak.b2,.kd .kd-bacak.b3{animation-delay:-.56s}
+@keyframes kdAdim{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.kd-yuru .kd-govdey{animation:kdBob .28s ease-in-out infinite alternate}
+@keyframes kdBob{to{transform:translateY(-2.5px)}}
+.kd-yuru .kd-kuyrukY{transform-box:fill-box;transform-origin:90% 100%;animation:kdKY 1.1s ease-in-out infinite}
+@keyframes kdKY{50%{transform:rotate(9deg)}}
+.kd-yuru .kd-nefes{animation:none}
 @media (prefers-reduced-motion:reduce){.kd *{animation:none!important}}`;
 function stil(){if(document.getElementById('kdStil'))return;const s=document.createElement('style');s.id='kdStil';s.textContent=CSS;document.head.appendChild(s)}
 function oynat(el,hareket,ms){const s=el&&el.querySelector('svg.kd');if(!s)return;s.classList.remove('esne','gerin','zipla','mirr');void s.getBBox();s.classList.add(hareket);setTimeout(()=>s.classList.remove(hareket),ms||2400)}
