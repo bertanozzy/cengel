@@ -65,6 +65,7 @@ const TX={tr:{bas:'Günün Kelimesi',kisa:'5 harf yaz',kaz:['Dâhice!','Muhteşe
  en:{bas:'Word of the Day',kisa:'Type 5 letters',kaz:['Genius!','Magnificent!','Great!','Very good!','Nice!','Phew!'],kayb:'The word: ',ist:'Statistics',oyn:'Played',kazY:'Win %',seri:'Streak',en:'Best',dag:'Guess distribution',paylas:'Copy result',kopya:'Copied',kapat:'Close',sonraki:'Next word in',nasil:'How to play',gir:'ENTER',sil:'DEL'}};
 const t=k=>TX[L][k];
 const B=new Date(2026,0,1);const gunNo=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.round((d-B)/86400000)};
+const EKSOZ=["CAHİL", "DATÇA", "DOMUZ", "GÖKÇE", "HAMAL", "KATİL", "KONYA", "KUMAR", "LODOS", "MERMİ", "MEZAR", "PEDER", "RAKIP", "REZİL", "SAVAŞ", "SISKA", "SÜSEN", "SİLAH", "VOICE", "İZMİR", "ŞARAP"];const BILINEN=new Set(CEVAP.concat(EKSOZ));let sorulan='';
 const no=gunNo(),CVP=CEVAP[((no%CEVAP.length)+CEVAP.length)%CEVAP.length];
 const KLV=['ERTYUIOPĞÜ','ASDFGHJKLŞİ','<ZCVBNMÖÇ>'];
 let D=(()=>{try{const x=JSON.parse(al('kelime_gun','null'));if(x&&x.no===no)return x}catch(e){}return {no,tahmin:[],bitti:false,kaz:false}})();
@@ -80,8 +81,8 @@ function ciz(anim){const ic=$('ic');let h='';for(let s=0;s<6;s++){h+='<div class
 function klavye(){const dur={};const oncelik={d:3,v:2,y:1};D.tahmin.forEach(g=>{const r=renkler(g);for(let i=0;i<5;i++){const c=g[i];if(!dur[c]||oncelik[r[i]]>oncelik[dur[c]])dur[c]=r[i]}});
   $('klavye').innerHTML=KLV.map(sat=>'<div class="ks">'+[...sat].map(c=>c==='<'?'<button class="t gen" data-t="sil">⌫</button>':c==='>'?'<button class="t gen" data-t="gir">'+t('gir')+'</button>':'<button class="t '+(dur[c]||'')+'" data-t="'+c+'">'+c+'</button>').join('')+'</div>').join('')}
 let tz=null;function tost(m,ms){$('tost').textContent=m;$('tost').classList.add('ac');clearTimeout(tz);tz=setTimeout(()=>$('tost').classList.remove('ac'),ms||1400)}
-function tus(k){if(D.bitti)return;if(k==='sil'){yazilan=yazilan.slice(0,-1);ciz();return}
-  if(k==='gir'){if(yazilan.length<5){salla();tost(t('kisa'));return}gonder();return}
+function tus(k){if(D.bitti||$('perde').classList.contains('ac'))return;if(k==='sil'){yazilan=yazilan.slice(0,-1);ciz();return}
+  if(k==='gir'){if(yazilan.length<5){salla();tost(t('kisa'));return}if(!BILINEN.has(yazilan)&&sorulan!==yazilan){sorulan=yazilan;salla();tost(L==='tr'?'Listemizde yok · emin misin? Tekrar GİR':'Not in our list · press ENTER again if sure',2200);return}sorulan='';gonder();return}
   if(yazilan.length<5){yazilan+=k;try{Ses.cal('harf')}catch(e){}ciz()}}
 function salla(){const r=$('ic').querySelector('[data-s="'+D.tahmin.length+'"]');if(r){r.classList.remove('salla');void r.offsetWidth;r.classList.add('salla')}try{Ses.cal('hata')}catch(e){}}
 function gonder(){const g=yazilan;D.tahmin.push(g);yazilan='';const s=D.tahmin.length-1;if(D.tahmin.length===1){const n=seriIsle('kelime');if(n)setTimeout(()=>tost(seriMsj(n)),2200)}
@@ -104,7 +105,7 @@ function istGoster(){const s=(()=>{try{return JSON.parse(al('kelime_ist','null')
 function nasil(){const ornek=(w,i,c)=>'<div class="ornek">'+[...w].map((ch,j)=>'<div class="h'+(j===i?' '+c:'')+'">'+ch+'</div>').join('')+'</div>';
   perde('<h2>'+t('nasil')+'</h2><p style="text-align:left">'+(L==='tr'?'Günün 5 harfli kelimesini 6 denemede bul. Her denemeden sonra harflerin rengi değişir:':'Guess the 5-letter Turkish word in 6 tries. After each guess the tiles change colour:')+'</p>'+ornek('KİTAP',0,'d')+'<p style="font-size:14px">'+(L==='tr'?'<b>K</b> kelimede var ve doğru yerde.':'<b>K</b> is in the word and in the right spot.')+'</p>'+ornek('BAHÇE',2,'v')+'<p style="font-size:14px">'+(L==='tr'?'<b>H</b> kelimede var ama başka yerde.':'<b>H</b> is in the word but elsewhere.')+'</p>'+ornek('SOKAK',3,'y')+'<p style="font-size:14px">'+(L==='tr'?'<b>A</b> kelimede yok. Aynı harf iki kez geçebilir; renkler harf sayısına göre verilir.':'<b>A</b> is not in the word. Letters can repeat; colours follow the letter count.')+'</p><p style="font-size:13px">'+(L==='tr'?'I ile İ farklı harflerdir. Her gün yeni kelime gelir, herkes aynı kelimeyi çözer.':'I and İ are different letters. A new word every day; everyone gets the same word.')+'</p><button class="ana" data-kapat>OK</button>')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tus(b.dataset.t);return}if(e.target.closest('[data-kapat]')||e.target===$('perde')){$('perde').classList.remove('ac')}});
-addEventListener('keydown',e=>{if(e.key==='Enter')tus('gir');else if(e.key==='Backspace')tus('sil');else if(e.key.length===1){const c=e.key==='i'?'İ':e.key==='ı'?'I':up(e.key);if(/[A-ZÇĞİÖŞÜ]/.test(c)&&c.length===1)tus(c)}});
+addEventListener('keydown',e=>{if(e.key==='Enter')tus('gir');else if(e.key==='Backspace')tus('sil');else if(e.key.length===1){const c=e.key==='i'?'İ':e.key==='ı'?'I':up(e.key);if(/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(c))tus(c)}});
 $('istB').onclick=istGoster;$('nasil').onclick=nasil;$('tBas').textContent=t('bas');document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇');
 ciz();if(!al('kelime_ist',''))setTimeout(nasil,400);else if(D.bitti)setTimeout(istGoster,500);
 window.__kelime=()=>({CVP,D});
