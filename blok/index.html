@@ -123,7 +123,7 @@ body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde" role="dialog" aria-modal="true"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ses.js"></script><script>
+<script src="../ses.js"></script><script src="../ebeveyn.js"></script><script>
 {
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const DIL={tr:{en:'En iyi',seri:'Seri',bitti:'Hamle kalmadı',puan:'Puanın',rekor:'Yeni rekor!',yeni:'Yeni oyun',bak:'Tahtaya bak',sonuc:'Sonuç',sor:'Yeni oyun başlasın mı?',sorp:'Mevcut oyun silinecek.',evet:'Başlat',vaz:'Vazgeç',harika:'Harika!',super:'Süper!',muhtesem:'Muhteşem!',kombo:'Kombo',btn:'EN'},
@@ -261,5 +261,5 @@ const ro=new ResizeObserver(boyut);ro.observe($('tahtaK'));
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
-<script>document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')</script></body>
+<script>document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')</script><script>window.Ebeveyn&&Ebeveyn.koru('blok')</script></body>
 </html>
