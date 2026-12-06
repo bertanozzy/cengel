@@ -543,6 +543,16 @@ function gercekKur(){const on=gercekMi(),e=document.getElementById('gercek');doc
  const dongu=()=>{if(!document.hidden&&!e.hidden&&!document.querySelector('.ilk')&&!e.classList.contains('secili')){const T=tr();let m='';try{const bk=window.Ortak.bakim();if(bk.tok<30)m=T?'Mama saati geçti…':'Is it dinner time?';else if(bk.mut<30)m=T?'Biraz sev beni.':'Pet me a little.'}catch(_){}
    const r=Math.random();if(m)uyan(m);else if(r<.35)yerDegis();else if(r<.75)uyan(T?['Hangi oyunu oynasak?','Bir el Okey?','Ben biraz daha uyuyayım.','Günün kelimesini buldun mu?','Satranç mı?'][Math.floor(Math.random()*5)]:'Which game today?')}
   setTimeout(dongu,12000+Math.random()*14000)};setTimeout(dongu,5000)})();
+
+/* En çok oynanan oyun üstte */
+(function(){const K='salon_oyna';const oku=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(_){return {}}};
+ const kartlar=[...document.querySelectorAll('main.ic > a.oyun')];if(!kartlar.length)return;
+ const sira=()=>{const o=oku();let ek={};try{ek['kelime/']=(JSON.parse(localStorage.getItem('kelime_ist')||'{}').oyn||0)}catch(_){}try{ek['okey/']=(JSON.parse(localStorage.getItem('okey_ist')||'{}').el||0)}catch(_){}
+  const puan=a=>{const h=a.getAttribute('href');return Math.max(o[h]||0,ek[h]||0)};
+  const ilk=kartlar[0].previousElementSibling;const dz=kartlar.map((a,i)=>({a,i,p:puan(a)})).sort((x,y)=>y.p-x.p||x.i-y.i);
+  let ref=ilk;dz.forEach(({a})=>{ref.after(a);ref=a})};
+ kartlar.forEach(a=>a.addEventListener('click',()=>{const o=oku(),h=a.getAttribute('href');o[h]=(o[h]||0)+1;try{localStorage.setItem(K,JSON.stringify(o))}catch(_){}}));
+ sira()})();
 ilkGiris();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
