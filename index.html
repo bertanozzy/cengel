@@ -26,6 +26,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ust h1{white-space:nowrap;font-size:clamp(18px,5.4vw,28px)!important;min-width:0}
 @media (max-width:420px){.ust .yu{padding:0 10px!important}}
+
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 <g class="kol"><rect x="194" y="398" width="12" height="50" rx="6" fill="#ddd"/><circle cx="200" cy="396" r="22" fill="#ff3b3b"/><circle cx="193" cy="389" r="7" fill="#fff" opacity=".5"/></g>
 <circle class="bt1" cx="290" cy="420" r="17" fill="#2ee6ff"/><circle class="bt2" cx="336" cy="408" r="17" fill="#ffd84a"/>
 </svg><h1 id="tBas">Pöti Salon</h1><button class="yu" id="para">🪙 0</button><button class="yu" data-ses-dugme aria-label="Ses">🔊</button><button class="yu" id="ayarB" aria-label="Ayarlar">⚙️</button></div>
-  <div class="ben"><div class="av" id="benAv"></div><b id="benAd"></b><small id="tSec">Dokun: besle, tara, giydir</small><div class="bar3" id="bar3"></div><div class="suru" id="suru"></div></div>
+  <div class="selam" id="selam"></div><div class="serit" id="serit"><div id="gezgin" aria-label="Evcil hayvanın"><div class="gz-bal" id="gzBal"></div><div class="av" id="benAv"></div></div></div><div class="ben"><b id="benAd"></b><small id="tSec">Dokun: besle, tara, giydir</small><div class="bar3" id="bar3"></div><div class="suru" id="suru"></div></div>
 </section>
 
 <style>
@@ -229,6 +230,40 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sen);outline-offset
 .ev-es button{width:100%;height:34px;border-radius:999px;background:rgb(127 127 127/.14);font-weight:800;font-size:13px}
 .ev-es button.fiyat{background:linear-gradient(#ffe08a,#f5b81f);color:#3a2a00}.ev-es button:disabled{opacity:.45}
 .gunluk{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#152033;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;z-index:70;white-space:nowrap}
+/* Sade salon: oyunlar önde, evcil hayvan kenarda gezer */
+.sahne{min-height:0;border-radius:0;box-shadow:none;background:none;padding-bottom:4px;align-items:stretch}
+.sahne svg.man{display:none}
+.ust h1{color:var(--ink);text-shadow:none;font-size:26px;letter-spacing:-.01em}
+.yu{background:var(--hc);color:var(--ink);box-shadow:0 1px 0 rgb(20 40 80/.06),0 0 0 1.5px rgb(20 40 80/.07)}
+#para{background:linear-gradient(#fff4d3,#ffe7a6);color:#6b4b00;box-shadow:0 0 0 1.5px #f0cf73}
+.ben{display:none!important}
+.selam{max-width:560px;width:100%;margin:14px auto 0;padding:0 2px;font:500 15px Rubik,sans-serif;color:var(--mut)}
+.selam b{display:block;font:800 22px Rubik,sans-serif;color:var(--ink);margin-bottom:2px}
+#gezgin{position:absolute;left:0;bottom:4px;z-index:2;width:74px;height:92px;transform:translateX(var(--x,20px));transition:transform var(--sure,0s) linear;pointer-events:none}
+#gezgin .av{width:74px;height:92px;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 6px rgb(20 30 50/.22));transform:scaleX(var(--yon,1));transition:transform .25s}
+#gezgin .av svg{width:100%;height:100%}
+#gezgin.yuru .av{animation:adim .42s ease-in-out infinite}
+@keyframes adim{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -4px;rotate:-4deg}50%{translate:0 0}75%{translate:0 -4px;rotate:4deg}}
+.gz-bal{position:absolute;bottom:94px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;background:var(--hc);color:var(--ink);font:700 13px Rubik,sans-serif;padding:6px 10px;border-radius:12px;box-shadow:0 4px 14px -4px rgb(20 30 50/.3);transition:.25s;pointer-events:none}
+.gz-bal.ac{opacity:1;transform:translateX(-50%) scale(1)}
+.gz-bal::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--hc);transform:translateX(-50%) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#gezgin{transition:none}#gezgin.yuru .av{animation:none}}
+/* İlk açılış: sade */
+.ilk{background:rgb(15 22 38/.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ilk.acilis{background:radial-gradient(120% 80% at 50% 0%,#ffffff,#f3efe6 60%,#ebe4d6);backdrop-filter:none}
+.ilk-k .ilk-b{background:#1d3157;color:#fff}
+.ilk-adim{color:#b08b3c}
+.ilk-h button.on{border-color:#1d3157;background:rgb(29 49 87/.08)}
+.ilk.acilis .ilk-k{box-shadow:0 20px 50px -24px rgb(29 49 87/.45)}
+.serit{position:relative;max-width:560px;width:100%;margin:2px auto 0;height:104px;overflow:visible}
+.serit::before{content:"";position:absolute;left:4%;right:4%;bottom:6px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgb(20 40 80/.10),transparent)}
+.sahne{overflow:visible}
+.gz-bal{bottom:auto;top:-4px;left:auto;right:-6px;transform:translateX(100%) scale(.6);transform-origin:left center}
+.gz-bal.ac{transform:translateX(100%) scale(1)}
+.gz-bal::after{left:-4px;bottom:auto;top:50%;transform:translateY(-50%) rotate(45deg)}
+#gezgin.sol .gz-bal{right:auto;left:-6px;transform:translateX(-100%) scale(.6);transform-origin:right center}
+#gezgin.sol .gz-bal.ac{transform:translateX(-100%) scale(1)}
+#gezgin.sol .gz-bal::after{left:auto;right:-4px}
 </style>
 <div class="evc" id="evc"><div class="evk" id="evk"></div></div>
 <div class="perde" id="perde"><div class="kutu"><h3 id="tKar">Karakterini seç</h3><input id="adIn" maxlength="16" placeholder="İsim ver" style="width:100%;height:48px;border-radius:14px;border:2px solid #d9e1ec;padding:0 14px;font:600 17px Rubik,sans-serif;margin-bottom:12px;background:var(--bg);color:var(--ink)"><div class="secs" id="secs"></div><button class="git" id="tamam">Tamam</button></div></div>
@@ -260,7 +295,7 @@ function ciz(){const t=T[L];document.documentElement.lang=L;
     e.title=(L==='en'?'Best: ':'En uzun: ')+(o.en||0)});
   const en=+al('b9_en',0);$('tB').textContent=t.b+(en?' · '+t.en+': '+en:'');
   const O=window.Ortak,dd=O.durum(),bk=O.bakim();$('benAv').innerHTML=canli(dd);{const ab=al('salon_arka',''),sh=document.querySelector('.sahne');if(sh){sh.style.backgroundImage=ab?'linear-gradient(rgb(0 0 0/.05),rgb(0 0 0/.25)),url('+ab+')':'';sh.style.backgroundSize=ab?'cover':'';sh.style.backgroundPosition=ab?'center':''}}const evAd=al('salon_evcil','')||(L==='tr'?'Karakterin':'Your pet');$('benAd').textContent=evAd+(ad?' · @'+ad:'');
-  $('para').textContent='🪙 '+O.altin();suruCiz();rozetCiz();
+  $('para').textContent='🪙 '+O.altin();{const h=new Date().getHours(),tr=L==='tr',a=al('salon_ad','');const sel=tr?(h<6?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar'):(h<12?'Good morning':h<18?'Good afternoon':'Good evening');const e=$('selam');if(e)e.innerHTML='<b>'+sel+(a?', '+a.replace(/[<>&"]/g,''):'')+'</b>'+(tr?'Bugün ne oynamak istersin?':'What would you like to play today?')}suruCiz();rozetCiz();
   $('bar3').innerHTML=[['🍖',bk.tok],['🫧',bk.tem],['💛',bk.mut]].map(x=>'<span style="'+(x[1]<30?'background:#ffd2cc':'')+'">'+x[0]+' '+Math.round(x[1])+'%</span>').join('');$('adIn').placeholder=L==='tr'?'Karakterine isim ver':'Name your character'}
 function ayarAc(){const w=document.createElement('div');w.className='ilk';w.style.background='rgb(10 14 30/.55)';document.body.appendChild(w);
   const g=()=>{const tr=L==='tr',sa=Ses.acik();w.innerHTML='<div class="ilk-k" style="text-align:left"><h2 style="text-align:center">⚙️ '+(tr?'Ayarlar':'Settings')+'</h2>'
@@ -431,13 +466,22 @@ function rozetCiz(){const e=$('rozetler');if(!e)return;const l=rozetler(),gor=((
   if(yeni.length){setTimeout(()=>{try{Ses.cal('kazan')}catch(_){}const t=document.createElement('div');t.className='ilk';t.style.background='rgb(10 14 30/.55)';t.innerHTML='<div class="ilk-k"><div style="font-size:64px">'+yeni[0][1]+'</div><h2>'+(L==='tr'?'Yeni rozet!':'New badge!')+'</h2><p><b>'+yeni[0][2]+'</b> · '+yeni[0][3]+'</p><button class="ilk-b">'+(L==='tr'?'Harika!':'Great!')+'</button></div>';document.body.appendChild(t);t.querySelector('.ilk-b').onclick=()=>t.remove()},900);
     yaz('rozet_gor',JSON.stringify(gor.concat(yeni.map(y=>y[0]))))}}
 
-function ilkGiris(){if(al('salon_ad',''))return;const O=window.Ortak;let adim=1,secH='kedi';const w=document.createElement('div');w.className='ilk';document.body.appendChild(w);
- const goster=()=>{if(adim===1){w.innerHTML='<div class="ilk-k"><div class="ilk-adim">1 / 2</div><h2>'+(L==='tr'?'Hoş geldin! 👋':'Welcome! 👋')+'</h2><p>'+(L==='tr'?'Önce kendine bir kullanıcı adı seç.':'First, pick a username.')+'</p><input id="ilkAd" maxlength="16" placeholder="'+(L==='tr'?'kullanıcı adın':'your username')+'" autocomplete="off" autocapitalize="off"><button class="ilk-b" id="ilkIl" disabled>'+(L==='tr'?'İleri':'Next')+'</button><button id="ilkEski" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif;text-decoration:underline">'+(L==='tr'?'Eski telefonumdan devam et':'Continue from my old phone')+'</button></div>';const i=w.querySelector('#ilkAd'),b=w.querySelector('#ilkIl');i.oninput=()=>{b.disabled=i.value.trim().length<2};i.onkeydown=e=>{if(e.key==='Enter'&&!b.disabled)b.click()};w.querySelector('#ilkEski').onclick=()=>{w.innerHTML='<div class="ilk-k"><h2>'+(L==='tr'?'Kaydını geri yükle':'Restore your save')+'</h2><p>'+(L==='tr'?'Eski telefonda Karakter > Görünüş bölümündeki 8 haneli yedek kodunu yaz.':'Enter the 8-character backup code from your old phone (Character > Look).')+'</p><input id="ilkKod" maxlength="9" placeholder="abcd-efgh" autocapitalize="off" autocomplete="off"><button class="ilk-b" id="ilkGeri">'+(L==='tr'?'Geri yükle':'Restore')+'</button><button id="ilkGeriD" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif">'+(L==='tr'?'‹ Geri':'‹ Back')+'</button><p id="ilkHata" style="color:#d33;margin:10px 0 0"></p></div>';w.querySelector('#ilkGeriD').onclick=goster;w.querySelector('#ilkGeri').onclick=e=>{e.target.disabled=true;yedekGeri(w.querySelector('#ilkKod').value).then(()=>location.reload()).catch(er=>{e.target.disabled=false;w.querySelector('#ilkHata').textContent=er.message})}};
+function ilkGiris(){if(al('salon_ad',''))return;const O=window.Ortak;let adim=1,secH='kedi';const w=document.createElement('div');w.className='ilk acilis';document.body.appendChild(w);
+ const goster=()=>{if(adim===1){w.innerHTML='<div class="ilk-k"><div class="ilk-adim">1 / 2</div><h2>'+(L==='tr'?'Pöti Salon\'a hoş geldin':'Welcome to Pöti Salon')+'</h2><p>'+(L==='tr'?'Oyunlarda görünecek adını yaz.':'Choose the name shown in games.')+'</p><input id="ilkAd" maxlength="16" placeholder="'+(L==='tr'?'kullanıcı adın':'your username')+'" autocomplete="off" autocapitalize="off"><button class="ilk-b" id="ilkIl" disabled>'+(L==='tr'?'İleri':'Next')+'</button><button id="ilkEski" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif;text-decoration:underline">'+(L==='tr'?'Eski telefonumdan devam et':'Continue from my old phone')+'</button></div>';const i=w.querySelector('#ilkAd'),b=w.querySelector('#ilkIl');i.oninput=()=>{b.disabled=i.value.trim().length<2};i.onkeydown=e=>{if(e.key==='Enter'&&!b.disabled)b.click()};w.querySelector('#ilkEski').onclick=()=>{w.innerHTML='<div class="ilk-k"><h2>'+(L==='tr'?'Kaydını geri yükle':'Restore your save')+'</h2><p>'+(L==='tr'?'Eski telefonda Karakter > Görünüş bölümündeki 8 haneli yedek kodunu yaz.':'Enter the 8-character backup code from your old phone (Character > Look).')+'</p><input id="ilkKod" maxlength="9" placeholder="abcd-efgh" autocapitalize="off" autocomplete="off"><button class="ilk-b" id="ilkGeri">'+(L==='tr'?'Geri yükle':'Restore')+'</button><button id="ilkGeriD" style="margin-top:12px;border:0;background:none;color:var(--mut);font:600 14px Rubik,sans-serif">'+(L==='tr'?'‹ Geri':'‹ Back')+'</button><p id="ilkHata" style="color:#d33;margin:10px 0 0"></p></div>';w.querySelector('#ilkGeriD').onclick=goster;w.querySelector('#ilkGeri').onclick=e=>{e.target.disabled=true;yedekGeri(w.querySelector('#ilkKod').value).then(()=>location.reload()).catch(er=>{e.target.disabled=false;w.querySelector('#ilkHata').textContent=er.message})}};
    b.onclick=()=>{ad=i.value.trim().replace(/[<>&"]/g,'').slice(0,16);yaz('salon_ad',ad);adim=2;goster()};setTimeout(()=>i.focus(),50)}
-  else{w.innerHTML='<div class="ilk-k"><div class="ilk-adim">2 / 2</div><h2>'+(L==='tr'?'Karakterini yarat':'Create your pet')+'</h2><p>'+(L==='tr'?'Bir hayvan seç ve ona isim ver. Rengini sonra değiştirebilirsin.':'Pick an animal and name it. You can change its colors later.')+'</p><div class="ilk-h">'+Object.keys(O.HAYVAN).map(h=>'<button data-ih="'+h+'" class="'+(h===secH?'on':'')+'">'+O.evcil(Object.assign({},O.durum(),{hayvan:h,tak:{}}),'')+O.HAYVAN[h][L==='tr'?0:1]+'</button>').join('')+'</div><input id="ilkEv" maxlength="16" placeholder="'+(L==='tr'?'karakterinin adı':'pet name')+'"><button class="ilk-b" id="ilkBas" disabled>'+(L==='tr'?'Başla':'Start')+' 🎮</button></div>';
+  else{w.innerHTML='<div class="ilk-k"><div class="ilk-adim">2 / 2</div><h2>'+(L==='tr'?'Salonda bir dostun olsun':'Pick a companion')+'</h2><p>'+(L==='tr'?'Oynarken salonda dolaşır. Dokununca onunla ilgilenebilirsin.':'It wanders around the salon while you play. Tap it any time.')+'</p><div class="ilk-h">'+Object.keys(O.HAYVAN).map(h=>'<button data-ih="'+h+'" class="'+(h===secH?'on':'')+'">'+O.evcil(Object.assign({},O.durum(),{hayvan:h,tak:{}}),'')+O.HAYVAN[h][L==='tr'?0:1]+'</button>').join('')+'</div><input id="ilkEv" maxlength="16" placeholder="'+(L==='tr'?'karakterinin adı':'pet name')+'"><button class="ilk-b" id="ilkBas" disabled>'+(L==='tr'?'Salona gir':'Enter the salon')+'</button></div>';
    const i=w.querySelector('#ilkEv'),b=w.querySelector('#ilkBas');i.oninput=()=>{b.disabled=!i.value.trim()};w.querySelectorAll('[data-ih]').forEach(x=>x.onclick=()=>{secH=x.dataset.ih;const v=i.value;goster();w.querySelector('#ilkEv').value=v;w.querySelector('#ilkBas').disabled=!v.trim()});
-   b.onclick=()=>{const d=O.durum();d.hayvan=secH;O.durumYaz(d);yaz('salon_evcil',i.value.trim().replace(/[<>&"]/g,'').slice(0,16));ben=HMAP[secH];yaz('salon_ben',ben);try{const c=JSON.parse(al('cd2_ayar','{}'));c.ben=ben;yaz('cd2_ayar',JSON.stringify(c))}catch(_){}w.remove();ciz();evcilAc('gor')}}};
+   b.onclick=()=>{const d=O.durum();d.hayvan=secH;O.durumYaz(d);yaz('salon_evcil',i.value.trim().replace(/[<>&"]/g,'').slice(0,16));ben=HMAP[secH];yaz('salon_ben',ben);try{const c=JSON.parse(al('cd2_ayar','{}'));c.ben=ben;yaz('cd2_ayar',JSON.stringify(c))}catch(_){}w.remove();ciz();setTimeout(()=>gzSoyle(L==='tr'?'Merhaba!':'Hi!'),900)}}};
  goster()}
+
+function gzSoyle(m){const b=document.getElementById('gzBal');if(!b)return;b.textContent=m;b.classList.add('ac');clearTimeout(gzSoyle.t);gzSoyle.t=setTimeout(()=>b.classList.remove('ac'),2600)}
+(function(){const g=document.getElementById('gezgin');if(!g)return;let x=Math.max(16,(((document.getElementById('serit')||{}).clientWidth)||innerWidth)*.62);const kur=(nx,sure)=>{g.style.setProperty('--sure',sure+'s');g.style.setProperty('--x',nx+'px')};kur(x,0);g.classList.add('sol');
+ const ad=()=>{if(document.hidden||document.querySelector('.ilk')||(document.getElementById('evc')||{classList:{contains:()=>0}}).classList.contains('ac')){setTimeout(ad,3000);return}
+  const sw=(document.getElementById('serit')||{}).clientWidth||innerWidth,max=Math.max(16,sw-74),nx=16+Math.random()*(max-16),d=Math.abs(nx-x);if(d<40){setTimeout(ad,2500);return}
+  const sure=Math.max(1.6,d/55);g.querySelector('.av').style.setProperty('--yon',nx<x?-1:1);g.classList.add('yuru');g.classList.toggle('sol',nx>((document.getElementById('serit')||{}).clientWidth||innerWidth)/2);kur(nx,sure);x=nx;
+  setTimeout(()=>{g.classList.remove('yuru');try{const O=window.Ortak,bk=O.bakim(),tr=L==='tr';if(bk.tok<30)gzSoyle(tr?'Karnım acıktı…':'I’m hungry…');else if(bk.tem<30)gzSoyle(tr?'Biraz banyo?':'Bath time?');else if(bk.mut<30)gzSoyle(tr?'Benimle oynar mısın?':'Play with me?');else if(Math.random()<.25)gzSoyle(tr?['Hangi oyunu oynasak?','Bugün Okey mi?','Bir satranç?','Günün kelimesini buldun mu?'][Math.floor(Math.random()*4)]:'Which game today?')}catch(_){}
+   setTimeout(ad,5000+Math.random()*9000)},sure*1000)};
+ setTimeout(ad,2500)})();
 ilkGiris();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
