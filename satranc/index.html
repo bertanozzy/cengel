@@ -173,7 +173,7 @@ function ipucu(){if(dusun||O.bitti||O.s.renk!==O.ben)return;const kopya=Object.a
 function bitir(d){O.bitti=true;kaydet();const ben=O.ben,kaz=d.sonuc==='1-0'?'w':d.sonuc==='0-1'?'b':null;const rk=RAKIP[O.rakip];
   const neden={mat:t('mat'),pat:t('pat'),'50':t('d50'),tekrar:t('tekrar'),yetersiz:t('yetersiz'),terk:''}[d.neden]||'';
   let baslik,altin=0;if(!kaz){baslik=t('ber');altin=5}else if(kaz===ben){baslik=t('kaz');altin=rk.altin}else baslik=t('kayb');
-  if(altin)paraEkle(altin);try{Ses.cal(kaz===ben?'kazan':kaz?'kaybet':'para')}catch(e){}
+  if(altin)paraEkle(altin);if(kaz&&kaz===ben&&O.rakip==='bilge')yaz('satranc_bilge','1');try{Ses.cal(kaz===ben?'kazan':kaz?'kaybet':'para')}catch(e){}
   setTimeout(()=>perde('<div style="width:76px;height:76px;margin:0 auto;border-radius:50%;overflow:hidden">'+(kaz&&kaz!==ben?AVA[O.rakip]:benAv())+'</div><h2>'+baslik+'</h2><p>'+neden+(altin?' · +'+altin+' 🪙':'')+'</p><button class="ana" data-yenioyun>'+t('tekrarOyna')+'</button><button class="ikinci" data-kapat>'+t('kapat')+'</button>'),700)}
 function paraEkle(n){try{const v=Math.max(0,(+(localStorage.getItem('salon_altin')||120))+n);localStorage.setItem('salon_altin',String(v))}catch(e){}}
 function seriIsle(k){try{const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),g=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));const s=JSON.parse(localStorage.getItem('seri_'+k)||'{}');if(s.son===g)return 0;s.gun=s.son===dun?(s.gun||0)+1:1;s.son=g;s.en=Math.max(s.en||0,s.gun);s.top=(s.top||0)+1;localStorage.setItem('seri_'+k,JSON.stringify(s));return s.gun}catch(e){return 0}}
