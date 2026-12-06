@@ -237,7 +237,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde" role="dialog" aria-modal="true"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ses.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script>
+<script src="../ses.js"></script><script src="../ebeveyn.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script>
 <script>
 {
 const IK={
@@ -1966,5 +1966,5 @@ const ro=new ResizeObserver(boyut);ro.observe($('tahta'));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 }
 </script>
-<script>document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')</script></body>
+<script>document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')</script><script>window.Ebeveyn&&Ebeveyn.koru('bulmaca')</script></body>
 </html>
