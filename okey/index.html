@@ -269,7 +269,7 @@ function cek(kaynak){if(G.sira!==0||G.faz!=='cek'||G.bitti)return;if(YK&&YK.rol=
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function gosterebilir(p){return G&&!G.bitti&&G.sira===p&&!(G.ilk||[])[p]&&!(G.gst||[])[p]&&G.el[p].some(x=>!x.sh&&x.c===G.gos.c&&x.n===G.gos.n)}
 function gosterYap(p){if(YK&&YK.rol==='misafir'){if(p===0&&gosterebilir(0))Yakin.gonder(null,{t:'gst'});return}if(!gosterebilir(p))return;G.gst=G.gst||[];G.gst[p]=true;for(let q=0;q<4;q++)if(q!==p)PU[q]-=1;puYaz();kaydet();tost(adP(p)+t('gstA'));ciz();
-  if(PU.some(v=>v<=0)){G.bitti=true;kaydet();setTimeout(()=>perde('<h2>'+t('bitOy')+'</h2>'+puTablo()+oyunSonu()),900)}}
+  if(PU.some(v=>v<=0)){G.bitti=true;kaydet();setTimeout(()=>perde('<h2>'+t('bitOy')+'</h2>'+puTablo()+oyunSonu(1)),900)}}
 function ilkYap(p){G.ilk=G.ilk||[];G.ilk[p]=true}
 function seriIsle(k){try{const f=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),b=new Date(),g=f(b),dun=f(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));const s=JSON.parse(localStorage.getItem('seri_'+k)||'{}');if(s.son===g)return 0;s.gun=s.son===dun?(s.gun||0)+1:1;s.son=g;s.en=Math.max(s.en||0,s.gun);s.top=(s.top||0)+1;localStorage.setItem('seri_'+k,JSON.stringify(s));return s.gun}catch(e){return 0}}
 const seriMsj=n=>n>1?('🔥 '+n+(((localStorage.getItem('salon_dil')||'tr')==='en')?'-day streak!':' günlük seri!')):(((localStorage.getItem('salon_dil')||'tr')==='en')?'🔥 Streak started!':'🔥 Seri başladı!');
@@ -288,7 +288,7 @@ function kazandi(p,son){Ses.cal(p===0?'kazan':'kaybet');if(p===0)try{localStorag
   setTimeout(()=>perde('<div class="av">'+KAR[p===0?BEN:RK[p]].svg+'</div><h2>'+(p===0?t('kaz'):ad+t('kazR'))+'</h2><p>'+(cift?t('cift'):'')+(okeyMi(son)?' · '+t('okeyle'):'')+'</p><div class="el">'+perHtml(el)+'</div><p><b>'+t('dus')+dus+'</b></p>'+'<p style="font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+pk+' 🪙</p>'+puTablo()+(son0?oyunSonu():'<button data-yeni>'+t('yeni')+'</button>')),700)}
 function adP(q){return q===0?t('sen'):KAR[RK[q]].ad}
 function puTablo(){return '<p style="font-size:14px">'+[0,1,2,3].map(q=>adP(q)+' <b>'+PU[q]+'</b>').join(' · ')+'</p>'}
-function oyunSonu(){const s=[0,1,2,3].sort((a,b)=>PU[b]-PU[a]);return '<p style="font-size:18px;color:#152033"><b>'+t('bitOy')+' · '+adP(s[0])+t('birinci')+'</b></p><button data-yenioyun>'+t('yeniOy')+'</button>'}
+function oyunSonu(k){const mx=Math.max(...PU),w=[0,1,2,3].filter(q=>PU[q]===mx),ad=w.map(adP).join(' & '),m=w.length>1?(L==='en'?' share first place!':' birinciliği paylaştı!'):t('birinci');return '<p style="font-size:18px;color:#152033"><b>'+(k?'':t('bitOy')+' · ')+ad+m+'</b></p><button data-yenioyun>'+t('yeniOy')+'</button>'}
 function berabere(){if(!G.bitti&&!YK)istEkle(o=>{o.el=(o.el||0)+1;o.ber=(o.ber||0)+1});G.bitti=true;kaydet();ciz();perde('<h2>'+t('beraber')+'</h2><button data-yeni>'+t('yeni')+'</button>')}
 /* bitmiş eli perlere ayır (gösterim için) */
 function cozum(el){const J=el.filter(okeyMi),N=el.filter(x=>!okeyMi(x)).sort((a,b)=>kimlik(a)-kimlik(b));
@@ -331,7 +331,7 @@ function ciz(){
   $('oyalt').innerHTML=esc(t('sen'))+' · <b>'+PU[0]+'</b>'+(gosterebilir(0)?'<br><button id="gstB" style="margin-top:4px;background:#ffd84a;color:#3a2a00;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px">'+t('gst')+'</button>':'');$('pes').textContent=t('pes');
   $('yigin').textContent=G.yigin.length;$('yigin').classList.toggle('cek',G.sira===0&&G.faz==='cek'&&!G.bitti);
   $('gosT').innerHTML=tasHtml(G.gos);$('tGos').textContent=t('gos');
-  $('bilgi').textContent=G.bitti?'':G.sira===0?(G.faz==='cek'?t('cek'):t('atsec')):KAR[RK[G.sira]].ad+t('bekle');
+  if(G.bitti&&!(YK&&YK.rol==='misafir')){const so=PU.some(v=>v<=0);$('bilgi').innerHTML='<button id="bitB" style="background:#ffd84a;color:#3a2a00;border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #c9a200">'+(so?t('yeniOy'):t('yeni'))+' ▸</button>';$('bitB').onclick=()=>{if(so){PU=[20,20,20,20];puYaz()}$('perde').classList.remove('ac');yeniEl()}}else $('bilgi').textContent=G.bitti?'':G.sira===0?(G.faz==='cek'?t('cek'):t('atsec')):KAR[RK[G.sira]].ad+t('bekle');
   const slH=i=>{const id=G.ras[i];return '<div class="sl" data-sl="'+i+'">'+(id!=null?tasHtml(tasBul(id),id===secId?'sec':''):'')+'</div>'};
   let ih='';for(let i=0;i<13;i++)ih+=slH(i);ih+='<div class="raf"></div>';for(let i=13;i<26;i++)ih+=slH(i);ih+='<div class="raf alt2"></div>';$('istaka').innerHTML=ih;
   const benim=G.sira===0&&G.faz==='at'&&!G.bitti;
@@ -451,7 +451,7 @@ let cerceve=false;try{cerceve=window.top!==window.self}catch(e){cerceve=true}
 const vh=()=>{const v=window.visualViewport?Math.min(innerHeight,visualViewport.height):innerHeight;document.documentElement.style.setProperty('--vh',(v-(cerceve?84:0))+'px')};
 vh();addEventListener('resize',vh);if(window.visualViewport)visualViewport.addEventListener('resize',vh);
 let k=null;try{k=JSON.parse(localStorage.getItem('okey1')||'null')}catch(e){}
-if(k&&k.el&&!k.bitti){G=k;ciz();if(G.sira!==0)setTimeout(botOyna,450)}else yeniEl();
+if(k&&k.el&&!k.bitti){G=k;ciz();if(G.sira!==0)setTimeout(botOyna,450)}else if(k&&k.el&&PU.some(v=>v<=0)){G=k;ciz();perde('<h2>'+t('bitOy')+'</h2>'+puTablo()+oyunSonu(1))}else{if(PU.some(v=>v<=0)){PU=[20,20,20,20];puYaz()}yeniEl()}
 window.__okey={seriMi:el=>seriMi(el),ciftMi:el=>ciftMi(el),G:()=>G};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 
