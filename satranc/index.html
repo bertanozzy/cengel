@@ -165,6 +165,10 @@ body.neseli .temalar button.on{box-shadow:0 0 0 3px #d9b25a}
 #oy1 .ust2 .ad{font-size:14px}
 body:not(.duz) .balon{background:#fbf8f2;color:#1d2422}
 @media (orientation:portrait){.kap>.yan2{padding-bottom:7vh}body.neseli .balon{font-size:16px}}
+body.neseli .k.a::before,body.neseli .k.d::before{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(0,0,0,.06));box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),inset -1px -1px 0 rgba(0,0,0,.06)}
+body.neseli .k.d::before{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(10,25,55,.14));box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(10,25,55,.12)}
+body.neseli .tahta{box-shadow:0 -1px 0 #d8ccb4,0 7px 0 #1d3760,0 8px 0 #12264a,0 18px 26px -10px rgba(15,31,56,.45)!important}
+body.neseli .tahta .tas svg{transform:scale(1.12);transform-origin:50% 62%}
 </style>
 </head>
 <body>
@@ -186,11 +190,12 @@ body:not(.duz) .balon{background:#fbf8f2;color:#1d2422}
 <div class="perde" id="perde"><div class="kutu" id="kutu"></div></div>
 <div class="tost" id="tost"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="vSw" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7efe1"/><stop offset="1" stop-color="#d9c9ad"/></linearGradient>
-<linearGradient id="vSb" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#4a6aa3"/><stop offset=".5" stop-color="#2a4878"/><stop offset="1" stop-color="#162b4d"/></linearGradient>
-<linearGradient id="vNw" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef0f3"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
-<linearGradient id="vNb" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#737885"/><stop offset=".5" stop-color="#4b4f59"/><stop offset="1" stop-color="#2b2e35"/></linearGradient>
-<linearGradient id="vAu" x1="0" x2="1" y1="0" y2=".4"><stop offset="0" stop-color="#f6dd97"/><stop offset=".6" stop-color="#ddb557"/><stop offset="1" stop-color="#b88e35"/></linearGradient>
+<radialGradient id="vSw" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6eddc"/><stop offset=".85" stop-color="#d6c3a2"/><stop offset="1" stop-color="#bfa983"/></radialGradient>
+<radialGradient id="vSb" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#6d8fc8"/><stop offset=".4" stop-color="#2f4f86"/><stop offset=".85" stop-color="#172c50"/><stop offset="1" stop-color="#0d1a33"/></radialGradient>
+<radialGradient id="vNw" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eceff3"/><stop offset="1" stop-color="#b5bcc7"/></radialGradient>
+<radialGradient id="vNb" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#8a909c"/><stop offset=".45" stop-color="#4b4f59"/><stop offset="1" stop-color="#1f2126"/></radialGradient>
+<linearGradient id="vAu" x1="0" x2="1" y1="0" y2=".4"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".55" stop-color="#ddb557"/><stop offset="1" stop-color="#a87d28"/></linearGradient>
+<linearGradient id="vAlt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 <radialGradient id="vGl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#f1e9da"/><stop offset="1" stop-color="#d6c7ab"/></linearGradient>
   <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".45" stop-color="#232327"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
@@ -238,8 +243,8 @@ const tasSVG=(p,cls)=>{const w=p===p.toUpperCase(),tp=p.toLowerCase(),SF=TEMA[te
     GL=w?.9:.32,EY=w?(SF?'#2a3b5c':'#2b2e35'):'#fff';
   const st='fill="'+F+'" stroke="'+K+'" stroke-width="2.6" stroke-linejoin="round"',sa='fill="'+AU+'" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"';
   const parl=(cx,cy,rx,ry)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#vGl)" opacity="'+GL+'"/>';
-  const golge='<ellipse cx="50" cy="91" rx="31" ry="5.5" fill="rgba(20,25,40,.22)"/>';
-  const taban='<path d="M21 85 Q21 75 33 73 H67 Q79 75 79 85 Q79 90 74 90 H26 Q21 90 21 85Z" '+st+'/>'+parl(36,79,9,2.6);
+  const golge='<ellipse cx="52" cy="91.5" rx="33" ry="6" fill="rgba(10,18,35,.28)" style="filter:blur(1.5px)"/>';
+  const taban='<path d="M21 80 V85 Q21 91 50 91 Q79 91 79 85 V80Z" '+st+'/><path d="M21 80 V85 Q21 91 50 91 Q79 91 79 85 V80Z" fill="url(#vAlt)"/><ellipse cx="50" cy="79" rx="29" ry="6.5" '+st+'/>'+parl(38,77.5,10,2.2);
   let g='';
   if(tp==='p')g='<path d="M33 75 Q35 60 43 53 H57 Q65 60 67 75Z" '+st+'/><ellipse cx="50" cy="53" rx="14" ry="4.5" '+st+'/><circle cx="50" cy="35" r="16.5" '+st+'/>'+parl(44,29,6,5)+parl(42,64,4,6);
   else if(tp==='r')g='<path d="M30 75 Q32 55 34 42 H66 Q68 55 70 75Z" '+st+'/><path d="M27 42 V21 Q27 16 32 16 H38 Q40 16 40 18 V24 H45 V18 Q45 16 47 16 H53 Q55 16 55 18 V24 H60 V18 Q60 16 62 16 H68 Q73 16 73 21 V42 Q50 47 27 42Z" '+st+'/>'+parl(36,27,4,6)+parl(40,60,4,8);
