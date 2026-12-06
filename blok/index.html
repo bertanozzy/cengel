@@ -128,7 +128,7 @@ body.bitti .tepsi{display:none}body.bitti .bitb{display:flex}
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const DIL={tr:{en:'En iyi',seri:'Seri',bitti:'Hamle kalmadı',puan:'Puanın',rekor:'Yeni rekor!',yeni:'Yeni oyun',bak:'Tahtaya bak',sonuc:'Sonuç',sor:'Yeni oyun başlasın mı?',sorp:'Mevcut oyun silinecek.',evet:'Başlat',vaz:'Vazgeç',harika:'Harika!',super:'Süper!',muhtesem:'Muhteşem!',kombo:'Kombo',btn:'EN'},
  en:{en:'Best',seri:'Streak',bitti:'No moves left',puan:'Your score',rekor:'New record!',yeni:'New game',bak:'View board',sonuc:'Result',sor:'Start a new game?',sorp:'Current game will be lost.',evet:'Start',vaz:'Cancel',harika:'Great!',super:'Super!',muhtesem:'Amazing!',kombo:'Combo',btn:'TR'}};
-let L=(()=>{try{return localStorage.getItem('b9_dil')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){return 'tr'}})();
+let L=(()=>{try{return localStorage.getItem('salon_dil')||localStorage.getItem('b9_dil')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){return 'tr'}})();
 const t=k=>DIL[L][k];
 function dilUygula(){document.documentElement.lang=L;$('tEn').textContent=t('en');$('tSeri').textContent=t('seri');$('dil').textContent=t('btn')}
 
@@ -238,7 +238,7 @@ function perde(h){$('kutu').innerHTML=h;$('perde').classList.add('ac')}
 $('perde').addEventListener('click',e=>{if(e.target.closest('[data-ilk]')){$('ilk10').click();return}if(e.target.closest('[data-yeni]')){$('perde').classList.remove('ac');yeniOyun();return}if(e.target.closest('[data-kapat]')||e.target.id==='perde')$('perde').classList.remove('ac')});
 $('yeni').onclick=()=>{if(bitti){yeniOyun();return}perde('<h2>'+t('sor')+'</h2><p>'+t('sorp')+'</p><button class="git" data-yeni>'+t('evet')+'</button><button class="ikinci" data-kapat>'+t('vaz')+'</button>')};
 $('nasil').onclick=()=>perde(L==='tr'?'<h2>Puanlar</h2><p style="text-align:left;line-height:1.7;color:inherit">• Koyduğun her kare <b>+1</b><br>• 1 bölge (satır, sütun ya da 3×3 kutu) <b>+18</b><br>• Aynı anda 2 bölge <b>+54</b> · 3 bölge <b>+108</b> · 4+ bölge <b>+180</b><br>• Seri (art arda patlatma): 2. hamle <b>×1,5</b> · 3. hamle <b>×2</b> · 4. ve sonrası <b>×2,5</b><br><span style="opacity:.7">Patlatmadığın hamlede seri sıfırlanır.</span></p><button class="git" data-kapat>Tamam</button>':'<h2>Scoring</h2><p style="text-align:left;line-height:1.7;color:inherit">• Each square placed <b>+1</b><br>• Clear 1 region (row, column or 3×3 box) <b>+18</b><br>• 2 at once <b>+54</b> · 3 at once <b>+108</b> · 4+ <b>+180</b><br>• Streak (back-to-back clears): 2nd <b>×1.5</b> · 3rd <b>×2</b> · 4th+ <b>×2.5</b><br><span style="opacity:.7">A move without a clear resets the streak.</span></p><button class="git" data-kapat>OK</button>');
-$('dil').onclick=()=>{L=L==='tr'?'en':'tr';try{localStorage.setItem('b9_dil',L)}catch(e){}dilUygula()};
+$('dil').onclick=()=>{L=L==='tr'?'en':'tr';try{localStorage.setItem('b9_dil',L);localStorage.setItem('salon_dil',L)}catch(e){}dilUygula()};
 
 /* konfeti */
 const cv=$('konf'),cx=cv.getContext('2d');let par=[],kos=false;
