@@ -1,4 +1,4 @@
-const K='salon-v29';
+const K='salon-v30';
 const ON=['./','./index.html','./manifest.json','./ortak.js','./kedi.js','./kopek.js','./yakin.js','./ses.js','./ebeveyn.js','./icon-180.png','./icon-192.png','./icon-512.png','./bulmaca/','./bulmaca/index.html','./blok/','./blok/index.html','./okey/','./okey/index.html','./satranc/','./satranc/index.html','./satranc/motor.js','./kelime/','./kelime/index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(ON)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==K).map(k=>caches.delete(k)))));self.clients.claim()});
