@@ -18,6 +18,7 @@ const CINS={
 const SIRA=['golden','labrador','frenchie','alman','sosis','kanis','beagle','yorkie','maltese','kangal','melez'];
 const RENK_AD={altin:['Altın','Gold'],krem:['Krem','Cream'],koyu:['Koyu','Dark'],sari:['Sarı','Yellow'],siyah:['Siyah','Black'],cikolata:['Çikolata','Chocolate'],acik:['Açık','Light'],tigrili:['Tigrili','Brindle'],mavi:['Mavi','Blue'],klasik:['Klasik','Classic'],kizil:['Kızıl','Red'],siyahTarcin:['Siyah-tarçın','Black & tan'],kayisi:['Kayısı','Apricot'],beyaz:['Beyaz','White'],kahve:['Kahve','Brown'],ucrenk:['Üç renk','Tricolour'],limon:['Limon','Lemon'],fildisi:['Fildişi','Ivory'],gumus:['Gümüş-tarçın','Silver & tan'],tarcin:['Tarçın','Cinnamon'],gri:['Gri-krem','Grey & cream']};
 let uid=0;
+const GK=(o,a)=>window.Ortak&&Ortak.giysiKafa?Ortak.giysiKafa(o.tak,a):'',GB=(o,a)=>window.Ortak&&Ortak.giysiBoyun?Ortak.giysiBoyun(o.tak,a):'',GG=(o,a)=>window.Ortak&&Ortak.giysiGovde?Ortak.giysiGovde(o.tak,a):{arka:'',on:'',kol:''};
 function bilgi(o){const c=CINS[o.cins]||CINS.golden;const rk=Object.keys(c.renk);const r=c.renk[o.krenk]||c.renk[rk[0]];return {c,r}}
 function koyuGoz(o){return {kahve:['#7a4a26','#3a2010'],ela:['#a8772e','#5a3a12'],siyah:['#3a2a22','#120c08'],mavi:['#8fbfe6','#3c6f9c']}[o.kgoz]||['#6b3f1f','#2c170a']}
 function defs(id,r,g){return `<defs>
@@ -78,6 +79,7 @@ function bas(o,id){const {c,r}=bilgi(o),g=koyuGoz(o);const en=c.burun==='uzun'?.
  h+=`<g class="kd-agiz"><path d="M-9 ${BY+16} q9 22 18 0 z" fill="#7a2638"/><path d="M-6 ${BY+20} q6 18 12 0 z" fill="#f07b8c"/></g>`;
  h+=`<g class="kp-dil"><path d="M-6 ${BY+17} q6 20 12 0 z" fill="#f07b8c"/><path d="M0 ${BY+19} v8" stroke="#d95b70" stroke-width="1.4"/></g>`;
  h+=kulaklar(c,id,r,false);
+ h+=GK(o,{e:GX,y:GY,top:-48,kx:SX-2,ky:14});
  h+=`</g>`;return h}
 function tasma(x,y,s,ad){const AD=String(ad||'').toLocaleUpperCase('tr').slice(0,9);return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-32 -4 q32 12 64 0 l1 9 q-33 13 -66 0 z" fill="#d43b3b"/><path d="M-32 -1 q32 12 64 0" stroke="#ff6a6a" stroke-width="1.5" fill="none"/><g class="kd-kunye"><circle cx="0" cy="10" r="2.4" fill="#c7cdd4"/><circle cx="0" cy="20" r="9" fill="#f0c64a" stroke="#c99a1f" stroke-width="1.2"/>${AD?`<text x="0" y="22" font-size="4.4" font-family="Arial" font-weight="700" text-anchor="middle" fill="#6b4a00">${AD}</text>`:''}</g></g>`}
 function govdeOtur(o,id){const {c,r}=bilgi(o);const b=c.boy,kb=c.kisaBacak;
@@ -88,8 +90,8 @@ function govdeOtur(o,id){const {c,r}=bilgi(o);const b=c.boy,kb=c.kisaBacak;
  if(kuy==='beyazuc')k+=`<circle cx="204" cy="150" r="8" fill="#fff"/>`;
  if(kuy==='ponpon')k+=`<circle cx="204" cy="148" r="13" fill="${r[0]}"/>`+kivir(204,148,10,10,8,r[2],5);
  k+=`</g>`;
- const gw=kb?64:56, gy=kb?120:86;
- let g=k+`<path d="M120 ${gy-20} C${120+gw*.62} ${gy-20} ${120+gw} ${gy+30} ${120+gw*.95} ${gy+70} C${120+gw*.9} 196 ${120+gw*.5} 204 120 204 C${120-gw*.5} 204 ${120-gw*.9} 196 ${120-gw*.95} ${gy+70} C${120-gw} ${gy+30} ${120-gw*.62} ${gy-20} 120 ${gy-20} Z" fill="url(#${id}a)"/>`;
+ const gw=kb?64:56, gy=kb?120:86;const hy0=kb?92:56,s0=b<.8?.9:1;const GV=GG(o,{cx:120,top:hy0+44*s0,bot:194,w:gw*1.62,kol:[[100,116,kb?168:gy+30],[124,140,kb?168:gy+30]]});
+ let g=k+GV.arka+`<path d="M120 ${gy-20} C${120+gw*.62} ${gy-20} ${120+gw} ${gy+30} ${120+gw*.95} ${gy+70} C${120+gw*.9} 196 ${120+gw*.5} 204 120 204 C${120-gw*.5} 204 ${120-gw*.9} 196 ${120-gw*.95} ${gy+70} C${120-gw} ${gy+30} ${120-gw*.62} ${gy-20} 120 ${gy-20} Z" fill="url(#${id}a)"/>`;
  if(c.desen==='eyer')g+=`<path d="M${120-gw*.9} ${gy+40} C${120-gw*.6} ${gy+10} ${120+gw*.6} ${gy+10} ${120+gw*.9} ${gy+40} L${120+gw*.95} ${gy+70} C${120+gw*.5} ${gy+50} ${120-gw*.5} ${gy+50} ${120-gw*.95} ${gy+70} Z" fill="${r[2]}" opacity=".9"/>`;
  if(c.desen==='beagle')g+=`<path d="M${120-gw*.95} ${gy+20} C${120-gw*.7} ${gy-4} ${120+gw*.7} ${gy-4} ${120+gw*.95} ${gy+20} L${120+gw*.95} ${gy+70} C${120+gw*.5} ${gy+40} ${120-gw*.5} ${gy+40} ${120-gw*.95} ${gy+70} Z" fill="${r[2]}" opacity=".95"/>`;
  /* göğüs */
@@ -99,6 +101,7 @@ function govdeOtur(o,id){const {c,r}=bilgi(o);const b=c.boy,kb=c.kisaBacak;
  if(c.tuy==='kivircik')g+=kivir(120,gy+40,gw*.7,46,26,r[0],9)+kivir(120,gy+44,gw*.5,36,16,r[1],7);
  /* arka bacaklar */
  g+=`<ellipse cx="${120-gw*.82}" cy="186" rx="${kb?22:26}" ry="${kb?16:20}" fill="url(#${id}a)"/><ellipse cx="${120+gw*.82}" cy="186" rx="${kb?22:26}" ry="${kb?16:20}" fill="url(#${id}a)"/>`;
+ g+=GV.on;
  /* ön bacaklar */
  const bc=c.desen==='beagle'||c.desen==='kas'||c.desen==='eyer'||c.desen==='yorkie'||c.desen==='melez'?r[1]:c.desen==='kangal'?r[0]:r[0];
  const by=kb?168:gy+30;
@@ -106,9 +109,9 @@ function govdeOtur(o,id){const {c,r}=bilgi(o);const b=c.boy,kb=c.kisaBacak;
  if(c.tuy==='uzun'&&c.desen!=='melez')g+=sacak(108,190,8,8,40,140,4,bc,7)+sacak(132,190,8,8,40,140,4,bc,7);
  if(c.tuy==='kivircik')g+=kivir(108,192,8,6,6,r[0],6)+kivir(132,192,8,6,6,r[0],6);
  g+=`<ellipse cx="107" cy="201" rx="12" ry="7" fill="${bc}"/><ellipse cx="133" cy="201" rx="12" ry="7" fill="${bc}"/><path d="M103 199 v4 M107 198 v5 M111 199 v4 M129 199 v4 M133 198 v5 M137 199 v4" stroke="#000" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round"/></g>`;
- g+=`<ellipse cx="120" cy="210" rx="${gw+10}" ry="6" fill="#000" opacity=".1"/>`;
+ g+=GV.kol+`<ellipse cx="120" cy="210" rx="${gw+10}" ry="6" fill="#000" opacity=".1"/>`;
  const hy=kb?92:56, s=b<.8?.9:1;
- g+=tasma(120,hy+46*s,s,o._ad);
+ g+=tasma(120,hy+46*s,s,o._ad)+GB(o,{x:120,y:hy+48*s,w:66*s});
  g+=`<g transform="translate(120 ${hy}) scale(${s})" class="kd-keyifbas">${bas(o,id)}</g>`;
  return `<g class="kd-poz kd-otur">${g}</g>`}
 function govdeUzan(o,id){const {c,r}=bilgi(o);
@@ -119,7 +122,7 @@ function govdeUzan(o,id){const {c,r}=bilgi(o);
  g+=`<ellipse cx="188" cy="184" rx="26" ry="20" fill="url(#${id}a)"/>`;
  const bc=c.desen==='beagle'||c.desen==='kas'||c.desen==='eyer'||c.desen==='yorkie'||c.desen==='melez'?r[1]:r[0];
  g+=`<g class="kd-onbacak"><path d="M70 186 C52 188 30 190 16 192 L16 204 C34 204 54 202 76 200 Z" fill="${bc}"/><path d="M88 192 C70 196 50 200 36 202 L38 212 C54 212 76 208 94 204 Z" fill="${bc}"/><ellipse cx="14" cy="198" rx="11" ry="7" fill="${bc}"/><ellipse cx="34" cy="207" rx="11" ry="7" fill="${bc}"/></g>`;
- g+=tasma(84,166,.85,o._ad);
+ g+=tasma(84,166,.85,o._ad)+GB(o,{x:84,y:168,w:56});
  g+=`<g transform="translate(70 140) rotate(-6) scale(.86)">${bas(o,id)}</g>`;
  return `<g class="kd-poz kd-uzan">${g}</g>`}
 function svg(o,poz,ek){o=o||{};const id='kp'+(++uid);const {r}=bilgi(o);const g=koyuGoz(o);

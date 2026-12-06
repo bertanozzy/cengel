@@ -4,6 +4,7 @@ const BEYAZ=['#ffffff','#f4f0ea','#ddd6cc'];
 function renk(o){const R=(window.Ortak&&Ortak.RENK)||{};const r=R[o.tuy]||['#ffc27a','#e98a2e','#b8601a'];return r}
 function gozR(o,k){const G=(window.Ortak&&Ortak.GOZ)||{};const m={yesil:['#a6ea6e','#2f8f2a'],mavi:['#9fd3ff','#2f7fd0'],sari:['#ffe27a','#d9a11a'],bal:['#f3b65a','#a8621a'],gri:['#c9d1d8','#6f7c88'],mor:['#d4b6ff','#7d4fd0']};return m[o[k]]||m.yesil}
 let uid=0;
+const GK=(o,a)=>window.Ortak&&Ortak.giysiKafa?Ortak.giysiKafa(o.tak,a):'',GB=(o,a)=>window.Ortak&&Ortak.giysiBoyun?Ortak.giysiBoyun(o.tak,a):'',GG=(o,a)=>window.Ortak&&Ortak.giysiGovde?Ortak.giysiGovde(o.tak,a):{arka:'',on:'',kol:''};
 function bas(o,id){const r=renk(o),gs=gozR(o,'gozS'),gd=gozR(o,'gozD'),burun=(window.Ortak&&Ortak.BURUN&&Ortak.BURUN[o.burun])||'#f2a0ad';
   return `<g class="kd-bas">
   <g class="kd-kulak kd-ks">
@@ -38,6 +39,7 @@ function bas(o,id){const r=renk(o),gs=gozR(o,'gozS'),gd=gozR(o,'gozD'),burun=(wi
   <g class="kd-biyik" stroke="#9a8f86" stroke-width=".5" stroke-linecap="round" fill="none" opacity=".5" transform="translate(0 .8)">
     <path d="M-16 29 q-26 -6 -46 -2 M-16 32 q-26 0 -44 6 M-15 35 q-22 6 -38 14"/><path d="M16 29 q26 -6 46 -2 M16 32 q26 0 44 6 M15 35 q22 6 38 14"/>
   </g>
+  ${GK(o,{e:19,y:6,top:-50,kx:50,ky:14})}
   </g>`}
 function defs(o,id){const r=renk(o),gs=gozR(o,'gozS'),gd=gozR(o,'gozD');
   return `<defs>
@@ -62,18 +64,18 @@ function yuruyus(o,id){
   <path d="M86 150 q34 8 70 0" stroke="#e2dbd0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
   </g>
   ${bacak(94,'b1')}${bacak(166,'b3')}
-  <g class="kd-govdey">${tasma(178,104,.62)}<g transform="translate(186 84) scale(.66)">${bas(o,id)}</g></g>
+  <g class="kd-govdey">${tasma(178,104,.62)}${GB(o,{x:178,y:106,w:40})}<g transform="translate(186 84) scale(.66)">${bas(o,id)}</g></g>
   </g>`}
-function oturus(o,id){
+function oturus(o,id){const G=GG(o,{cx:120,top:96,bot:192,w:104,kol:[[100,116,118],[124,140,118]]});
   return `<g class="kd-poz kd-otur">
-  ${kuyruk(id,'M148 196 C190 200 204 176 196 148 C192 132 182 124 176 126','kd-kuyruk')}
+  ${kuyruk(id,'M148 196 C190 200 204 176 196 148 C192 132 182 124 176 126','kd-kuyruk')}${G.arka}
   <path d="M120 60 C150 60 168 92 172 130 C176 168 166 196 150 204 L90 204 C74 196 64 168 68 130 C72 92 90 60 120 60 Z" fill="url(#${id}g)"/>
   <ellipse cx="78" cy="186" rx="26" ry="20" fill="url(#${id}g)"/><ellipse cx="162" cy="186" rx="26" ry="20" fill="url(#${id}g)"/>
   <path d="M104 92 q-6 10 -2 22 M136 92 q6 10 2 22 M110 104 q10 6 20 0 M114 116 q6 4 12 0" stroke="#d8d0c4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
-  <g class="kd-onbacak"><path d="M100 120 C98 150 98 178 100 198 L116 198 C117 176 117 148 116 122 Z" fill="#fbf8f3"/><path d="M140 120 C142 150 142 178 140 198 L124 198 C123 176 123 148 124 122 Z" fill="#fbf8f3"/>
+  ${G.on}<g class="kd-onbacak"><path d="M100 120 C98 150 98 178 100 198 L116 198 C117 176 117 148 116 122 Z" fill="#fbf8f3"/><path d="M140 120 C142 150 142 178 140 198 L124 198 C123 176 123 148 124 122 Z" fill="#fbf8f3"/>
   <ellipse cx="107" cy="201" rx="12" ry="7" fill="#fff"/><ellipse cx="133" cy="201" rx="12" ry="7" fill="#fff"/><path d="M103 199 v4 M107 198 v5 M111 199 v4 M129 199 v4 M133 198 v5 M137 199 v4" stroke="#d6cdc2" stroke-width="1.2" stroke-linecap="round"/></g>
   <ellipse cx="120" cy="210" rx="62" ry="6" fill="#000" opacity=".1"/>
-  ${tasma(120,98,1)}
+  ${G.kol}${tasma(120,98,1)}${GB(o,{x:120,y:100,w:64})}
   <g transform="translate(120 52)">${bas(o,id)}</g>
   </g>`}
 function uzanis(o,id){
@@ -85,7 +87,7 @@ function uzanis(o,id){
   <path d="M120 140 q20 -6 40 0 M110 152 q24 -4 48 2" stroke="#d8d0c4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
   <g class="kd-onbacak"><path d="M64 184 C50 186 32 188 20 190 L20 202 C34 202 52 200 70 198 Z" fill="#fbf8f3"/><path d="M84 190 C70 194 52 198 40 200 L42 210 C56 210 74 206 90 202 Z" fill="#f6f2ec"/>
   <ellipse cx="18" cy="196" rx="11" ry="7" fill="#fff"/><ellipse cx="38" cy="205" rx="11" ry="7" fill="#fff"/></g>
-  ${tasma(80,168,.85)}
+  ${tasma(80,168,.85)}${GB(o,{x:80,y:170,w:54})}
   <g transform="translate(78 126) rotate(-8) scale(.92)">${bas(o,id)}</g>
   </g>`}
 function keyif(o,id){
@@ -99,7 +101,7 @@ function keyif(o,id){
   <ellipse cx="216" cy="208" rx="12" ry="9" fill="#fff"/><ellipse cx="216" cy="208" rx="5" ry="4" fill="#d99aa2"/><circle cx="223" cy="203" r="2" fill="#d99aa2"/><circle cx="218" cy="200" r="2" fill="#d99aa2"/><circle cx="212" cy="201" r="2" fill="#d99aa2"/></g>
   <path d="M96 118 C92 140 100 156 110 162" stroke="#f4efe8" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M144 118 C148 140 140 156 130 162" stroke="#f4efe8" stroke-width="14" fill="none" stroke-linecap="round"/>
   <ellipse cx="111" cy="163" rx="8" ry="6" fill="#fff"/><ellipse cx="129" cy="163" rx="8" ry="6" fill="#fff"/>
-  ${tasma(122,102,1)}
+  ${(()=>{const G=GG(o,{cx:120,top:100,bot:186,w:96});return ''})()}${tasma(122,102,1)}${GB(o,{x:122,y:104,w:64})}
   <g transform="translate(120 56) rotate(6)" class="kd-keyifbas">${bas(o,id)}</g>
   </g>`}
 function svg(o,poz,ek){o=o||{};tasma.ad=o._ad;const id='kd'+(++uid);poz=poz||'otur';
