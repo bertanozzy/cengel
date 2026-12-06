@@ -69,7 +69,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
     </svg>
     <header class="ust">
       <a class="yu" href="../" aria-label="Oyun Salonu" style="text-decoration:none;color:#152033">‹</a><div class="logo" aria-label="Çengel Düello"><i>Ç</i><i>E</i><i>N</i><i>G</i><i>E</i><i>L</i><span>Düello</span></div>
-      <button class="yu" id="bastan" aria-label="Baştan başla">↻</button>
+      <button class="yu" data-ses-dugme aria-label="Ses">🔊</button><button class="yu" id="bastan" aria-label="Baştan başla">↻</button>
       <button class="yu" id="yardim" aria-label="Nasıl oynanır">?</button>
       <button class="yu" id="ayar" aria-label="Ayarlar ve yeni oyun"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </header>
@@ -236,7 +236,7 @@ button:focus-visible{outline:3px solid var(--sen);outline-offset:2px}
 <canvas id="konf"></canvas>
 <div class="perde" id="perde" role="dialog" aria-modal="true"><div class="kutu" id="kutu"></div></div>
 
-<script src="../ortak.js"></script><script src="../kopek.js"></script>
+<script src="../ses.js"></script><script src="../ortak.js"></script><script src="../kopek.js"></script>
 <script>
 {
 const IK={
@@ -1653,7 +1653,7 @@ const BOY={n:{R:8,C:7},b:{R:9,C:8}};
 const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n);
 const kar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const tit=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+const tit=()=>{try{Ses.cal('harf');navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
 
 /* ---- Cross Up tarzı yoğun üretici: her harf yatay+dikey kelimede ---- */
@@ -1875,7 +1875,7 @@ function bittiMi(){if(O.G.some(x=>x&&x.t==='h'&&!x.f))return false;
   setTimeout(()=>perde('<div class="kazan">'+KAR[kim].svg+'</div><h2 style="text-align:center">'+bas+'</h2><p style="text-align:center">Sen '+O.pS+(rk?' · '+KAR[rk.k].ad+' '+O.pR:'')+' · '+Math.floor(sure/60)+' dk '+(sure%60)+' sn</p><p style="text-align:center;font-weight:800;color:#d99a00;font-size:18px;margin:6px 0">+'+pk+' 🪙</p><button class="git" data-yeni>Yeni oyun</button>'),900);return true}
 
 /* parlama + konfeti */
-function parla(){const ws=tamamlar;tamamlar=[];ws.forEach(w=>{hucreler(w).forEach((i,j)=>{const el=$('izg').querySelector('[data-ix="'+i+'"]');if(el){el.style.setProperty('--j',j);el.classList.remove('tam');void el.offsetWidth;el.classList.add('tam')}});
+function parla(){const ws=tamamlar;tamamlar=[];if(ws.length)Ses.cal('kelime');ws.forEach(w=>{hucreler(w).forEach((i,j)=>{const el=$('izg').querySelector('[data-ix="'+i+'"]');if(el){el.style.setProperty('--j',j);el.classList.remove('tam');void el.offsetWidth;el.classList.add('tam')}});
   const el=$('izg').querySelector('[data-ix="'+((w.r-(w.d?1:0))*O.C+(w.c-(w.d?0:1)))+'"]');if(el){const b=el.getBoundingClientRect();konfeti(b.left+b.width/2,b.top+b.height/2,26)}})}
 const cv=$('konf'),cx=cv.getContext('2d');let par=[],kos=false;
 function konfeti(x,y,n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
@@ -1964,5 +1964,5 @@ const ro=new ResizeObserver(boyut);ro.observe($('tahta'));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));
 }
 </script>
-</body>
+<script>document.querySelectorAll('[data-ses-dugme]').forEach(b=>b.textContent=Ses.acik()?'🔊':'🔇')</script></body>
 </html>
