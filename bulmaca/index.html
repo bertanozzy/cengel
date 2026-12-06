@@ -1873,6 +1873,49 @@ ALBÜM|Fotoğraf defteri
 BORSA|Hisse piyasası
 BAKAN|Bakanlık başı
 ÇAYIR|Otlu düzlük
+HAS|Saf, katışıksız
+İNİ|Yokuşun tersi
+KAŞ|Gözün üstündeki kıl
+LİF|Bitki teli
+ORAK|Ekin biçme aleti
+ŞAL|Omuz örtüsü
+BACA|Duman çıkışı
+ÇORAP|Ayağa giyilir
+MUTFAK|Yemek yapılan oda
+ÖĞRETMEN|Hoca
+RÜZGAR|Esen hava
+SANDIK|Ağaç kutu
+SÖZLÜK|Kelime kitabı
+YASTIK|Baş koyulur
+BALKON|Cumba
+BİSKÜVİ|Çay yanında yenir
+BULMACA|Bu oyun
+ÇEŞME|Su akan yer
+DÜKKAN|Satış yeri
+GÖMLEK|Yakalı giysi
+KUYU|Su çekilen çukur
+MANGAL|Kömür ateşi kabı
+MERDİVEN|Basamaklar
+NOHUT|Baklagil
+PATATES|Yumru sebze
+PORTAKAL|Turunçgil
+SALATA|Yeşillik yemeği
+SAKSI|Çiçek kabı
+SANDALYE|Oturak
+SEPETÇİ|Sepet ören
+TAKVİM|Günleri gösterir
+TÜLBENT|İnce bez
+YORGAN|Üstümüze örtülür
+ZAMAN|Vakit
+KOMŞU|Yanımızda oturan
+AMCA|Babanın erkek kardeşi
+AĞABEY|Büyük erkek kardeş
+MART|Bahar başı
+HAZİRAN|Yaz başı
+TEMMUZ|Sıcak ay
+AĞUSTOS|Yaz sonu ayı
+KIRMIZI|Al
+TURUNCU|Portakal rengi
 `;
 const TR=s=>s.toLocaleUpperCase('tr');
 const BANKA=HAM.split('\n').map(x=>{const [k,i]=x.split('|');return {k:TR(k.trim()),i:(i||'').trim()}}).filter(x=>x.k.length>=2&&x.i);
